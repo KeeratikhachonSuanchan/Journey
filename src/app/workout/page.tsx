@@ -21,7 +21,7 @@ export default function WorkoutPage() {
         <div className="space-y-8">
           <div>
             <p className="mb-2 text-xs tracking-widest text-muted-foreground uppercase">
-              Personal Training Plan · v5 · Dual Mode
+              Personal Training Plan · v6 · ธ.ค. 2026
             </p>
             <h1 className="mb-4 text-2xl font-semibold tracking-tight">
               Dual Mode Plan
