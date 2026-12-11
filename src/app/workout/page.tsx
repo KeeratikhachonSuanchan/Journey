@@ -14,7 +14,7 @@ export default function WorkoutPage() {
     <Tabs defaultValue="gym">
       <TabsList>
         <TabsTrigger value="gym">🏋️ ยิม</TabsTrigger>
-        <TabsTrigger value="running">🏃 วิ่งฮาล์ฟมาราธอน</TabsTrigger>
+        <TabsTrigger value="running">🏃 วิ่งฮาล์ฟมาราธอน (28 Nov 2026)</TabsTrigger>
       </TabsList>
 
       <TabsContent value="gym" className="mt-6">
