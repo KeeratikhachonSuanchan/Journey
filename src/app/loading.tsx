@@ -1,9 +1,11 @@
-import { Spinner } from "@/components/spinner";
+import { SkeletonPage, SkeletonHeader, SkeletonCard } from "@/components/page-skeletons";
 
 export default function Loading() {
   return (
-    <div className="flex min-h-[50vh] items-center justify-center">
-      <Spinner />
-    </div>
+    <SkeletonPage>
+      <SkeletonHeader />
+      <SkeletonCard lines={4} />
+      <SkeletonCard lines={3} />
+    </SkeletonPage>
   );
 }
