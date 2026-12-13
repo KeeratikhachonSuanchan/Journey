@@ -109,7 +109,7 @@ export const weekPlan: DayPlan[] = [
         name: "Dumbbell Glute Bridge",
         sets: "2 × 10-12",
         videoUrl: yt("Glute Bridge 3 steps to proper form"),
-        note: "นอนบนพื้น · วางดัมเบลบนสะโพก",
+        note: "นอนบนพื้น · วางดัมเบล 1-2 ลูกบนสะโพก · ทำครบ 12 ครั้งง่ายแล้ว → ทำทีละขา (Single-Leg Glute Bridge)",
       },
       {
         name: "Clamshell",
@@ -128,7 +128,7 @@ export const weekPlan: DayPlan[] = [
         name: "Dumbbell Romanian Deadlift",
         sets: "2 × 8-12",
         videoUrl: yt("Dumbbell RDL for Beginners"),
-        note: "ถือดัมเบล 2 ข้าง · หลังตรง ก้มช้าๆ",
+        note: "ดัมเบลข้างละ 9.5 กก. · ลดลงช้า 3 วิ · เบาไปแล้ว → B-Stance RDL (เท้าหลังแตะพื้นเบาๆ ลงน้ำหนักขาหน้า)",
       },
       {
         name: "Single-Leg Calf Raise",
@@ -195,21 +195,21 @@ export const weekPlan: DayPlan[] = [
         note: "ฟอร์มเสีย → วางมือบนโต๊ะหรือเตียง",
       },
       {
-        name: "Seated DB Shoulder Press",
+        name: "DB Shoulder Press (นั่งพิงผนัง)",
         sets: "2 × 8-12",
         videoUrl: yt("Seated Dumbbell Shoulder Press tutorial"),
-        note: "นั่งเก้าอี้มีพนักพิง",
+        note: "นั่งบนพื้นหลังพิงผนัง หรือยืนทำ · เริ่มข้างละ 7.5 กก. แล้วขยับไป 9.5",
       },
       {
         name: "Dumbbell Single-Arm Row",
         sets: "2 × 8-12/ข้าง",
         videoUrl: yt("Single-Arm Dumbbell Row on a Bench"),
-        note: "วางมือบนเก้าอี้หรือเตียงแทนม้านั่ง",
+        note: "วางมือและเข่าบนเตียง · 9.5 กก. เบาไป → ทำ 12-15 ครั้ง ลดลงช้า 3 วิ ค้างด้านบน 1 วิ",
       },
       {
         name: "Dumbbell Rear Delt Raise",
         sets: "2 × 12-15",
-        videoUrl: "https://www.youtube.com/watch?v=IXeRFh9nUwk",
+        videoUrl: yt("Dumbbell Rear Delt Raise bent over tutorial"),
         note: "ใช้แทน face pull ที่ห้อง · ดัมเบลเบา ก้มตัว กางแขนออกข้าง",
       },
       {
@@ -306,20 +306,20 @@ export const weekPlan: DayPlan[] = [
       {
         name: "Dumbbell Bent-Over Row (สองมือ)",
         sets: "2 × 8-12",
-        videoUrl: "https://www.youtube.com/watch?v=vhSH7vuOp-M",
+        videoUrl: yt("Dumbbell Bent Over Row tutorial"),
         note: "ใช้แทน pull-up/pulldown · ก้ม 45 องศา หลังตรง",
       },
       {
         name: "Dumbbell Floor Press",
         sets: "2 × 8-12",
-        videoUrl: "https://www.youtube.com/watch?v=Bx4QPVH-J1g",
+        videoUrl: yt("Dumbbell Floor Press tutorial"),
         note: "ใช้แทน incline press เมื่อไม่มีม้านั่ง · นอนบนพื้น ศอกแตะพื้นแล้วดันขึ้น",
       },
       {
-        name: "Dumbbell Rear Delt Raise",
-        sets: "2 × 12-15",
-        videoUrl: "https://www.youtube.com/watch?v=IXeRFh9nUwk",
-        note: "ดัมเบลเบา ก้มตัว กางแขนออกข้าง",
+        name: "Dumbbell Pullover (นอนพื้น)",
+        sets: "2 × 10-12",
+        videoUrl: yt("dumbbell pullover on floor tutorial"),
+        note: "ใช้แทน pull-up/pulldown ที่ห้อง · ถือดัมเบลลูกเดียวสองมือ ศอกงอเล็กน้อย ลดลงเหนือหัวเท่าที่หลังล่างยังแนบพื้น",
       },
       {
         name: "Wall Angel",

@@ -30,10 +30,10 @@ export function DayDetail({ day }: { day: DualModeDay | SingleModeDay }) {
       </CardHeader>
       <CardContent className="pt-4">
         {day.kind === "dual" ? (
-          <Tabs defaultValue="gym">
+          <Tabs defaultValue="home">
             <TabsList>
-              <TabsTrigger value="gym">🏢 ฟิตเนสคอนโด</TabsTrigger>
               <TabsTrigger value="home">🏠 ที่ห้อง</TabsTrigger>
+              <TabsTrigger value="gym">🏢 ฟิตเนสคอนโด</TabsTrigger>
             </TabsList>
             <TabsContent value="gym" className="mt-4">
               <ExerciseTable exercises={day.gym} />
