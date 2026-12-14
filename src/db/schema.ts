@@ -11,9 +11,11 @@ import {
   index,
   uniqueIndex,
   check,
+  jsonb,
   type AnyPgColumn,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
+import type { Scene } from "../lib/patterns/scene";
 
 // --- Enums ---
 
@@ -292,6 +294,89 @@ export const englishPracticeLogs = pgTable(
     index("english_practice_logs_user_date_idx").on(table.userId, table.occurredOn),
     index("english_practice_logs_user_phase_idx").on(table.userId, table.phase),
   ]
+);
+
+// --- Sentence patterns (the daily English review) ---
+//
+// sentencePatterns and patternSentences are content generated from
+// pattern-data/, not user data, so they carry no user_id.
+
+export const sentencePatterns = pgTable("sentence_patterns", {
+  id: text("id").primaryKey(), // "p001"
+  frame: text("frame").notNull(), // "Can I book ___ for ___?"
+  topic: text("topic").notNull(),
+  level: vocabLevelEnum("level").notNull(),
+  sortOrder: integer("sort_order").notNull(),
+});
+
+export const patternSentences = pgTable(
+  "pattern_sentences",
+  {
+    id: text("id").primaryKey(), // "p001-s1"
+    patternId: text("pattern_id")
+      .notNull()
+      .references(() => sentencePatterns.id),
+    position: integer("position").notNull(),
+    en: text("en").notNull(),
+    th: text("th").notNull(),
+    slots: jsonb("slots").$type<string[]>().notNull(),
+    // No foreign key: a user may delete a word a sentence was built on.
+    vocabCardIds: jsonb("vocab_card_ids").$type<string[]>().notNull(),
+    scene: jsonb("scene").$type<Scene>().notNull(),
+  },
+  (table) => [
+    uniqueIndex("pattern_sentences_pattern_position_idx").on(table.patternId, table.position),
+    check("pattern_sentences_position_range", sql`position >= 1 AND position <= 6`),
+  ]
+);
+
+export const patternReviewStates = pgTable(
+  "pattern_review_states",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id),
+    patternId: text("pattern_id")
+      .notNull()
+      .references(() => sentencePatterns.id),
+    box: integer("box").default(1).notNull(),
+    dueDate: date("due_date").notNull(),
+    lastReviewedOn: date("last_reviewed_on"),
+    introducedOn: date("introduced_on").notNull(),
+    totalReviews: integer("total_reviews").default(0).notNull(),
+    correctStreak: integer("correct_streak").default(0).notNull(),
+    // Which of the six sentences to show next (src/lib/patterns/session.ts).
+    nextPosition: integer("next_position").default(1).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex("pattern_review_states_user_pattern_idx").on(table.userId, table.patternId),
+    index("pattern_review_states_user_due_idx").on(table.userId, table.dueDate),
+    index("pattern_review_states_user_introduced_idx").on(table.userId, table.introducedOn),
+    check("pattern_review_states_box_range", sql`box >= 1 AND box <= 6`),
+  ]
+);
+
+export const patternReviewLogs = pgTable(
+  "pattern_review_logs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id),
+    patternId: text("pattern_id")
+      .notNull()
+      .references(() => sentencePatterns.id),
+    sentenceId: text("sentence_id")
+      .notNull()
+      .references(() => patternSentences.id),
+    result: reviewResultEnum("result").notNull(),
+    boxAfter: integer("box_after").notNull(),
+    occurredOn: date("occurred_on").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("pattern_review_logs_user_date_idx").on(table.userId, table.occurredOn)]
 );
 
 // --- Types ---

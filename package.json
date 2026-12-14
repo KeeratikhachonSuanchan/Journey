@@ -12,7 +12,8 @@
     "db:seed": "tsx src/db/seed.ts",
     "db:seed:vocab": "tsx src/db/seed-vocab.ts",
     "db:studio": "drizzle-kit studio",
-    "test": "tsx --test \"src/**/*.test.ts\""
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "patterns:seed": "tsx scripts/patterns/seed.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.112.1",
