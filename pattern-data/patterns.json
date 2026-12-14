@@ -8,7 +8,7 @@
       {
         "id": "p001-s1",
         "en": "Can I book a room for two nights?",
-        "th": "ขอจองห้องสองคืนได้ไหม",
+        "th": "ขอจองห้องสองคืนได้ไหมครับ",
         "slots": [
           "a room",
           "two nights"
@@ -53,7 +53,7 @@
       {
         "id": "p001-s2",
         "en": "Can I book a table for four people?",
-        "th": "ขอจองโต๊ะสำหรับสี่คนได้ไหม",
+        "th": "ขอจองโต๊ะสำหรับสี่คนได้ไหมครับ",
         "slots": [
           "a table",
           "four people"
@@ -93,7 +93,7 @@
       {
         "id": "p001-s3",
         "en": "Can I book a room for one night?",
-        "th": "ขอจองห้องหนึ่งคืนได้ไหม",
+        "th": "ขอจองห้องหนึ่งคืนได้ไหมครับ",
         "slots": [
           "a room",
           "one night"
@@ -127,7 +127,7 @@
       {
         "id": "p001-s4",
         "en": "Can I book a table for tonight?",
-        "th": "ขอจองโต๊ะคืนนี้ได้ไหม",
+        "th": "ขอจองโต๊ะคืนนี้ได้ไหมครับ",
         "slots": [
           "a table",
           "tonight"
@@ -166,7 +166,7 @@
       {
         "id": "p001-s5",
         "en": "Can I book two rooms for the weekend?",
-        "th": "ขอจองสองห้องช่วงสุดสัปดาห์ได้ไหม",
+        "th": "ขอจองสองห้องช่วงสุดสัปดาห์ได้ไหมครับ",
         "slots": [
           "two rooms",
           "the weekend"
@@ -205,7 +205,7 @@
       {
         "id": "p001-s6",
         "en": "Can I book a table for lunch?",
-        "th": "ขอจองโต๊ะมื้อเที่ยงได้ไหม",
+        "th": "ขอจองโต๊ะมื้อเที่ยงได้ไหมครับ",
         "slots": [
           "a table",
           "lunch"
@@ -253,7 +253,7 @@
       {
         "id": "p002-s1",
         "en": "The scenery was really breathtaking.",
-        "th": "วิวสวยมากจนตะลึงเลย",
+        "th": "วิวสวยมากจนตะลึงเลยครับ",
         "slots": [
           "scenery",
           "breathtaking"
@@ -282,7 +282,7 @@
       {
         "id": "p002-s2",
         "en": "The palace was really impressive.",
-        "th": "วังอลังการมากเลย",
+        "th": "วังอลังการมากเลยครับ",
         "slots": [
           "palace",
           "impressive"
@@ -311,7 +311,7 @@
       {
         "id": "p002-s3",
         "en": "The statue was really ancient.",
-        "th": "รูปปั้นเก่าแก่มากเลย",
+        "th": "รูปปั้นเก่าแก่มากเลยครับ",
         "slots": [
           "statue",
           "ancient"
@@ -340,7 +340,7 @@
       {
         "id": "p002-s4",
         "en": "The hotel was really ordinary.",
-        "th": "โรงแรมธรรมดามากเลย",
+        "th": "โรงแรมธรรมดามากเลยครับ",
         "slots": [
           "hotel",
           "ordinary"
@@ -373,7 +373,7 @@
       {
         "id": "p002-s5",
         "en": "The festival was really memorable.",
-        "th": "งานเทศกาลน่าจดจำมากเลย",
+        "th": "งานเทศกาลน่าจดจำมากเลยครับ",
         "slots": [
           "festival",
           "memorable"
@@ -414,7 +414,7 @@
       {
         "id": "p002-s6",
         "en": "The food was really strange.",
-        "th": "อาหารแปลกมากเลย",
+        "th": "อาหารแปลกมากเลยครับ",
         "slots": [
           "food",
           "strange"
@@ -450,7 +450,7 @@
       {
         "id": "p003-s1",
         "en": "Can we postpone the meeting?",
-        "th": "เราขอเลื่อนประชุมออกไปได้ไหม",
+        "th": "เราขอเลื่อนประชุมออกไปได้ไหมครับ",
         "slots": [
           "postpone",
           "meeting"
@@ -485,7 +485,7 @@
       {
         "id": "p003-s2",
         "en": "Can we reschedule the interview?",
-        "th": "เราขอนัดสัมภาษณ์ใหม่ได้ไหม",
+        "th": "เราขอนัดสัมภาษณ์ใหม่ได้ไหมครับ",
         "slots": [
           "reschedule",
           "interview"
@@ -526,7 +526,7 @@
       {
         "id": "p003-s3",
         "en": "Can we discuss the deadline?",
-        "th": "เราขอคุยเรื่องเดดไลน์กันหน่อยได้ไหม",
+        "th": "เราขอคุยเรื่องเดดไลน์กันหน่อยได้ไหมครับ",
         "slots": [
           "discuss",
           "deadline"
@@ -561,7 +561,7 @@
       {
         "id": "p003-s4",
         "en": "Can we review the contract?",
-        "th": "เราขอดูสัญญาอีกรอบได้ไหม",
+        "th": "เราขอดูสัญญาอีกรอบได้ไหมครับ",
         "slots": [
           "review",
           "contract"
@@ -590,7 +590,7 @@
       {
         "id": "p003-s5",
         "en": "Can we cancel the appointment?",
-        "th": "เราขอยกเลิกนัดได้ไหม",
+        "th": "เราขอยกเลิกนัดได้ไหมครับ",
         "slots": [
           "cancel",
           "appointment"
@@ -625,7 +625,7 @@
       {
         "id": "p003-s6",
         "en": "Can we combine the reports?",
-        "th": "เรารวมรายงานเป็นฉบับเดียวได้ไหม",
+        "th": "เรารวมรายงานเป็นฉบับเดียวได้ไหมครับ",
         "slots": [
           "combine",
           "reports"
@@ -666,7 +666,7 @@
       {
         "id": "p004-s1",
         "en": "I'm trying to improve my confidence.",
-        "th": "ช่วงนี้ฉันพยายามเพิ่มความมั่นใจในตัวเองอยู่",
+        "th": "ช่วงนี้ผมพยายามเพิ่มความมั่นใจในตัวเองอยู่ครับ",
         "slots": [
           "improve",
           "confidence"
@@ -701,7 +701,7 @@
       {
         "id": "p004-s2",
         "en": "I'm trying to reduce my expenses.",
-        "th": "ช่วงนี้ฉันพยายามลดค่าใช้จ่ายอยู่",
+        "th": "ช่วงนี้ผมพยายามลดค่าใช้จ่ายอยู่ครับ",
         "slots": [
           "reduce",
           "expenses"
@@ -735,7 +735,7 @@
       {
         "id": "p004-s3",
         "en": "I'm trying to change my habits.",
-        "th": "ช่วงนี้ฉันพยายามเปลี่ยนนิสัยตัวเองอยู่",
+        "th": "ช่วงนี้ผมพยายามเปลี่ยนนิสัยตัวเองอยู่ครับ",
         "slots": [
           "change",
           "habits"
@@ -768,7 +768,7 @@
       {
         "id": "p004-s4",
         "en": "I'm trying to organize my schedule.",
-        "th": "ช่วงนี้ฉันพยายามจัดตารางเวลาของตัวเองอยู่",
+        "th": "ช่วงนี้ผมพยายามจัดตารางเวลาของตัวเองอยู่ครับ",
         "slots": [
           "organize",
           "schedule"
@@ -797,7 +797,7 @@
       {
         "id": "p004-s5",
         "en": "I'm trying to explore my neighborhood.",
-        "th": "ช่วงนี้ฉันพยายามเดินสำรวจละแวกบ้านอยู่",
+        "th": "ช่วงนี้ผมพยายามเดินสำรวจละแวกบ้านอยู่ครับ",
         "slots": [
           "explore",
           "neighborhood"
@@ -826,7 +826,7 @@
       {
         "id": "p004-s6",
         "en": "I'm trying to look after my health.",
-        "th": "ช่วงนี้ฉันพยายามดูแลสุขภาพอยู่",
+        "th": "ช่วงนี้ผมพยายามดูแลสุขภาพอยู่ครับ",
         "slots": [
           "look after",
           "health"
@@ -867,7 +867,7 @@
       {
         "id": "p005-s1",
         "en": "Do you prefer a window seat or an aisle seat?",
-        "th": "คุณชอบนั่งริมหน้าต่างหรือริมทางเดินมากกว่า",
+        "th": "คุณชอบนั่งริมหน้าต่างหรือริมทางเดินมากกว่าครับ",
         "slots": [
           "a window seat",
           "an aisle seat"
@@ -901,7 +901,7 @@
       {
         "id": "p005-s2",
         "en": "Do you prefer traditional food or modern food?",
-        "th": "คุณชอบอาหารแบบดั้งเดิมหรืออาหารสมัยใหม่มากกว่า",
+        "th": "คุณชอบอาหารแบบดั้งเดิมหรืออาหารสมัยใหม่มากกว่าครับ",
         "slots": [
           "traditional food",
           "modern food"
@@ -935,7 +935,7 @@
       {
         "id": "p005-s3",
         "en": "Do you prefer summer or autumn?",
-        "th": "คุณชอบหน้าร้อนหรือฤดูใบไม้ร่วงมากกว่า",
+        "th": "คุณชอบหน้าร้อนหรือฤดูใบไม้ร่วงมากกว่าครับ",
         "slots": [
           "summer",
           "autumn"
@@ -963,7 +963,7 @@
       {
         "id": "p005-s4",
         "en": "Do you prefer a hostel or a guesthouse?",
-        "th": "คุณชอบพักโฮสเทลหรือเกสต์เฮาส์มากกว่า",
+        "th": "คุณชอบพักโฮสเทลหรือเกสต์เฮาส์มากกว่าครับ",
         "slots": [
           "a hostel",
           "a guesthouse"
@@ -996,7 +996,7 @@
       {
         "id": "p005-s5",
         "en": "Do you prefer casual clothes or formal clothes?",
-        "th": "คุณชอบใส่เสื้อผ้าสบายๆ หรือชุดทางการมากกว่า",
+        "th": "คุณชอบใส่เสื้อผ้าสบายๆ หรือชุดทางการมากกว่าครับ",
         "slots": [
           "casual clothes",
           "formal clothes"
@@ -1032,7 +1032,7 @@
       {
         "id": "p005-s6",
         "en": "Do you prefer the capital or the countryside?",
-        "th": "คุณชอบเมืองหลวงหรือต่างจังหวัดมากกว่า",
+        "th": "คุณชอบเมืองหลวงหรือต่างจังหวัดมากกว่าครับ",
         "slots": [
           "the capital",
           "the countryside"
@@ -1073,7 +1073,7 @@
       {
         "id": "p006-s1",
         "en": "I'm really looking forward to the festival.",
-        "th": "ตั้งตารองานเทศกาลมากเลย",
+        "th": "ตั้งตารองานเทศกาลมากเลยครับ",
         "slots": [
           "festival"
         ],
@@ -1112,7 +1112,7 @@
       {
         "id": "p006-s2",
         "en": "I'm really looking forward to the conference.",
-        "th": "ตั้งตารองานคอนเฟอเรนซ์มากเลย",
+        "th": "ตั้งตารองานคอนเฟอเรนซ์มากเลยครับ",
         "slots": [
           "conference"
         ],
@@ -1150,7 +1150,7 @@
       {
         "id": "p006-s3",
         "en": "I'm really looking forward to the barbecue.",
-        "th": "ตั้งตารองานบาร์บีคิวมากเลย",
+        "th": "ตั้งตารองานบาร์บีคิวมากเลยครับ",
         "slots": [
           "barbecue"
         ],
@@ -1182,7 +1182,7 @@
       {
         "id": "p006-s4",
         "en": "I'm really looking forward to the harvest.",
-        "th": "ตั้งตารอฤดูเก็บเกี่ยวมากเลย",
+        "th": "ตั้งตารอฤดูเก็บเกี่ยวมากเลยครับ",
         "slots": [
           "harvest"
         ],
@@ -1214,7 +1214,7 @@
       {
         "id": "p006-s5",
         "en": "I'm really looking forward to the long weekend.",
-        "th": "ตั้งตารอวันหยุดยาวมากเลย",
+        "th": "ตั้งตารอวันหยุดยาวมากเลยครับ",
         "slots": [
           "long weekend"
         ],
@@ -1246,7 +1246,7 @@
       {
         "id": "p006-s6",
         "en": "I'm really looking forward to the exhibition.",
-        "th": "ตั้งตารองานนิทรรศการมากเลย",
+        "th": "ตั้งตารองานนิทรรศการมากเลยครับ",
         "slots": [
           "exhibition"
         ],
@@ -1286,7 +1286,7 @@
       {
         "id": "p007-s1",
         "en": "Sorry, I have to postpone our meeting.",
-        "th": "ขอโทษนะ ต้องขอเลื่อนประชุมของเราออกไปก่อน",
+        "th": "ขอโทษนะ ต้องขอเลื่อนประชุมของเราออกไปก่อนครับ",
         "slots": [
           "postpone",
           "meeting"
@@ -1320,7 +1320,7 @@
       {
         "id": "p007-s2",
         "en": "Sorry, I have to cancel our reservation.",
-        "th": "ขอโทษนะ ต้องขอยกเลิกที่จองไว้",
+        "th": "ขอโทษนะ ต้องขอยกเลิกที่จองไว้ครับ",
         "slots": [
           "cancel",
           "reservation"
@@ -1354,7 +1354,7 @@
       {
         "id": "p007-s3",
         "en": "Sorry, I have to reschedule our appointment.",
-        "th": "ขอโทษนะ ต้องขอเปลี่ยนวันนัดของเรา",
+        "th": "ขอโทษนะ ต้องขอเปลี่ยนวันนัดของเราครับ",
         "slots": [
           "reschedule",
           "appointment"
@@ -1388,7 +1388,7 @@
       {
         "id": "p007-s4",
         "en": "Sorry, I have to postpone our trip.",
-        "th": "ขอโทษนะ ต้องเลื่อนทริปของเราออกไปก่อน",
+        "th": "ขอโทษนะ ต้องเลื่อนทริปของเราออกไปก่อนครับ",
         "slots": [
           "postpone",
           "trip"
@@ -1421,7 +1421,7 @@
       {
         "id": "p007-s5",
         "en": "Sorry, I have to reschedule our interview.",
-        "th": "ขอโทษนะ ต้องขอเปลี่ยนเวลาสัมภาษณ์ของเรา",
+        "th": "ขอโทษนะ ต้องขอเปลี่ยนเวลาสัมภาษณ์ของเราครับ",
         "slots": [
           "reschedule",
           "interview"
@@ -1462,7 +1462,7 @@
       {
         "id": "p007-s6",
         "en": "Sorry, I have to change our itinerary.",
-        "th": "ขอโทษนะ ต้องเปลี่ยนแผนการเดินทางของเรา",
+        "th": "ขอโทษนะ ต้องเปลี่ยนแผนการเดินทางของเราครับ",
         "slots": [
           "change",
           "itinerary"
@@ -1503,7 +1503,7 @@
       {
         "id": "p008-s1",
         "en": "Have you ever been to a national park?",
-        "th": "เคยไปอุทยานแห่งชาติไหม",
+        "th": "เคยไปอุทยานแห่งชาติไหมครับ",
         "slots": [
           "a national park"
         ],
@@ -1535,7 +1535,7 @@
       {
         "id": "p008-s2",
         "en": "Have you ever been to a vineyard?",
-        "th": "เคยไปไร่องุ่นไหม",
+        "th": "เคยไปไร่องุ่นไหมครับ",
         "slots": [
           "a vineyard"
         ],
@@ -1567,7 +1567,7 @@
       {
         "id": "p008-s3",
         "en": "Have you ever been to an ancient palace?",
-        "th": "เคยไปพระราชวังโบราณไหม",
+        "th": "เคยไปพระราชวังโบราณไหมครับ",
         "slots": [
           "an ancient palace"
         ],
@@ -1600,7 +1600,7 @@
       {
         "id": "p008-s4",
         "en": "Have you ever been to a glacier?",
-        "th": "เคยไปดูธารน้ำแข็งไหม",
+        "th": "เคยไปดูธารน้ำแข็งไหมครับ",
         "slots": [
           "a glacier"
         ],
@@ -1632,7 +1632,7 @@
       {
         "id": "p008-s5",
         "en": "Have you ever been to a religious ceremony?",
-        "th": "เคยไปงานพิธีทางศาสนาไหม",
+        "th": "เคยไปงานพิธีทางศาสนาไหมครับ",
         "slots": [
           "a religious ceremony"
         ],
@@ -1666,7 +1666,7 @@
       {
         "id": "p008-s6",
         "en": "Have you ever been to the capital?",
-        "th": "เคยไปเมืองหลวงไหม",
+        "th": "เคยไปเมืองหลวงไหมครับ",
         "slots": [
           "the capital"
         ],
@@ -1706,7 +1706,7 @@
       {
         "id": "p009-s1",
         "en": "I'm not used to the climate here yet.",
-        "th": "ยังไม่ชินกับอากาศที่นี่เลย",
+        "th": "ยังไม่ชินกับอากาศที่นี่เลยครับ",
         "slots": [
           "climate"
         ],
@@ -1733,7 +1733,7 @@
       {
         "id": "p009-s2",
         "en": "I'm not used to the time zone here yet.",
-        "th": "ยังไม่ชินกับเวลาที่นี่เลย",
+        "th": "ยังไม่ชินกับเวลาที่นี่เลยครับ",
         "slots": [
           "time zone"
         ],
@@ -1765,7 +1765,7 @@
       {
         "id": "p009-s3",
         "en": "I'm not used to the cost of living here yet.",
-        "th": "ยังไม่ชินกับค่าครองชีพที่นี่เลย",
+        "th": "ยังไม่ชินกับค่าครองชีพที่นี่เลยครับ",
         "slots": [
           "cost of living"
         ],
@@ -1797,7 +1797,7 @@
       {
         "id": "p009-s4",
         "en": "I'm not used to the roundabouts here yet.",
-        "th": "ยังไม่ชินกับวงเวียนที่นี่เลย",
+        "th": "ยังไม่ชินกับวงเวียนที่นี่เลยครับ",
         "slots": [
           "roundabouts"
         ],
@@ -1824,7 +1824,7 @@
       {
         "id": "p009-s5",
         "en": "I'm not used to the culture here yet.",
-        "th": "ยังไม่ชินกับวัฒนธรรมที่นี่เลย",
+        "th": "ยังไม่ชินกับวัฒนธรรมที่นี่เลยครับ",
         "slots": [
           "culture"
         ],
@@ -1857,7 +1857,7 @@
       {
         "id": "p009-s6",
         "en": "I'm not used to the public transport here yet.",
-        "th": "ยังไม่ชินกับรถสาธารณะที่นี่เลย",
+        "th": "ยังไม่ชินกับรถสาธารณะที่นี่เลยครับ",
         "slots": [
           "public transport"
         ],
@@ -1897,7 +1897,7 @@
       {
         "id": "p010-s1",
         "en": "Could you review the contract before Friday?",
-        "th": "ช่วยตรวจสัญญาก่อนวันศุกร์ได้ไหม",
+        "th": "ช่วยตรวจสัญญาก่อนวันศุกร์ได้ไหมครับ",
         "slots": [
           "review",
           "contract"
@@ -1932,7 +1932,7 @@
       {
         "id": "p010-s2",
         "en": "Could you sign the agreement before Friday?",
-        "th": "ช่วยเซ็นข้อตกลงก่อนวันศุกร์ได้ไหม",
+        "th": "ช่วยเซ็นข้อตกลงก่อนวันศุกร์ได้ไหมครับ",
         "slots": [
           "sign",
           "agreement"
@@ -1973,7 +1973,7 @@
       {
         "id": "p010-s3",
         "en": "Could you update the spreadsheet before Friday?",
-        "th": "ช่วยอัปเดตสเปรดชีตก่อนวันศุกร์ได้ไหม",
+        "th": "ช่วยอัปเดตสเปรดชีตก่อนวันศุกร์ได้ไหมครับ",
         "slots": [
           "update",
           "spreadsheet"
@@ -2007,7 +2007,7 @@
       {
         "id": "p010-s4",
         "en": "Could you confirm the reservation before Friday?",
-        "th": "ช่วยยืนยันการจองก่อนวันศุกร์ได้ไหม",
+        "th": "ช่วยยืนยันการจองก่อนวันศุกร์ได้ไหมครับ",
         "slots": [
           "confirm",
           "reservation"
@@ -2047,7 +2047,7 @@
       {
         "id": "p010-s5",
         "en": "Could you approve the budget before Friday?",
-        "th": "ช่วยอนุมัติงบก่อนวันศุกร์ได้ไหม",
+        "th": "ช่วยอนุมัติงบก่อนวันศุกร์ได้ไหมครับ",
         "slots": [
           "approve",
           "budget"
@@ -2087,7 +2087,7 @@
       {
         "id": "p010-s6",
         "en": "Could you submit the report before Friday?",
-        "th": "ช่วยส่งรายงานก่อนวันศุกร์ได้ไหม",
+        "th": "ช่วยส่งรายงานก่อนวันศุกร์ได้ไหมครับ",
         "slots": [
           "submit",
           "report"
@@ -2135,7 +2135,7 @@
       {
         "id": "p011-s1",
         "en": "Let's explore the valley this weekend.",
-        "th": "เสาร์อาทิตย์นี้ไปเที่ยวหุบเขากันเถอะ",
+        "th": "เสาร์อาทิตย์นี้ไปเที่ยวหุบเขากันเถอะครับ",
         "slots": [
           "valley"
         ],
@@ -2174,7 +2174,7 @@
       {
         "id": "p011-s2",
         "en": "Let's explore the palace this weekend.",
-        "th": "เสาร์อาทิตย์นี้ไปเดินชมพระราชวังกันเถอะ",
+        "th": "เสาร์อาทิตย์นี้ไปเดินชมพระราชวังกันเถอะครับ",
         "slots": [
           "palace"
         ],
@@ -2212,7 +2212,7 @@
       {
         "id": "p011-s3",
         "en": "Let's explore the capital this weekend.",
-        "th": "เสาร์อาทิตย์นี้ไปเที่ยวเมืองหลวงกันเถอะ",
+        "th": "เสาร์อาทิตย์นี้ไปเที่ยวเมืองหลวงกันเถอะครับ",
         "slots": [
           "capital"
         ],
@@ -2244,7 +2244,7 @@
       {
         "id": "p011-s4",
         "en": "Let's explore the ancient temple this weekend.",
-        "th": "เสาร์อาทิตย์นี้ไปเที่ยววัดโบราณกันเถอะ",
+        "th": "เสาร์อาทิตย์นี้ไปเที่ยววัดโบราณกันเถอะครับ",
         "slots": [
           "ancient temple"
         ],
@@ -2276,7 +2276,7 @@
       {
         "id": "p011-s5",
         "en": "Let's explore the vineyard this weekend.",
-        "th": "เสาร์อาทิตย์นี้ไปเที่ยวไร่องุ่นกันเถอะ",
+        "th": "เสาร์อาทิตย์นี้ไปเที่ยวไร่องุ่นกันเถอะครับ",
         "slots": [
           "vineyard"
         ],
@@ -2308,7 +2308,7 @@
       {
         "id": "p011-s6",
         "en": "Let's explore the national park this weekend.",
-        "th": "เสาร์อาทิตย์นี้ไปเที่ยวอุทยานแห่งชาติกันเถอะ",
+        "th": "เสาร์อาทิตย์นี้ไปเที่ยวอุทยานแห่งชาติกันเถอะครับ",
         "slots": [
           "national park"
         ],
@@ -2354,7 +2354,7 @@
       {
         "id": "p012-s1",
         "en": "I'm a bit nervous about the interview.",
-        "th": "ประหม่าเรื่องสัมภาษณ์งานนิดหน่อย",
+        "th": "ประหม่าเรื่องสัมภาษณ์งานนิดหน่อยครับ",
         "slots": [
           "nervous",
           "interview"
@@ -2389,7 +2389,7 @@
       {
         "id": "p012-s2",
         "en": "I'm a bit worried about the deadline.",
-        "th": "กังวลเรื่องเดดไลน์อยู่นิดหน่อย",
+        "th": "กังวลเรื่องเดดไลน์อยู่นิดหน่อยครับ",
         "slots": [
           "worried",
           "deadline"
@@ -2429,7 +2429,7 @@
       {
         "id": "p012-s3",
         "en": "I'm a bit confused about the itinerary.",
-        "th": "ยังงงๆ เรื่องแผนการเดินทางอยู่นิดหน่อย",
+        "th": "ยังงงๆ เรื่องแผนการเดินทางอยู่นิดหน่อยครับ",
         "slots": [
           "confused",
           "itinerary"
@@ -2463,7 +2463,7 @@
       {
         "id": "p012-s4",
         "en": "I'm a bit concerned about the budget.",
-        "th": "ห่วงเรื่องงบประมาณอยู่นิดหน่อย",
+        "th": "ห่วงเรื่องงบประมาณอยู่นิดหน่อยครับ",
         "slots": [
           "concerned",
           "budget"
@@ -2497,7 +2497,7 @@
       {
         "id": "p012-s5",
         "en": "I'm a bit curious about the tradition.",
-        "th": "ก็อยากรู้เรื่องประเพณีนี้อยู่เหมือนกันนะ",
+        "th": "ก็อยากรู้เรื่องประเพณีนี้อยู่เหมือนกันนะครับ",
         "slots": [
           "curious",
           "tradition"
@@ -2532,7 +2532,7 @@
       {
         "id": "p012-s6",
         "en": "I'm a bit hesitant about the contract.",
-        "th": "ยังลังเลเรื่องสัญญาอยู่นิดหน่อย",
+        "th": "ยังลังเลเรื่องสัญญาอยู่นิดหน่อยครับ",
         "slots": [
           "hesitant",
           "contract"
@@ -2575,7 +2575,7 @@
       {
         "id": "p013-s1",
         "en": "How was your long weekend?",
-        "th": "วันหยุดยาวเป็นไงบ้าง",
+        "th": "วันหยุดยาวเป็นไงบ้างครับ",
         "slots": [
           "long weekend"
         ],
@@ -2614,7 +2614,7 @@
       {
         "id": "p013-s2",
         "en": "How was your interview?",
-        "th": "สัมภาษณ์งานเป็นไงบ้าง",
+        "th": "สัมภาษณ์งานเป็นไงบ้างครับ",
         "slots": [
           "interview"
         ],
@@ -2647,7 +2647,7 @@
       {
         "id": "p013-s3",
         "en": "How was your birthday?",
-        "th": "วันเกิดเป็นไงบ้าง",
+        "th": "วันเกิดเป็นไงบ้างครับ",
         "slots": [
           "birthday"
         ],
@@ -2679,7 +2679,7 @@
       {
         "id": "p013-s4",
         "en": "How was your dentist appointment?",
-        "th": "ไปหาหมอฟันมาเป็นไงบ้าง",
+        "th": "ไปหาหมอฟันมาเป็นไงบ้างครับ",
         "slots": [
           "dentist appointment"
         ],
@@ -2712,7 +2712,7 @@
       {
         "id": "p013-s5",
         "en": "How was your Christmas?",
-        "th": "คริสต์มาสเป็นไงบ้าง",
+        "th": "คริสต์มาสเป็นไงบ้างครับ",
         "slots": [
           "Christmas"
         ],
@@ -2751,7 +2751,7 @@
       {
         "id": "p013-s6",
         "en": "How was your hiking trip?",
-        "th": "ไปเดินป่ามาเป็นไงบ้าง",
+        "th": "ไปเดินป่ามาเป็นไงบ้างครับ",
         "slots": [
           "hiking trip"
         ],
@@ -2998,7 +2998,7 @@
       {
         "id": "p015-s1",
         "en": "Please remind me to submit the report.",
-        "th": "ช่วยเตือนให้ส่งรายงานด้วยนะ",
+        "th": "ช่วยเตือนให้ส่งรายงานด้วยนะครับ",
         "slots": [
           "submit",
           "report"
@@ -3033,7 +3033,7 @@
       {
         "id": "p015-s2",
         "en": "Please remind me to confirm the reservation.",
-        "th": "ช่วยเตือนให้ยืนยันการจองด้วยนะ",
+        "th": "ช่วยเตือนให้ยืนยันการจองด้วยนะครับ",
         "slots": [
           "confirm",
           "reservation"
@@ -3067,7 +3067,7 @@
       {
         "id": "p015-s3",
         "en": "Please remind me to postpone the meeting.",
-        "th": "ช่วยเตือนให้เลื่อนประชุมด้วยนะ",
+        "th": "ช่วยเตือนให้เลื่อนประชุมด้วยนะครับ",
         "slots": [
           "postpone",
           "meeting"
@@ -3101,7 +3101,7 @@
       {
         "id": "p015-s4",
         "en": "Please remind me to sign the contract.",
-        "th": "ช่วยเตือนให้เซ็นสัญญาด้วยนะ",
+        "th": "ช่วยเตือนให้เซ็นสัญญาด้วยนะครับ",
         "slots": [
           "sign",
           "contract"
@@ -3135,7 +3135,7 @@
       {
         "id": "p015-s5",
         "en": "Please remind me to cancel the subscription.",
-        "th": "ช่วยเตือนให้ยกเลิกสมาชิกด้วยนะ",
+        "th": "ช่วยเตือนให้ยกเลิกสมาชิกด้วยนะครับ",
         "slots": [
           "cancel",
           "subscription"
@@ -3169,7 +3169,7 @@
       {
         "id": "p015-s6",
         "en": "Please remind me to check the forecast.",
-        "th": "ช่วยเตือนให้เช็กพยากรณ์อากาศด้วยนะ",
+        "th": "ช่วยเตือนให้เช็กพยากรณ์อากาศด้วยนะครับ",
         "slots": [
           "check",
           "forecast"
@@ -3210,7 +3210,7 @@
       {
         "id": "p016-s1",
         "en": "I really admire your confidence.",
-        "th": "ฉันชื่นชมความมั่นใจของคุณมากเลยนะ",
+        "th": "ผมชื่นชมความมั่นใจของคุณมากเลยนะครับ",
         "slots": [
           "confidence"
         ],
@@ -3243,7 +3243,7 @@
       {
         "id": "p016-s2",
         "en": "I really admire your teamwork.",
-        "th": "ฉันชื่นชมการทำงานเป็นทีมของพวกคุณมากเลยนะ",
+        "th": "ผมชื่นชมการทำงานเป็นทีมของพวกคุณมากเลยนะครับ",
         "slots": [
           "teamwork"
         ],
@@ -3282,7 +3282,7 @@
       {
         "id": "p016-s3",
         "en": "I really admire your creativity.",
-        "th": "ฉันชื่นชมความคิดสร้างสรรค์ของคุณมากเลยนะ",
+        "th": "ผมชื่นชมความคิดสร้างสรรค์ของคุณมากเลยนะครับ",
         "slots": [
           "creativity"
         ],
@@ -3314,7 +3314,7 @@
       {
         "id": "p016-s4",
         "en": "I really admire your discipline.",
-        "th": "ฉันชื่นชมความมีวินัยของคุณมากเลยนะ",
+        "th": "ผมชื่นชมความมีวินัยของคุณมากเลยนะครับ",
         "slots": [
           "discipline"
         ],
@@ -3347,7 +3347,7 @@
       {
         "id": "p016-s5",
         "en": "I really admire your attitude.",
-        "th": "ฉันชื่นชมทัศนคติของคุณมากเลยนะ",
+        "th": "ผมชื่นชมทัศนคติของคุณมากเลยนะครับ",
         "slots": [
           "attitude"
         ],
@@ -3380,7 +3380,7 @@
       {
         "id": "p016-s6",
         "en": "I really admire your resilience.",
-        "th": "ฉันชื่นชมความอึดสู้ไม่ถอยของคุณมากเลยนะ",
+        "th": "ผมชื่นชมความอึดสู้ไม่ถอยของคุณมากเลยนะครับ",
         "slots": [
           "resilience"
         ],
@@ -3420,7 +3420,7 @@
       {
         "id": "p017-s1",
         "en": "It's worth visiting the palace.",
-        "th": "พระราชวังน่าไปมากนะ คุ้มค่าเลย",
+        "th": "พระราชวังน่าไปมากนะ คุ้มค่าเลยครับ",
         "slots": [
           "palace"
         ],
@@ -3452,7 +3452,7 @@
       {
         "id": "p017-s2",
         "en": "It's worth visiting the ancient temple.",
-        "th": "วัดโบราณนั่นน่าไปมากนะ คุ้มค่าเลย",
+        "th": "วัดโบราณนั่นน่าไปมากนะ คุ้มค่าเลยครับ",
         "slots": [
           "ancient temple"
         ],
@@ -3484,7 +3484,7 @@
       {
         "id": "p017-s3",
         "en": "It's worth visiting the valley.",
-        "th": "หุบเขานั่นน่าไปมากนะ วิวสวยคุ้มเลย",
+        "th": "หุบเขานั่นน่าไปมากนะ วิวสวยคุ้มเลยครับ",
         "slots": [
           "valley"
         ],
@@ -3516,7 +3516,7 @@
       {
         "id": "p017-s4",
         "en": "It's worth visiting the statue.",
-        "th": "รูปปั้นนั่นน่าไปดูมากนะ คุ้มค่าเลย",
+        "th": "รูปปั้นนั่นน่าไปดูมากนะ คุ้มค่าเลยครับ",
         "slots": [
           "statue"
         ],
@@ -3549,7 +3549,7 @@
       {
         "id": "p017-s5",
         "en": "It's worth visiting the capital.",
-        "th": "เมืองหลวงน่าไปเที่ยวมากนะ คุ้มค่าเลย",
+        "th": "เมืองหลวงน่าไปเที่ยวมากนะ คุ้มค่าเลยครับ",
         "slots": [
           "capital"
         ],
@@ -3581,7 +3581,7 @@
       {
         "id": "p017-s6",
         "en": "It's worth visiting the glacier.",
-        "th": "ธารน้ำแข็งน่าไปดูมากนะ คุ้มค่าเลย",
+        "th": "ธารน้ำแข็งน่าไปดูมากนะ คุ้มค่าเลยครับ",
         "slots": [
           "glacier"
         ],
@@ -3622,7 +3622,7 @@
       {
         "id": "p018-s1",
         "en": "Why don't we postpone the meeting this time?",
-        "th": "ครั้งนี้เราเลื่อนประชุมออกไปก่อนดีไหม",
+        "th": "ครั้งนี้เราเลื่อนประชุมออกไปก่อนดีไหมครับ",
         "slots": [
           "postpone the meeting"
         ],
@@ -3655,7 +3655,7 @@
       {
         "id": "p018-s2",
         "en": "Why don't we combine the two reports this time?",
-        "th": "ครั้งนี้เรารวมสองรายงานเป็นฉบับเดียวกันดีไหม",
+        "th": "ครั้งนี้เรารวมสองรายงานเป็นฉบับเดียวกันดีไหมครับ",
         "slots": [
           "combine the two reports"
         ],
@@ -3688,7 +3688,7 @@
       {
         "id": "p018-s3",
         "en": "Why don't we try an alternative route this time?",
-        "th": "ครั้งนี้เราลองไปอีกเส้นทางนึงดีไหม",
+        "th": "ครั้งนี้เราลองไปอีกเส้นทางนึงดีไหมครับ",
         "slots": [
           "try an alternative route"
         ],
@@ -3720,7 +3720,7 @@
       {
         "id": "p018-s4",
         "en": "Why don't we order a traditional dessert this time?",
-        "th": "ครั้งนี้เราลองสั่งขนมแบบดั้งเดิมดูดีไหม",
+        "th": "ครั้งนี้เราลองสั่งขนมแบบดั้งเดิมดูดีไหมครับ",
         "slots": [
           "order a traditional dessert"
         ],
@@ -3754,7 +3754,7 @@
       {
         "id": "p018-s5",
         "en": "Why don't we explore the valley this time?",
-        "th": "ครั้งนี้เราไปสำรวจหุบเขากันดีไหม",
+        "th": "ครั้งนี้เราไปสำรวจหุบเขากันดีไหมครับ",
         "slots": [
           "explore the valley"
         ],
@@ -3788,7 +3788,7 @@
       {
         "id": "p018-s6",
         "en": "Why don't we reduce the budget this time?",
-        "th": "ครั้งนี้เราลดงบลงหน่อยดีไหม",
+        "th": "ครั้งนี้เราลดงบลงหน่อยดีไหมครับ",
         "slots": [
           "reduce the budget"
         ],
@@ -3829,7 +3829,7 @@
       {
         "id": "p019-s1",
         "en": "Sorry, I didn't mean to be rude.",
-        "th": "ขอโทษนะ ฉันไม่ได้ตั้งใจจะเสียมารยาท",
+        "th": "ขอโทษนะ ผมไม่ได้ตั้งใจจะเสียมารยาทครับ",
         "slots": [
           "rude"
         ],
@@ -3862,7 +3862,7 @@
       {
         "id": "p019-s2",
         "en": "Sorry, I didn't mean to be impatient.",
-        "th": "ขอโทษนะ ฉันไม่ได้ตั้งใจจะใจร้อน",
+        "th": "ขอโทษนะ ผมไม่ได้ตั้งใจจะใจร้อนครับ",
         "slots": [
           "impatient"
         ],
@@ -3895,7 +3895,7 @@
       {
         "id": "p019-s3",
         "en": "Sorry, I didn't mean to be careless.",
-        "th": "ขอโทษนะ ฉันไม่ได้ตั้งใจจะสะเพร่า",
+        "th": "ขอโทษนะ ผมไม่ได้ตั้งใจจะสะเพร่าครับ",
         "slots": [
           "careless"
         ],
@@ -3927,7 +3927,7 @@
       {
         "id": "p019-s4",
         "en": "Sorry, I didn't mean to be blunt.",
-        "th": "ขอโทษนะ ฉันไม่ได้ตั้งใจจะพูดตรงเกินไป",
+        "th": "ขอโทษนะ ผมไม่ได้ตั้งใจจะพูดตรงเกินไปครับ",
         "slots": [
           "blunt"
         ],
@@ -3960,7 +3960,7 @@
       {
         "id": "p019-s5",
         "en": "Sorry, I didn't mean to be disrespectful.",
-        "th": "ขอโทษนะ ฉันไม่ได้ตั้งใจจะไม่ให้เกียรติ",
+        "th": "ขอโทษนะ ผมไม่ได้ตั้งใจจะไม่ให้เกียรติครับ",
         "slots": [
           "disrespectful"
         ],
@@ -3993,7 +3993,7 @@
       {
         "id": "p019-s6",
         "en": "Sorry, I didn't mean to be judgmental.",
-        "th": "ขอโทษนะ ฉันไม่ได้ตั้งใจจะไปตัดสินใคร",
+        "th": "ขอโทษนะ ผมไม่ได้ตั้งใจจะไปตัดสินใครครับ",
         "slots": [
           "judgmental"
         ],
@@ -4034,7 +4034,7 @@
       {
         "id": "p020-s1",
         "en": "I suddenly realised I'd forgotten my boarding pass.",
-        "th": "จู่ๆ ฉันก็นึกขึ้นได้ว่าลืมบอร์ดดิ้งพาสมา",
+        "th": "จู่ๆ ผมก็นึกขึ้นได้ว่าลืมบอร์ดดิ้งพาสมาครับ",
         "slots": [
           "boarding pass"
         ],
@@ -4066,7 +4066,7 @@
       {
         "id": "p020-s2",
         "en": "I suddenly realised I'd forgotten my gym clothes.",
-        "th": "จู่ๆ ฉันก็นึกขึ้นได้ว่าลืมเอาชุดออกกำลังกายมา",
+        "th": "จู่ๆ ผมก็นึกขึ้นได้ว่าลืมเอาชุดออกกำลังกายมาครับ",
         "slots": [
           "gym clothes"
         ],
@@ -4098,7 +4098,7 @@
       {
         "id": "p020-s3",
         "en": "I suddenly realised I'd forgotten my portable charger.",
-        "th": "จู่ๆ ฉันก็นึกขึ้นได้ว่าลืมพาวเวอร์แบงก์มา",
+        "th": "จู่ๆ ผมก็นึกขึ้นได้ว่าลืมพาวเวอร์แบงก์มาครับ",
         "slots": [
           "portable charger"
         ],
@@ -4131,7 +4131,7 @@
       {
         "id": "p020-s4",
         "en": "I suddenly realised I'd forgotten my medicine.",
-        "th": "จู่ๆ ฉันก็นึกขึ้นได้ว่าลืมเอายามา",
+        "th": "จู่ๆ ผมก็นึกขึ้นได้ว่าลืมเอายามาครับ",
         "slots": [
           "medicine"
         ],
@@ -4163,7 +4163,7 @@
       {
         "id": "p020-s5",
         "en": "I suddenly realised I'd forgotten my PIN.",
-        "th": "จู่ๆ ฉันก็นึกขึ้นได้ว่าจำรหัส PIN ไม่ได้",
+        "th": "จู่ๆ ผมก็นึกขึ้นได้ว่าจำรหัส PIN ไม่ได้ครับ",
         "slots": [
           "PIN"
         ],
@@ -4195,7 +4195,7 @@
       {
         "id": "p020-s6",
         "en": "I suddenly realised I'd forgotten my driver's license.",
-        "th": "จู่ๆ ฉันก็นึกขึ้นได้ว่าลืมเอาใบขับขี่มา",
+        "th": "จู่ๆ ผมก็นึกขึ้นได้ว่าลืมเอาใบขับขี่มาครับ",
         "slots": [
           "driver's license"
         ],
@@ -4708,7 +4708,7 @@
       {
         "id": "p023-s1",
         "en": "Are you going to the festival this weekend?",
-        "th": "เสาร์อาทิตย์นี้ไปงานเทศกาลไหม",
+        "th": "เสาร์อาทิตย์นี้ไปงานเทศกาลไหมครับ",
         "slots": [
           "festival"
         ],
@@ -4747,7 +4747,7 @@
       {
         "id": "p023-s2",
         "en": "Are you going to the concert this weekend?",
-        "th": "เสาร์อาทิตย์นี้ไปคอนเสิร์ตไหม",
+        "th": "เสาร์อาทิตย์นี้ไปคอนเสิร์ตไหมครับ",
         "slots": [
           "concert"
         ],
@@ -4786,7 +4786,7 @@
       {
         "id": "p023-s3",
         "en": "Are you going to the exhibition this weekend?",
-        "th": "เสาร์อาทิตย์นี้ไปดูนิทรรศการไหม",
+        "th": "เสาร์อาทิตย์นี้ไปดูนิทรรศการไหมครับ",
         "slots": [
           "exhibition"
         ],
@@ -4818,7 +4818,7 @@
       {
         "id": "p023-s4",
         "en": "Are you going to the barbecue this weekend?",
-        "th": "เสาร์อาทิตย์นี้ไปงานบาร์บีคิวไหม",
+        "th": "เสาร์อาทิตย์นี้ไปงานบาร์บีคิวไหมครับ",
         "slots": [
           "barbecue"
         ],
@@ -4855,7 +4855,7 @@
       {
         "id": "p023-s5",
         "en": "Are you going to the rugby this weekend?",
-        "th": "เสาร์อาทิตย์นี้ไปดูรักบี้ไหม",
+        "th": "เสาร์อาทิตย์นี้ไปดูรักบี้ไหมครับ",
         "slots": [
           "rugby"
         ],
@@ -4894,7 +4894,7 @@
       {
         "id": "p023-s6",
         "en": "Are you going to the workshop this weekend?",
-        "th": "เสาร์อาทิตย์นี้ไปเวิร์กช็อปไหม",
+        "th": "เสาร์อาทิตย์นี้ไปเวิร์กช็อปไหมครับ",
         "slots": [
           "workshop"
         ],
@@ -5103,7 +5103,7 @@
       {
         "id": "p024-s6",
         "en": "Could you give me some feedback on my recipe?",
-        "th": "ช่วยชิมแล้วบอกหน่อยได้ไหมว่าสูตรอาหารของผมเป็นยังไง",
+        "th": "ช่วยชิมแล้วบอกหน่อยได้ไหมว่าสูตรอาหารของผมเป็นยังไงครับ",
         "slots": [
           "recipe"
         ],
@@ -5149,7 +5149,7 @@
       {
         "id": "p025-s1",
         "en": "The scenery here is absolutely breathtaking.",
-        "th": "วิวที่นี่สวยจนพูดไม่ออกเลย",
+        "th": "วิวที่นี่สวยจนพูดไม่ออกเลยครับ",
         "slots": [
           "scenery"
         ],
@@ -5182,7 +5182,7 @@
       {
         "id": "p025-s2",
         "en": "The valley here is absolutely breathtaking.",
-        "th": "หุบเขาที่นี่สวยจนตะลึงเลย",
+        "th": "หุบเขาที่นี่สวยจนตะลึงเลยครับ",
         "slots": [
           "valley"
         ],
@@ -5214,7 +5214,7 @@
       {
         "id": "p025-s3",
         "en": "The glacier here is absolutely breathtaking.",
-        "th": "ธารน้ำแข็งที่นี่สวยจนตะลึงเลย",
+        "th": "ธารน้ำแข็งที่นี่สวยจนตะลึงเลยครับ",
         "slots": [
           "glacier"
         ],
@@ -5252,7 +5252,7 @@
       {
         "id": "p025-s4",
         "en": "The fjord here is absolutely breathtaking.",
-        "th": "ฟยอร์ดที่นี่สวยจนตะลึงเลย",
+        "th": "ฟยอร์ดที่นี่สวยจนตะลึงเลยครับ",
         "slots": [
           "fjord"
         ],
@@ -5285,7 +5285,7 @@
       {
         "id": "p025-s5",
         "en": "The skyline here is absolutely breathtaking.",
-        "th": "วิวตึกสูงที่นี่สวยจนตะลึงเลย",
+        "th": "วิวตึกสูงที่นี่สวยจนตะลึงเลยครับ",
         "slots": [
           "skyline"
         ],
@@ -5318,7 +5318,7 @@
       {
         "id": "p025-s6",
         "en": "The palace here is absolutely breathtaking.",
-        "th": "พระราชวังที่นี่สวยอลังการมากเลย",
+        "th": "พระราชวังที่นี่สวยอลังการมากเลยครับ",
         "slots": [
           "palace"
         ],
@@ -5358,7 +5358,7 @@
       {
         "id": "p026-s1",
         "en": "Is the meeting still on for Monday?",
-        "th": "ประชุมวันจันทร์ยังมีเหมือนเดิมใช่ไหมคะ",
+        "th": "ประชุมวันจันทร์ยังมีเหมือนเดิมใช่ไหมครับ",
         "slots": [
           "meeting",
           "Monday"
@@ -5398,7 +5398,7 @@
       {
         "id": "p026-s2",
         "en": "Is the interview still on for tomorrow morning?",
-        "th": "สัมภาษณ์พรุ่งนี้เช้ายังมีอยู่ใช่ไหมคะ",
+        "th": "สัมภาษณ์พรุ่งนี้เช้ายังมีอยู่ใช่ไหมครับ",
         "slots": [
           "interview",
           "tomorrow morning"
@@ -5438,7 +5438,7 @@
       {
         "id": "p026-s3",
         "en": "Is the dentist appointment still on for Thursday?",
-        "th": "นัดหมอฟันวันพฤหัสยังเหมือนเดิมใช่ไหมคะ",
+        "th": "นัดหมอฟันวันพฤหัสยังเหมือนเดิมใช่ไหมครับ",
         "slots": [
           "dentist appointment",
           "Thursday"
@@ -5478,7 +5478,7 @@
       {
         "id": "p026-s4",
         "en": "Is the workshop still on for this afternoon?",
-        "th": "เวิร์กช็อปบ่ายนี้ยังจัดอยู่ใช่ไหมคะ",
+        "th": "เวิร์กช็อปบ่ายนี้ยังจัดอยู่ใช่ไหมครับ",
         "slots": [
           "workshop",
           "this afternoon"
@@ -5517,7 +5517,7 @@
       {
         "id": "p026-s5",
         "en": "Is the webinar still on for 10 am?",
-        "th": "เว็บบินาร์สิบโมงยังมีอยู่ใช่ไหมคะ",
+        "th": "เว็บบินาร์สิบโมงยังมีอยู่ใช่ไหมครับ",
         "slots": [
           "webinar",
           "10 am"
@@ -5551,7 +5551,7 @@
       {
         "id": "p026-s6",
         "en": "Is the team barbecue still on for Saturday?",
-        "th": "ปาร์ตี้บาร์บีคิวของทีมวันเสาร์ยังมีอยู่ใช่ไหมคะ",
+        "th": "ปาร์ตี้บาร์บีคิวของทีมวันเสาร์ยังมีอยู่ใช่ไหมครับ",
         "slots": [
           "team barbecue",
           "Saturday"
@@ -5604,7 +5604,7 @@
       {
         "id": "p027-s1",
         "en": "I'd like a window seat, please.",
-        "th": "ขอที่นั่งริมหน้าต่างค่ะ",
+        "th": "ขอที่นั่งริมหน้าต่างครับ",
         "slots": [
           "a window seat"
         ],
@@ -5636,7 +5636,7 @@
       {
         "id": "p027-s2",
         "en": "I'd like an aisle seat, please.",
-        "th": "ขอที่นั่งริมทางเดินค่ะ",
+        "th": "ขอที่นั่งริมทางเดินครับ",
         "slots": [
           "an aisle seat"
         ],
@@ -5669,7 +5669,7 @@
       {
         "id": "p027-s3",
         "en": "I'd like a refund, please.",
-        "th": "ขอคืนเงินค่ะ",
+        "th": "ขอคืนเงินครับ",
         "slots": [
           "a refund"
         ],
@@ -5707,7 +5707,7 @@
       {
         "id": "p027-s4",
         "en": "I'd like a vegetarian meal, please.",
-        "th": "ขออาหารมังสวิรัติค่ะ",
+        "th": "ขออาหารมังสวิรัติครับ",
         "slots": [
           "a vegetarian meal"
         ],
@@ -5739,7 +5739,7 @@
       {
         "id": "p027-s5",
         "en": "I'd like a late check-out, please.",
-        "th": "ขอเช็กเอาต์ช้าหน่อยได้ไหมคะ",
+        "th": "ขอเช็กเอาต์ช้าหน่อยได้ไหมครับ",
         "slots": [
           "a late check-out"
         ],
@@ -5777,7 +5777,7 @@
       {
         "id": "p027-s6",
         "en": "I'd like a gift card, please.",
-        "th": "ขอบัตรของขวัญใบหนึ่งค่ะ",
+        "th": "ขอบัตรของขวัญใบหนึ่งครับ",
         "slots": [
           "a gift card"
         ],
@@ -5817,7 +5817,7 @@
       {
         "id": "p028-s1",
         "en": "I've recently taken up hiking.",
-        "th": "ช่วงนี้เริ่มไปเดินป่าค่ะ",
+        "th": "ช่วงนี้เริ่มไปเดินป่าครับ",
         "slots": [
           "hiking"
         ],
@@ -5849,7 +5849,7 @@
       {
         "id": "p028-s2",
         "en": "I've recently taken up meditation.",
-        "th": "ช่วงนี้เริ่มนั่งสมาธิค่ะ",
+        "th": "ช่วงนี้เริ่มนั่งสมาธิครับ",
         "slots": [
           "meditation"
         ],
@@ -5877,7 +5877,7 @@
       {
         "id": "p028-s3",
         "en": "I've recently taken up the guitar.",
-        "th": "ช่วงนี้เริ่มหัดเล่นกีตาร์ค่ะ",
+        "th": "ช่วงนี้เริ่มหัดเล่นกีตาร์ครับ",
         "slots": [
           "the guitar"
         ],
@@ -5909,7 +5909,7 @@
       {
         "id": "p028-s4",
         "en": "I've recently taken up cooking traditional Thai food.",
-        "th": "ช่วงนี้เริ่มหัดทำอาหารไทยแบบดั้งเดิมค่ะ",
+        "th": "ช่วงนี้เริ่มหัดทำอาหารไทยแบบดั้งเดิมครับ",
         "slots": [
           "cooking traditional Thai food"
         ],
@@ -5941,7 +5941,7 @@
       {
         "id": "p028-s5",
         "en": "I've recently taken up a Maori language course.",
-        "th": "ช่วงนี้เริ่มเรียนภาษาเมารีค่ะ",
+        "th": "ช่วงนี้เริ่มเรียนภาษาเมารีครับ",
         "slots": [
           "a Maori language course"
         ],
@@ -5973,7 +5973,7 @@
       {
         "id": "p028-s6",
         "en": "I've recently taken up volunteer work.",
-        "th": "ช่วงนี้เริ่มไปทำงานอาสาค่ะ",
+        "th": "ช่วงนี้เริ่มไปทำงานอาสาครับ",
         "slots": [
           "volunteer work"
         ],
@@ -6014,7 +6014,7 @@
       {
         "id": "p029-s1",
         "en": "I'll look into it and get back to you.",
-        "th": "เดี๋ยวขอดูเรื่องนี้ก่อนแล้วจะติดต่อกลับไปนะคะ",
+        "th": "เดี๋ยวขอดูเรื่องนี้ก่อนแล้วจะติดต่อกลับไปนะครับ",
         "slots": [
           "look into it"
         ],
@@ -6046,7 +6046,7 @@
       {
         "id": "p029-s2",
         "en": "I'll check with my manager and get back to you.",
-        "th": "เดี๋ยวขอเช็กกับผู้จัดการก่อนแล้วจะติดต่อกลับไปนะคะ",
+        "th": "เดี๋ยวขอเช็กกับผู้จัดการก่อนแล้วจะติดต่อกลับไปนะครับ",
         "slots": [
           "check with my manager"
         ],
@@ -6079,7 +6079,7 @@
       {
         "id": "p029-s3",
         "en": "I'll ask my colleague and get back to you.",
-        "th": "เดี๋ยวขอถามเพื่อนร่วมงานก่อนแล้วจะติดต่อกลับไปนะคะ",
+        "th": "เดี๋ยวขอถามเพื่อนร่วมงานก่อนแล้วจะติดต่อกลับไปนะครับ",
         "slots": [
           "ask my colleague"
         ],
@@ -6112,7 +6112,7 @@
       {
         "id": "p029-s4",
         "en": "I'll review the contract and get back to you.",
-        "th": "เดี๋ยวขออ่านสัญญาให้ละเอียดก่อนแล้วจะติดต่อกลับไปนะคะ",
+        "th": "เดี๋ยวขออ่านสัญญาให้ละเอียดก่อนแล้วจะติดต่อกลับไปนะครับ",
         "slots": [
           "review the contract"
         ],
@@ -6145,7 +6145,7 @@
       {
         "id": "p029-s5",
         "en": "I'll find out the price and get back to you.",
-        "th": "เดี๋ยวขอเช็กราคาก่อนแล้วจะติดต่อกลับไปนะคะ",
+        "th": "เดี๋ยวขอเช็กราคาก่อนแล้วจะติดต่อกลับไปนะครับ",
         "slots": [
           "find out the price"
         ],
@@ -6177,7 +6177,7 @@
       {
         "id": "p029-s6",
         "en": "I'll confirm the dates and get back to you.",
-        "th": "เดี๋ยวขอยืนยันวันก่อนแล้วจะติดต่อกลับไปนะคะ",
+        "th": "เดี๋ยวขอยืนยันวันก่อนแล้วจะติดต่อกลับไปนะครับ",
         "slots": [
           "confirm the dates"
         ],
@@ -6218,7 +6218,7 @@
       {
         "id": "p030-s1",
         "en": "We decided to stay inside because of the storm.",
-        "th": "เราเลยตัดสินใจอยู่แต่ในบ้านเพราะพายุเข้า",
+        "th": "เราเลยตัดสินใจอยู่แต่ในบ้านเพราะพายุเข้าครับ",
         "slots": [
           "stay inside",
           "storm"
@@ -6251,7 +6251,7 @@
       {
         "id": "p030-s2",
         "en": "We decided to postpone the trip because of the weather forecast.",
-        "th": "เราตัดสินใจเลื่อนทริปออกไปเพราะพยากรณ์อากาศไม่ดี",
+        "th": "เราตัดสินใจเลื่อนทริปออกไปเพราะพยากรณ์อากาศไม่ดีครับ",
         "slots": [
           "postpone the trip",
           "weather forecast"
@@ -6285,7 +6285,7 @@
       {
         "id": "p030-s3",
         "en": "We decided to take a taxi because of the rush hour.",
-        "th": "เราตัดสินใจนั่งแท็กซี่เพราะเป็นชั่วโมงเร่งด่วน",
+        "th": "เราตัดสินใจนั่งแท็กซี่เพราะเป็นชั่วโมงเร่งด่วนครับ",
         "slots": [
           "take a taxi",
           "rush hour"
@@ -6319,7 +6319,7 @@
       {
         "id": "p030-s4",
         "en": "We decided to skip the valley walk because of the mist.",
-        "th": "เราตัดสินใจไม่ไปเดินในหุบเขาเพราะหมอกลงหนา",
+        "th": "เราตัดสินใจไม่ไปเดินในหุบเขาเพราะหมอกลงหนาครับ",
         "slots": [
           "skip the valley walk",
           "mist"
@@ -6353,7 +6353,7 @@
       {
         "id": "p030-s5",
         "en": "We decided to change our itinerary because of the flood.",
-        "th": "เราตัดสินใจเปลี่ยนแผนการเดินทางเพราะน้ำท่วม",
+        "th": "เราตัดสินใจเปลี่ยนแผนการเดินทางเพราะน้ำท่วมครับ",
         "slots": [
           "change our itinerary",
           "flood"
@@ -6388,7 +6388,7 @@
       {
         "id": "p030-s6",
         "en": "We decided to stay at a hostel because of the budget.",
-        "th": "เราตัดสินใจพักโฮสเทลเพราะงบมีจำกัด",
+        "th": "เราตัดสินใจพักโฮสเทลเพราะงบมีจำกัดครับ",
         "slots": [
           "stay at a hostel",
           "budget"
@@ -6497,7 +6497,7 @@
       {
         "id": "p031-s3",
         "en": "Is the valley far from the campsite?",
-        "th": "หุบเขาอยู่ไกลจากที่ตั้งแคมป์ไหม",
+        "th": "หุบเขาอยู่ไกลจากที่ตั้งแคมป์ไหมครับ",
         "slots": [
           "valley",
           "campsite"
@@ -6530,7 +6530,7 @@
       {
         "id": "p031-s4",
         "en": "Is the terminal far from the city centre?",
-        "th": "อาคารผู้โดยสารอยู่ไกลจากในเมืองไหม",
+        "th": "อาคารผู้โดยสารอยู่ไกลจากในเมืองไหมครับ",
         "slots": [
           "terminal",
           "city centre"
@@ -6563,7 +6563,7 @@
       {
         "id": "p031-s5",
         "en": "Is the glacier far from the guesthouse?",
-        "th": "ธารน้ำแข็งอยู่ไกลจากเกสต์เฮาส์ไหม",
+        "th": "ธารน้ำแข็งอยู่ไกลจากเกสต์เฮาส์ไหมครับ",
         "slots": [
           "glacier",
           "guesthouse"
@@ -6597,7 +6597,7 @@
       {
         "id": "p031-s6",
         "en": "Is the vineyard far from the harbour?",
-        "th": "ไร่องุ่นอยู่ไกลจากท่าเรือไหม",
+        "th": "ไร่องุ่นอยู่ไกลจากท่าเรือไหมครับ",
         "slots": [
           "vineyard",
           "harbour"
@@ -6638,7 +6638,7 @@
       {
         "id": "p032-s1",
         "en": "What do you usually do on your birthday?",
-        "th": "ปกติวันเกิดคุณทำอะไรบ้าง",
+        "th": "ปกติวันเกิดคุณทำอะไรบ้างครับ",
         "slots": [
           "your birthday"
         ],
@@ -6671,7 +6671,7 @@
       {
         "id": "p032-s2",
         "en": "What do you usually do on Christmas?",
-        "th": "ปกติวันคริสต์มาสคุณทำอะไรบ้าง",
+        "th": "ปกติวันคริสต์มาสคุณทำอะไรบ้างครับ",
         "slots": [
           "Christmas"
         ],
@@ -6704,7 +6704,7 @@
       {
         "id": "p032-s3",
         "en": "What do you usually do on New Year?",
-        "th": "ปกติวันปีใหม่คุณทำอะไรบ้าง",
+        "th": "ปกติวันปีใหม่คุณทำอะไรบ้างครับ",
         "slots": [
           "New Year"
         ],
@@ -6737,7 +6737,7 @@
       {
         "id": "p032-s4",
         "en": "What do you usually do on a long weekend?",
-        "th": "ปกติวันหยุดยาวคุณทำอะไรบ้าง",
+        "th": "ปกติวันหยุดยาวคุณทำอะไรบ้างครับ",
         "slots": [
           "a long weekend"
         ],
@@ -6770,7 +6770,7 @@
       {
         "id": "p032-s5",
         "en": "What do you usually do on public holidays?",
-        "th": "ปกติวันหยุดนักขัตฤกษ์คุณทำอะไรบ้าง",
+        "th": "ปกติวันหยุดนักขัตฤกษ์คุณทำอะไรบ้างครับ",
         "slots": [
           "public holidays"
         ],
@@ -6803,7 +6803,7 @@
       {
         "id": "p032-s6",
         "en": "What do you usually do on your anniversary?",
-        "th": "ปกติวันครบรอบคุณทำอะไรกันบ้าง",
+        "th": "ปกติวันครบรอบคุณทำอะไรกันบ้างครับ",
         "slots": [
           "your anniversary"
         ],
@@ -6849,7 +6849,7 @@
       {
         "id": "p033-s1",
         "en": "Could you clarify that, please?",
-        "th": "ช่วยอธิบายตรงนั้นให้ชัดอีกทีได้ไหมคะ",
+        "th": "ช่วยอธิบายตรงนั้นให้ชัดอีกทีได้ไหมครับ",
         "slots": [
           "clarify"
         ],
@@ -6882,7 +6882,7 @@
       {
         "id": "p033-s2",
         "en": "Could you describe that, please?",
-        "th": "ช่วยบรรยายให้ฟังหน่อยได้ไหมคะว่ามันเป็นยังไง",
+        "th": "ช่วยบรรยายให้ฟังหน่อยได้ไหมว่ามันเป็นยังไงครับ",
         "slots": [
           "describe"
         ],
@@ -6915,7 +6915,7 @@
       {
         "id": "p033-s3",
         "en": "Could you summarize that, please?",
-        "th": "ช่วยสรุปสั้นๆ ให้หน่อยได้ไหมคะ",
+        "th": "ช่วยสรุปสั้นๆ ให้หน่อยได้ไหมครับ",
         "slots": [
           "summarize"
         ],
@@ -6947,7 +6947,7 @@
       {
         "id": "p033-s4",
         "en": "Could you forward that, please?",
-        "th": "ช่วยฟอร์เวิร์ดอันนั้นมาให้หน่อยได้ไหมคะ",
+        "th": "ช่วยฟอร์เวิร์ดอันนั้นมาให้หน่อยได้ไหมครับ",
         "slots": [
           "forward"
         ],
@@ -6980,7 +6980,7 @@
       {
         "id": "p033-s5",
         "en": "Could you scan that, please?",
-        "th": "ช่วยสแกนเอกสารนั้นให้หน่อยได้ไหมคะ",
+        "th": "ช่วยสแกนเอกสารนั้นให้หน่อยได้ไหมครับ",
         "slots": [
           "scan"
         ],
@@ -7012,7 +7012,7 @@
       {
         "id": "p033-s6",
         "en": "Could you confirm that, please?",
-        "th": "ช่วยยืนยันอีกทีได้ไหมคะ",
+        "th": "ช่วยยืนยันอีกทีได้ไหมครับ",
         "slots": [
           "confirm"
         ],
@@ -7052,7 +7052,7 @@
       {
         "id": "p034-s1",
         "en": "I need to submit the report today.",
-        "th": "วันนี้ฉันต้องส่งรายงาน",
+        "th": "วันนี้ผมต้องส่งรายงานครับ",
         "slots": [
           "submit",
           "report"
@@ -7092,7 +7092,7 @@
       {
         "id": "p034-s2",
         "en": "I need to sign the contract today.",
-        "th": "วันนี้ฉันต้องเซ็นสัญญา",
+        "th": "วันนี้ผมต้องเซ็นสัญญาครับ",
         "slots": [
           "sign",
           "contract"
@@ -7127,7 +7127,7 @@
       {
         "id": "p034-s3",
         "en": "I need to print the agenda today.",
-        "th": "วันนี้ฉันต้องปริ้นต์วาระการประชุม",
+        "th": "วันนี้ผมต้องปริ้นต์วาระการประชุมครับ",
         "slots": [
           "print",
           "agenda"
@@ -7161,7 +7161,7 @@
       {
         "id": "p034-s4",
         "en": "I need to update the budget today.",
-        "th": "วันนี้ฉันต้องอัปเดตงบประมาณ",
+        "th": "วันนี้ผมต้องอัปเดตงบประมาณครับ",
         "slots": [
           "update",
           "budget"
@@ -7200,7 +7200,7 @@
       {
         "id": "p034-s5",
         "en": "I need to confirm the reservation today.",
-        "th": "วันนี้ฉันต้องโทรยืนยันการจอง",
+        "th": "วันนี้ผมต้องโทรยืนยันการจองครับ",
         "slots": [
           "confirm",
           "reservation"
@@ -7234,7 +7234,7 @@
       {
         "id": "p034-s6",
         "en": "I need to review the proposal today.",
-        "th": "วันนี้ฉันต้องตรวจดูข้อเสนอโครงการ",
+        "th": "วันนี้ผมต้องตรวจดูข้อเสนอโครงการครับ",
         "slots": [
           "review",
           "proposal"
@@ -7276,7 +7276,7 @@
       {
         "id": "p035-s1",
         "en": "Is there a clinic near here?",
-        "th": "แถวนี้มีคลินิกไหม",
+        "th": "แถวนี้มีคลินิกไหมครับ",
         "slots": [
           "clinic"
         ],
@@ -7308,7 +7308,7 @@
       {
         "id": "p035-s2",
         "en": "Is there a petrol station near here?",
-        "th": "แถวนี้มีปั๊มน้ำมันไหม",
+        "th": "แถวนี้มีปั๊มน้ำมันไหมครับ",
         "slots": [
           "petrol station"
         ],
@@ -7335,7 +7335,7 @@
       {
         "id": "p035-s3",
         "en": "Is there a hostel near here?",
-        "th": "แถวนี้มีโฮสเทลไหม",
+        "th": "แถวนี้มีโฮสเทลไหมครับ",
         "slots": [
           "hostel"
         ],
@@ -7367,7 +7367,7 @@
       {
         "id": "p035-s4",
         "en": "Is there a co-working space near here?",
-        "th": "แถวนี้มีโคเวิร์กกิ้งสเปซไหม",
+        "th": "แถวนี้มีโคเวิร์กกิ้งสเปซไหมครับ",
         "slots": [
           "co-working space"
         ],
@@ -7399,7 +7399,7 @@
       {
         "id": "p035-s5",
         "en": "Is there a palace near here?",
-        "th": "แถวนี้มีพระราชวังไหม",
+        "th": "แถวนี้มีพระราชวังไหมครับ",
         "slots": [
           "palace"
         ],
@@ -7432,7 +7432,7 @@
       {
         "id": "p035-s6",
         "en": "Is there a duty-free shop near here?",
-        "th": "แถวนี้มีร้านดิวตี้ฟรีไหม",
+        "th": "แถวนี้มีร้านดิวตี้ฟรีไหมครับ",
         "slots": [
           "duty-free shop"
         ],
@@ -7472,7 +7472,7 @@
       {
         "id": "p036-s1",
         "en": "Make sure you pack your raincoat.",
-        "th": "อย่าลืมเอาเสื้อกันฝนใส่กระเป๋าไปด้วยนะ",
+        "th": "อย่าลืมเอาเสื้อกันฝนใส่กระเป๋าไปด้วยนะครับ",
         "slots": [
           "raincoat"
         ],
@@ -7504,7 +7504,7 @@
       {
         "id": "p036-s2",
         "en": "Make sure you pack your gloves.",
-        "th": "อย่าลืมเอาถุงมือไปด้วยนะ",
+        "th": "อย่าลืมเอาถุงมือไปด้วยนะครับ",
         "slots": [
           "gloves"
         ],
@@ -7537,7 +7537,7 @@
       {
         "id": "p036-s3",
         "en": "Make sure you pack your sunscreen.",
-        "th": "อย่าลืมเอาครีมกันแดดไปด้วยนะ",
+        "th": "อย่าลืมเอาครีมกันแดดไปด้วยนะครับ",
         "slots": [
           "sunscreen"
         ],
@@ -7570,7 +7570,7 @@
       {
         "id": "p036-s4",
         "en": "Make sure you pack your swimsuit.",
-        "th": "อย่าลืมเอาชุดว่ายน้ำไปด้วยนะ",
+        "th": "อย่าลืมเอาชุดว่ายน้ำไปด้วยนะครับ",
         "slots": [
           "swimsuit"
         ],
@@ -7597,7 +7597,7 @@
       {
         "id": "p036-s5",
         "en": "Make sure you pack your sleeping bag.",
-        "th": "อย่าลืมเอาถุงนอนไปด้วยนะ",
+        "th": "อย่าลืมเอาถุงนอนไปด้วยนะครับ",
         "slots": [
           "sleeping bag"
         ],
@@ -7635,7 +7635,7 @@
       {
         "id": "p036-s6",
         "en": "Make sure you pack your adapter.",
-        "th": "อย่าลืมเอาปลั๊กแปลงไปด้วยนะ",
+        "th": "อย่าลืมเอาปลั๊กแปลงไปด้วยนะครับ",
         "slots": [
           "adapter"
         ],
@@ -7675,7 +7675,7 @@
       {
         "id": "p037-s1",
         "en": "Could you tell me more about the project?",
-        "th": "ช่วยเล่าเรื่องโปรเจกต์เพิ่มหน่อยได้ไหม",
+        "th": "ช่วยเล่าเรื่องโปรเจกต์เพิ่มหน่อยได้ไหมครับ",
         "slots": [
           "project"
         ],
@@ -7708,7 +7708,7 @@
       {
         "id": "p037-s2",
         "en": "Could you tell me more about the new system?",
-        "th": "ช่วยเล่าเรื่องระบบใหม่เพิ่มหน่อยได้ไหม",
+        "th": "ช่วยเล่าเรื่องระบบใหม่เพิ่มหน่อยได้ไหมครับ",
         "slots": [
           "new system"
         ],
@@ -7741,7 +7741,7 @@
       {
         "id": "p037-s3",
         "en": "Could you tell me more about the job position?",
-        "th": "ช่วยเล่าเรื่องตำแหน่งงานเพิ่มหน่อยได้ไหม",
+        "th": "ช่วยเล่าเรื่องตำแหน่งงานเพิ่มหน่อยได้ไหมครับ",
         "slots": [
           "job position"
         ],
@@ -7774,7 +7774,7 @@
       {
         "id": "p037-s4",
         "en": "Could you tell me more about the training course?",
-        "th": "ช่วยเล่าเรื่องคอร์สอบรมเพิ่มหน่อยได้ไหม",
+        "th": "ช่วยเล่าเรื่องคอร์สอบรมเพิ่มหน่อยได้ไหมครับ",
         "slots": [
           "training course"
         ],
@@ -7807,7 +7807,7 @@
       {
         "id": "p037-s5",
         "en": "Could you tell me more about the schedule?",
-        "th": "ช่วยเล่าเรื่องตารางเวลาเพิ่มหน่อยได้ไหม",
+        "th": "ช่วยเล่าเรื่องตารางเวลาเพิ่มหน่อยได้ไหมครับ",
         "slots": [
           "schedule"
         ],
@@ -7840,7 +7840,7 @@
       {
         "id": "p037-s6",
         "en": "Could you tell me more about the problem with the server?",
-        "th": "ช่วยเล่าปัญหาของเซิร์ฟเวอร์เพิ่มหน่อยได้ไหม",
+        "th": "ช่วยเล่าปัญหาของเซิร์ฟเวอร์เพิ่มหน่อยได้ไหมครับ",
         "slots": [
           "problem with the server"
         ],
@@ -7881,7 +7881,7 @@
       {
         "id": "p038-s1",
         "en": "I'm responsible for customer support.",
-        "th": "ฉันรับผิดชอบงานดูแลลูกค้า",
+        "th": "ผมรับผิดชอบงานดูแลลูกค้าครับ",
         "slots": [
           "customer support"
         ],
@@ -7913,7 +7913,7 @@
       {
         "id": "p038-s2",
         "en": "I'm responsible for the monthly report.",
-        "th": "ฉันรับผิดชอบรายงานประจำเดือน",
+        "th": "ผมรับผิดชอบรายงานประจำเดือนครับ",
         "slots": [
           "the monthly report"
         ],
@@ -7945,7 +7945,7 @@
       {
         "id": "p038-s3",
         "en": "I'm responsible for testing the new app.",
-        "th": "ฉันรับผิดชอบการทดสอบแอปใหม่",
+        "th": "ผมรับผิดชอบการทดสอบแอปใหม่ครับ",
         "slots": [
           "testing the new app"
         ],
@@ -7977,7 +7977,7 @@
       {
         "id": "p038-s4",
         "en": "I'm responsible for our team's budget.",
-        "th": "ฉันรับผิดชอบงบของทีม",
+        "th": "ผมรับผิดชอบงบของทีมครับ",
         "slots": [
           "our team's budget"
         ],
@@ -8009,7 +8009,7 @@
       {
         "id": "p038-s5",
         "en": "I'm responsible for training new staff.",
-        "th": "ฉันรับผิดชอบการสอนงานพนักงานใหม่",
+        "th": "ผมรับผิดชอบการสอนงานพนักงานใหม่ครับ",
         "slots": [
           "training new staff"
         ],
@@ -8043,7 +8043,7 @@
       {
         "id": "p038-s6",
         "en": "I'm responsible for the company website.",
-        "th": "ฉันรับผิดชอบเว็บไซต์ของบริษัท",
+        "th": "ผมรับผิดชอบเว็บไซต์ของบริษัทครับ",
         "slots": [
           "the company website"
         ],
@@ -8083,7 +8083,7 @@
       {
         "id": "p039-s1",
         "en": "Would you mind if I left early today?",
-        "th": "วันนี้ขอกลับก่อนได้ไหม",
+        "th": "วันนี้ขอกลับก่อนได้ไหมครับ",
         "slots": [
           "left early today"
         ],
@@ -8122,7 +8122,7 @@
       {
         "id": "p039-s2",
         "en": "Would you mind if I joined the meeting online?",
-        "th": "ขอเข้าประชุมแบบออนไลน์ได้ไหม",
+        "th": "ขอเข้าประชุมแบบออนไลน์ได้ไหมครับ",
         "slots": [
           "joined the meeting online"
         ],
@@ -8154,7 +8154,7 @@
       {
         "id": "p039-s3",
         "en": "Would you mind if I asked for your advice?",
-        "th": "ขอคำแนะนำหน่อยได้ไหม",
+        "th": "ขอคำแนะนำหน่อยได้ไหมครับ",
         "slots": [
           "asked for your advice"
         ],
@@ -8182,7 +8182,7 @@
       {
         "id": "p039-s4",
         "en": "Would you mind if I opened the window?",
-        "th": "ขอเปิดหน้าต่างได้ไหม",
+        "th": "ขอเปิดหน้าต่างได้ไหมครับ",
         "slots": [
           "opened the window"
         ],
@@ -8210,7 +8210,7 @@
       {
         "id": "p039-s5",
         "en": "Would you mind if I borrowed your charger?",
-        "th": "ขอยืมที่ชาร์จหน่อยได้ไหม",
+        "th": "ขอยืมที่ชาร์จหน่อยได้ไหมครับ",
         "slots": [
           "borrowed your charger"
         ],
@@ -8243,7 +8243,7 @@
       {
         "id": "p039-s6",
         "en": "Would you mind if I took a short break?",
-        "th": "ขอพักสักครู่ได้ไหม",
+        "th": "ขอพักสักครู่ได้ไหมครับ",
         "slots": [
           "took a short break"
         ],
@@ -8283,7 +8283,7 @@
       {
         "id": "p040-s1",
         "en": "Let me double-check the price tag.",
-        "th": "ขอเช็กป้ายราคาอีกรอบ",
+        "th": "ขอเช็กป้ายราคาอีกรอบครับ",
         "slots": [
           "price tag"
         ],
@@ -8316,7 +8316,7 @@
       {
         "id": "p040-s2",
         "en": "Let me double-check the vehicle registration.",
-        "th": "ขอเช็กทะเบียนรถอีกรอบ",
+        "th": "ขอเช็กทะเบียนรถอีกรอบครับ",
         "slots": [
           "vehicle registration"
         ],
@@ -8348,7 +8348,7 @@
       {
         "id": "p040-s3",
         "en": "Let me double-check the departure time.",
-        "th": "ขอเช็กเวลาออกเดินทางอีกรอบ",
+        "th": "ขอเช็กเวลาออกเดินทางอีกรอบครับ",
         "slots": [
           "departure time"
         ],
@@ -8381,7 +8381,7 @@
       {
         "id": "p040-s4",
         "en": "Let me double-check the invoice.",
-        "th": "ขอเช็กใบแจ้งหนี้อีกรอบ",
+        "th": "ขอเช็กใบแจ้งหนี้อีกรอบครับ",
         "slots": [
           "invoice"
         ],
@@ -8413,7 +8413,7 @@
       {
         "id": "p040-s5",
         "en": "Let me double-check the specification.",
-        "th": "ขอเช็กรายละเอียดข้อกำหนดอีกรอบ",
+        "th": "ขอเช็กรายละเอียดข้อกำหนดอีกรอบครับ",
         "slots": [
           "specification"
         ],
@@ -8445,7 +8445,7 @@
       {
         "id": "p040-s6",
         "en": "Let me double-check the password.",
-        "th": "ขอเช็กรหัสผ่านอีกรอบ",
+        "th": "ขอเช็กรหัสผ่านอีกรอบครับ",
         "slots": [
           "password"
         ],
@@ -8485,7 +8485,7 @@
       {
         "id": "p041-s1",
         "en": "I'm having trouble with my internet connection.",
-        "th": "อินเทอร์เน็ตของฉันมีปัญหา",
+        "th": "อินเทอร์เน็ตของผมมีปัญหาครับ",
         "slots": [
           "internet connection"
         ],
@@ -8517,7 +8517,7 @@
       {
         "id": "p041-s2",
         "en": "I'm having trouble with my new laptop.",
-        "th": "โน้ตบุ๊กเครื่องใหม่มีปัญหา",
+        "th": "โน้ตบุ๊กเครื่องใหม่มีปัญหาครับ",
         "slots": [
           "new laptop"
         ],
@@ -8544,7 +8544,7 @@
       {
         "id": "p041-s3",
         "en": "I'm having trouble with my email account.",
-        "th": "บัญชีอีเมลของฉันมีปัญหา",
+        "th": "บัญชีอีเมลของผมมีปัญหาครับ",
         "slots": [
           "email account"
         ],
@@ -8576,7 +8576,7 @@
       {
         "id": "p041-s4",
         "en": "I'm having trouble with my credit card.",
-        "th": "บัตรเครดิตของฉันมีปัญหา",
+        "th": "บัตรเครดิตของผมมีปัญหาครับ",
         "slots": [
           "credit card"
         ],
@@ -8609,7 +8609,7 @@
       {
         "id": "p041-s5",
         "en": "I'm having trouble with my English pronunciation.",
-        "th": "ฉันมีปัญหาเรื่องการออกเสียงภาษาอังกฤษ",
+        "th": "ผมมีปัญหาเรื่องการออกเสียงภาษาอังกฤษครับ",
         "slots": [
           "English pronunciation"
         ],
@@ -8642,7 +8642,7 @@
       {
         "id": "p041-s6",
         "en": "I'm having trouble with my work permit.",
-        "th": "ใบอนุญาตทำงานของฉันมีปัญหา",
+        "th": "ใบอนุญาตทำงานของผมมีปัญหาครับ",
         "slots": [
           "work permit"
         ],
@@ -8688,7 +8688,7 @@
       {
         "id": "p042-s1",
         "en": "Would it be possible to extend the deadline?",
-        "th": "ขอขยายเดดไลน์ได้ไหม",
+        "th": "ขอขยายเดดไลน์ได้ไหมครับ",
         "slots": [
           "extend the deadline"
         ],
@@ -8721,7 +8721,7 @@
       {
         "id": "p042-s2",
         "en": "Would it be possible to work from home tomorrow?",
-        "th": "พรุ่งนี้ขอทำงานที่บ้านได้ไหม",
+        "th": "พรุ่งนี้ขอทำงานที่บ้านได้ไหมครับ",
         "slots": [
           "work from home tomorrow"
         ],
@@ -8753,7 +8753,7 @@
       {
         "id": "p042-s3",
         "en": "Would it be possible to get a refund?",
-        "th": "ขอเงินคืนได้ไหม",
+        "th": "ขอเงินคืนได้ไหมครับ",
         "slots": [
           "get a refund"
         ],
@@ -8786,7 +8786,7 @@
       {
         "id": "p042-s4",
         "en": "Would it be possible to rebook my flight?",
-        "th": "ขอจองเที่ยวบินใหม่ได้ไหม",
+        "th": "ขอจองเที่ยวบินใหม่ได้ไหมครับ",
         "slots": [
           "rebook my flight"
         ],
@@ -8824,7 +8824,7 @@
       {
         "id": "p042-s5",
         "en": "Would it be possible to check in early?",
-        "th": "ขอเช็กอินก่อนเวลาได้ไหม",
+        "th": "ขอเช็กอินก่อนเวลาได้ไหมครับ",
         "slots": [
           "check in early"
         ],
@@ -8863,7 +8863,7 @@
       {
         "id": "p042-s6",
         "en": "Would it be possible to pay in cash?",
-        "th": "ขอจ่ายเป็นเงินสดได้ไหม",
+        "th": "ขอจ่ายเป็นเงินสดได้ไหมครับ",
         "slots": [
           "pay in cash"
         ],
@@ -8909,7 +8909,7 @@
       {
         "id": "p043-s1",
         "en": "I was wondering if you could help me with this task.",
-        "th": "ไม่ทราบว่าช่วยงานชิ้นนี้หน่อยได้ไหม",
+        "th": "ไม่ทราบว่าช่วยงานชิ้นนี้หน่อยได้ไหมครับ",
         "slots": [
           "help me with this task"
         ],
@@ -8942,7 +8942,7 @@
       {
         "id": "p043-s2",
         "en": "I was wondering if you could send me the file again.",
-        "th": "ไม่ทราบว่าส่งไฟล์มาอีกรอบได้ไหม",
+        "th": "ไม่ทราบว่าส่งไฟล์มาอีกรอบได้ไหมครับ",
         "slots": [
           "send me the file again"
         ],
@@ -8974,7 +8974,7 @@
       {
         "id": "p043-s3",
         "en": "I was wondering if you could give me a hint.",
-        "th": "ไม่ทราบว่าช่วยใบ้ให้หน่อยได้ไหม",
+        "th": "ไม่ทราบว่าช่วยใบ้ให้หน่อยได้ไหมครับ",
         "slots": [
           "give me a hint"
         ],
@@ -9002,7 +9002,7 @@
       {
         "id": "p043-s4",
         "en": "I was wondering if you could recommend a good restaurant.",
-        "th": "ไม่ทราบว่าแนะนำร้านอาหารดีๆ ได้ไหม",
+        "th": "ไม่ทราบว่าแนะนำร้านอาหารดีๆ ได้ไหมครับ",
         "slots": [
           "recommend a good restaurant"
         ],
@@ -9040,7 +9040,7 @@
       {
         "id": "p043-s5",
         "en": "I was wondering if you could show me the dashboard.",
-        "th": "ไม่ทราบว่าเปิดแดชบอร์ดให้ดูหน่อยได้ไหม",
+        "th": "ไม่ทราบว่าเปิดแดชบอร์ดให้ดูหน่อยได้ไหมครับ",
         "slots": [
           "show me the dashboard"
         ],
@@ -9078,7 +9078,7 @@
       {
         "id": "p043-s6",
         "en": "I was wondering if you could give me a discount.",
-        "th": "ไม่ทราบว่าลดราคาให้ได้ไหม",
+        "th": "ไม่ทราบว่าลดราคาให้ได้ไหมครับ",
         "slots": [
           "give me a discount"
         ],
@@ -9119,7 +9119,7 @@
       {
         "id": "p044-s1",
         "en": "The problem is that the printer is broken.",
-        "th": "ปัญหาคือเครื่องพิมพ์เสีย",
+        "th": "ปัญหาคือเครื่องพิมพ์เสียครับ",
         "slots": [
           "the printer is broken"
         ],
@@ -9151,7 +9151,7 @@
       {
         "id": "p044-s2",
         "en": "The problem is that we don't have enough time.",
-        "th": "ปัญหาคือเรามีเวลาไม่พอ",
+        "th": "ปัญหาคือเรามีเวลาไม่พอครับ",
         "slots": [
           "we don't have enough time"
         ],
@@ -9184,7 +9184,7 @@
       {
         "id": "p044-s3",
         "en": "The problem is that the flight was cancelled.",
-        "th": "ปัญหาคือเที่ยวบินถูกยกเลิก",
+        "th": "ปัญหาคือเที่ยวบินถูกยกเลิกครับ",
         "slots": [
           "the flight was cancelled"
         ],
@@ -9222,7 +9222,7 @@
       {
         "id": "p044-s4",
         "en": "The problem is that my password has expired.",
-        "th": "ปัญหาคือรหัสผ่านหมดอายุ",
+        "th": "ปัญหาคือรหัสผ่านหมดอายุครับ",
         "slots": [
           "my password has expired"
         ],
@@ -9249,7 +9249,7 @@
       {
         "id": "p044-s5",
         "en": "The problem is that the customer changed the requirements.",
-        "th": "ปัญหาคือลูกค้าเปลี่ยนความต้องการ",
+        "th": "ปัญหาคือลูกค้าเปลี่ยนความต้องการครับ",
         "slots": [
           "the customer changed the requirements"
         ],
@@ -9282,7 +9282,7 @@
       {
         "id": "p044-s6",
         "en": "The problem is that the price is too high.",
-        "th": "ปัญหาคือราคาแพงเกินไป",
+        "th": "ปัญหาคือราคาแพงเกินไปครับ",
         "slots": [
           "the price is too high"
         ],
@@ -9323,7 +9323,7 @@
       {
         "id": "p045-s1",
         "en": "Just to confirm, we're meeting on Monday morning, right?",
-        "th": "ขอคอนเฟิร์มนะ เราเจอกันเช้าวันจันทร์ใช่ไหม",
+        "th": "ขอคอนเฟิร์มนะ เราเจอกันเช้าวันจันทร์ใช่ไหมครับ",
         "slots": [
           "on Monday morning"
         ],
@@ -9357,7 +9357,7 @@
       {
         "id": "p045-s2",
         "en": "Just to confirm, we're meeting on campus, right?",
-        "th": "ขอคอนเฟิร์มนะ เราเจอกันที่มหาวิทยาลัยใช่ไหม",
+        "th": "ขอคอนเฟิร์มนะ เราเจอกันที่มหาวิทยาลัยใช่ไหมครับ",
         "slots": [
           "on campus"
         ],
@@ -9390,7 +9390,7 @@
       {
         "id": "p045-s3",
         "en": "Just to confirm, we're meeting in the conference room, right?",
-        "th": "ขอคอนเฟิร์มนะ เราเจอกันที่ห้องประชุมใช่ไหม",
+        "th": "ขอคอนเฟิร์มนะ เราเจอกันที่ห้องประชุมใช่ไหมครับ",
         "slots": [
           "in the conference room"
         ],
@@ -9423,7 +9423,7 @@
       {
         "id": "p045-s4",
         "en": "Just to confirm, we're meeting after lunch, right?",
-        "th": "ขอคอนเฟิร์มนะ เราเจอกันหลังมื้อเที่ยงใช่ไหม",
+        "th": "ขอคอนเฟิร์มนะ เราเจอกันหลังมื้อเที่ยงใช่ไหมครับ",
         "slots": [
           "after lunch"
         ],
@@ -9462,7 +9462,7 @@
       {
         "id": "p045-s5",
         "en": "Just to confirm, we're meeting at the train station, right?",
-        "th": "ขอคอนเฟิร์มนะ เราเจอกันที่สถานีรถไฟใช่ไหม",
+        "th": "ขอคอนเฟิร์มนะ เราเจอกันที่สถานีรถไฟใช่ไหมครับ",
         "slots": [
           "at the train station"
         ],
@@ -9495,7 +9495,7 @@
       {
         "id": "p045-s6",
         "en": "Just to confirm, we're meeting next weekend, right?",
-        "th": "ขอคอนเฟิร์มนะ เราเจอกันสุดสัปดาห์หน้าใช่ไหม",
+        "th": "ขอคอนเฟิร์มนะ เราเจอกันสุดสัปดาห์หน้าใช่ไหมครับ",
         "slots": [
           "next weekend"
         ],
@@ -9542,7 +9542,7 @@
       {
         "id": "p046-s1",
         "en": "I'll be on leave from Monday to Wednesday morning.",
-        "th": "ฉันจะลาตั้งแต่วันจันทร์ถึงเช้าวันพุธ",
+        "th": "ผมจะลาตั้งแต่วันจันทร์ถึงเช้าวันพุธครับ",
         "slots": [
           "Monday",
           "Wednesday morning"
@@ -9577,7 +9577,7 @@
       {
         "id": "p046-s2",
         "en": "I'll be on leave from the third week to the end of the month.",
-        "th": "ฉันจะลาตั้งแต่สัปดาห์ที่สามถึงสิ้นเดือน",
+        "th": "ผมจะลาตั้งแต่สัปดาห์ที่สามถึงสิ้นเดือนครับ",
         "slots": [
           "the third week",
           "the end of the month"
@@ -9611,7 +9611,7 @@
       {
         "id": "p046-s3",
         "en": "I'll be on leave from Friday to the end of the semester.",
-        "th": "ฉันจะลาตั้งแต่วันศุกร์ถึงสิ้นเทอม",
+        "th": "ผมจะลาตั้งแต่วันศุกร์ถึงสิ้นเทอมครับ",
         "slots": [
           "Friday",
           "the end of the semester"
@@ -9651,7 +9651,7 @@
       {
         "id": "p046-s4",
         "en": "I'll be on leave from the end of April to the start of the new term.",
-        "th": "ฉันจะลาตั้งแต่ปลายเดือนเมษายนถึงต้นเทอมใหม่",
+        "th": "ผมจะลาตั้งแต่ปลายเดือนเมษายนถึงต้นเทอมใหม่ครับ",
         "slots": [
           "the end of April",
           "the start of the new term"
@@ -9684,7 +9684,7 @@
       {
         "id": "p046-s5",
         "en": "I'll be on leave from Christmas Eve to New Year.",
-        "th": "ฉันจะลาตั้งแต่คืนวันคริสต์มาสอีฟถึงปีใหม่",
+        "th": "ผมจะลาตั้งแต่คืนวันคริสต์มาสอีฟถึงปีใหม่ครับ",
         "slots": [
           "Christmas Eve",
           "New Year"
@@ -9717,7 +9717,7 @@
       {
         "id": "p046-s6",
         "en": "I'll be on leave from tomorrow morning to the weekend.",
-        "th": "ฉันจะลาตั้งแต่พรุ่งนี้เช้าถึงสุดสัปดาห์",
+        "th": "ผมจะลาตั้งแต่พรุ่งนี้เช้าถึงสุดสัปดาห์ครับ",
         "slots": [
           "tomorrow morning",
           "the weekend"
@@ -9759,7 +9759,7 @@
       {
         "id": "p047-s1",
         "en": "We need to focus on customer satisfaction.",
-        "th": "เราต้องให้ความสำคัญกับความพึงพอใจของลูกค้า",
+        "th": "เราต้องให้ความสำคัญกับความพึงพอใจของลูกค้าครับ",
         "slots": [
           "customer satisfaction"
         ],
@@ -9792,7 +9792,7 @@
       {
         "id": "p047-s2",
         "en": "We need to focus on the outcome.",
-        "th": "เราต้องโฟกัสที่ผลลัพธ์",
+        "th": "เราต้องโฟกัสที่ผลลัพธ์ครับ",
         "slots": [
           "the outcome"
         ],
@@ -9825,7 +9825,7 @@
       {
         "id": "p047-s3",
         "en": "We need to focus on software quality.",
-        "th": "เราต้องให้ความสำคัญกับคุณภาพซอฟต์แวร์",
+        "th": "เราต้องให้ความสำคัญกับคุณภาพซอฟต์แวร์ครับ",
         "slots": [
           "software quality"
         ],
@@ -9858,7 +9858,7 @@
       {
         "id": "p047-s4",
         "en": "We need to focus on a faster turnaround.",
-        "th": "เราต้องโฟกัสที่การส่งงานให้เร็วขึ้น",
+        "th": "เราต้องโฟกัสที่การส่งงานให้เร็วขึ้นครับ",
         "slots": [
           "a faster turnaround"
         ],
@@ -9891,7 +9891,7 @@
       {
         "id": "p047-s5",
         "en": "We need to focus on better collaboration.",
-        "th": "เราต้องให้ความสำคัญกับการทำงานร่วมกันให้ดีขึ้น",
+        "th": "เราต้องให้ความสำคัญกับการทำงานร่วมกันให้ดีขึ้นครับ",
         "slots": [
           "better collaboration"
         ],
@@ -9925,7 +9925,7 @@
       {
         "id": "p047-s6",
         "en": "We need to focus on our marketing plan.",
-        "th": "เราต้องโฟกัสที่แผนการตลาด",
+        "th": "เราต้องโฟกัสที่แผนการตลาดครับ",
         "slots": [
           "our marketing plan"
         ],
@@ -9966,7 +9966,7 @@
       {
         "id": "p048-s1",
         "en": "Thank you for your advice.",
-        "th": "ขอบคุณสำหรับคำแนะนำ",
+        "th": "ขอบคุณสำหรับคำแนะนำครับ",
         "slots": [
           "your advice"
         ],
@@ -9994,7 +9994,7 @@
       {
         "id": "p048-s2",
         "en": "Thank you for inviting me to dinner.",
-        "th": "ขอบคุณที่ชวนมากินข้าวเย็น",
+        "th": "ขอบคุณที่ชวนมากินข้าวเย็นครับ",
         "slots": [
           "inviting me to dinner"
         ],
@@ -10027,7 +10027,7 @@
       {
         "id": "p048-s3",
         "en": "Thank you for your cooperation.",
-        "th": "ขอบคุณสำหรับความร่วมมือ",
+        "th": "ขอบคุณสำหรับความร่วมมือครับ",
         "slots": [
           "your cooperation"
         ],
@@ -10061,7 +10061,7 @@
       {
         "id": "p048-s4",
         "en": "Thank you for the souvenir.",
-        "th": "ขอบคุณสำหรับของที่ระลึกนะ",
+        "th": "ขอบคุณสำหรับของที่ระลึกนะครับ",
         "slots": [
           "the souvenir"
         ],
@@ -10094,7 +10094,7 @@
       {
         "id": "p048-s5",
         "en": "Thank you for your thoughtful feedback.",
-        "th": "ขอบคุณสำหรับฟีดแบ็กที่ใส่ใจมาก",
+        "th": "ขอบคุณสำหรับฟีดแบ็กที่ใส่ใจมากครับ",
         "slots": [
           "your thoughtful feedback"
         ],
@@ -10127,7 +10127,7 @@
       {
         "id": "p048-s6",
         "en": "Thank you for being so considerate.",
-        "th": "ขอบคุณที่ใส่ใจกันขนาดนี้",
+        "th": "ขอบคุณที่ใส่ใจกันขนาดนี้ครับ",
         "slots": [
           "being so considerate"
         ],
@@ -10168,7 +10168,7 @@
       {
         "id": "p049-s1",
         "en": "It depends on the weather.",
-        "th": "ขึ้นอยู่กับสภาพอากาศ",
+        "th": "ขึ้นอยู่กับสภาพอากาศครับ",
         "slots": [
           "weather"
         ],
@@ -10201,7 +10201,7 @@
       {
         "id": "p049-s2",
         "en": "It depends on the price.",
-        "th": "ขึ้นอยู่กับราคา",
+        "th": "ขึ้นอยู่กับราคาครับ",
         "slots": [
           "price"
         ],
@@ -10234,7 +10234,7 @@
       {
         "id": "p049-s3",
         "en": "It depends on the traffic.",
-        "th": "ขึ้นอยู่กับการจราจร",
+        "th": "ขึ้นอยู่กับการจราจรครับ",
         "slots": [
           "traffic"
         ],
@@ -10266,7 +10266,7 @@
       {
         "id": "p049-s4",
         "en": "It depends on the size of the project.",
-        "th": "ขึ้นอยู่กับขนาดของโปรเจกต์",
+        "th": "ขึ้นอยู่กับขนาดของโปรเจกต์ครับ",
         "slots": [
           "size of the project"
         ],
@@ -10299,7 +10299,7 @@
       {
         "id": "p049-s5",
         "en": "It depends on the season.",
-        "th": "ขึ้นอยู่กับฤดูกาล",
+        "th": "ขึ้นอยู่กับฤดูกาลครับ",
         "slots": [
           "season"
         ],
@@ -10332,7 +10332,7 @@
       {
         "id": "p049-s6",
         "en": "It depends on the exchange rate.",
-        "th": "ขึ้นอยู่กับอัตราแลกเปลี่ยน",
+        "th": "ขึ้นอยู่กับอัตราแลกเปลี่ยนครับ",
         "slots": [
           "exchange rate"
         ],
@@ -10378,7 +10378,7 @@
       {
         "id": "p050-s1",
         "en": "I'm thinking of moving to a rural area next year.",
-        "th": "ปีหน้าฉันคิดว่าจะย้ายไปอยู่ชนบท",
+        "th": "ปีหน้าผมคิดว่าจะย้ายไปอยู่ชนบทครับ",
         "slots": [
           "moving to a rural area"
         ],
@@ -10410,7 +10410,7 @@
       {
         "id": "p050-s2",
         "en": "I'm thinking of studying abroad next year.",
-        "th": "ปีหน้าฉันคิดว่าจะไปเรียนต่อต่างประเทศ",
+        "th": "ปีหน้าผมคิดว่าจะไปเรียนต่อต่างประเทศครับ",
         "slots": [
           "studying abroad"
         ],
@@ -10442,7 +10442,7 @@
       {
         "id": "p050-s3",
         "en": "I'm thinking of buying a car next year.",
-        "th": "ปีหน้าฉันคิดว่าจะซื้อรถ",
+        "th": "ปีหน้าผมคิดว่าจะซื้อรถครับ",
         "slots": [
           "buying a car"
         ],
@@ -10480,7 +10480,7 @@
       {
         "id": "p050-s4",
         "en": "I'm thinking of changing my career path next year.",
-        "th": "ปีหน้าฉันคิดว่าจะเปลี่ยนสายอาชีพ",
+        "th": "ปีหน้าผมคิดว่าจะเปลี่ยนสายอาชีพครับ",
         "slots": [
           "changing my career path"
         ],
@@ -10512,7 +10512,7 @@
       {
         "id": "p050-s5",
         "en": "I'm thinking of applying for a scholarship next year.",
-        "th": "ปีหน้าฉันคิดว่าจะสมัครทุนการศึกษา",
+        "th": "ปีหน้าผมคิดว่าจะสมัครทุนการศึกษาครับ",
         "slots": [
           "applying for a scholarship"
         ],
@@ -10544,7 +10544,7 @@
       {
         "id": "p050-s6",
         "en": "I'm thinking of starting a small business next year.",
-        "th": "ปีหน้าฉันคิดว่าจะเริ่มธุรกิจเล็กๆ",
+        "th": "ปีหน้าผมคิดว่าจะเริ่มธุรกิจเล็กๆครับ",
         "slots": [
           "starting a small business"
         ],
@@ -10584,7 +10584,7 @@
       {
         "id": "p051-s1",
         "en": "How long have you been an entrepreneur?",
-        "th": "คุณเป็นผู้ประกอบการมานานแค่ไหนแล้ว",
+        "th": "คุณเป็นผู้ประกอบการมานานแค่ไหนแล้วครับ",
         "slots": [
           "an entrepreneur"
         ],
@@ -10617,7 +10617,7 @@
       {
         "id": "p051-s2",
         "en": "How long have you been living in this district?",
-        "th": "คุณอยู่เขตนี้มานานแค่ไหนแล้ว",
+        "th": "คุณอยู่เขตนี้มานานแค่ไหนแล้วครับ",
         "slots": [
           "living in this district"
         ],
@@ -10650,7 +10650,7 @@
       {
         "id": "p051-s3",
         "en": "How long have you been practicing meditation?",
-        "th": "คุณฝึกสมาธิมานานแค่ไหนแล้ว",
+        "th": "คุณฝึกสมาธิมานานแค่ไหนแล้วครับ",
         "slots": [
           "practicing meditation"
         ],
@@ -10678,7 +10678,7 @@
       {
         "id": "p051-s4",
         "en": "How long have you been waiting at the bus stop?",
-        "th": "คุณรอที่ป้ายรถเมล์มานานแค่ไหนแล้ว",
+        "th": "คุณรอที่ป้ายรถเมล์มานานแค่ไหนแล้วครับ",
         "slots": [
           "waiting at the bus stop"
         ],
@@ -10716,7 +10716,7 @@
       {
         "id": "p051-s5",
         "en": "How long have you been playing the guitar?",
-        "th": "คุณเล่นกีตาร์มานานแค่ไหนแล้ว",
+        "th": "คุณเล่นกีตาร์มานานแค่ไหนแล้วครับ",
         "slots": [
           "playing the guitar"
         ],
@@ -10744,7 +10744,7 @@
       {
         "id": "p051-s6",
         "en": "How long have you been using this software?",
-        "th": "คุณใช้ซอฟต์แวร์นี้มานานแค่ไหนแล้ว",
+        "th": "คุณใช้ซอฟต์แวร์นี้มานานแค่ไหนแล้วครับ",
         "slots": [
           "using this software"
         ],
@@ -10785,7 +10785,7 @@
       {
         "id": "p052-s1",
         "en": "That sounds exciting!",
-        "th": "ฟังดูน่าตื่นเต้นมาก",
+        "th": "ฟังดูน่าตื่นเต้นมากครับ",
         "slots": [
           "exciting"
         ],
@@ -10818,7 +10818,7 @@
       {
         "id": "p052-s2",
         "en": "That sounds delicious!",
-        "th": "ฟังดูน่าอร่อยมาก",
+        "th": "ฟังดูน่าอร่อยมากครับ",
         "slots": [
           "delicious"
         ],
@@ -10851,7 +10851,7 @@
       {
         "id": "p052-s3",
         "en": "That sounds very efficient!",
-        "th": "ฟังดูมีประสิทธิภาพมาก",
+        "th": "ฟังดูมีประสิทธิภาพมากครับ",
         "slots": [
           "very efficient"
         ],
@@ -10884,7 +10884,7 @@
       {
         "id": "p052-s4",
         "en": "That sounds so cozy!",
-        "th": "ฟังดูอบอุ่นสบายมาก",
+        "th": "ฟังดูอบอุ่นสบายมากครับ",
         "slots": [
           "so cozy"
         ],
@@ -10917,7 +10917,7 @@
       {
         "id": "p052-s5",
         "en": "That sounds difficult!",
-        "th": "ฟังดูยากนะ",
+        "th": "ฟังดูยากนะครับ",
         "slots": [
           "difficult"
         ],
@@ -10950,7 +10950,7 @@
       {
         "id": "p052-s6",
         "en": "That sounds like an adventure!",
-        "th": "ฟังดูเป็นการผจญภัยเลย",
+        "th": "ฟังดูเป็นการผจญภัยเลยครับ",
         "slots": [
           "like an adventure"
         ],
@@ -10996,7 +10996,7 @@
       {
         "id": "p053-s1",
         "en": "I'll take care of the slide deck.",
-        "th": "เดี๋ยวฉันจัดการเรื่องสไลด์พรีเซนต์เอง",
+        "th": "เดี๋ยวผมจัดการเรื่องสไลด์พรีเซนต์เองครับ",
         "slots": [
           "slide deck"
         ],
@@ -11029,7 +11029,7 @@
       {
         "id": "p053-s2",
         "en": "I'll take care of the invoice.",
-        "th": "เดี๋ยวฉันจัดการเรื่องใบแจ้งหนี้เอง",
+        "th": "เดี๋ยวผมจัดการเรื่องใบแจ้งหนี้เองครับ",
         "slots": [
           "invoice"
         ],
@@ -11067,7 +11067,7 @@
       {
         "id": "p053-s3",
         "en": "I'll take care of the support ticket.",
-        "th": "เดี๋ยวฉันจัดการเรื่องทิกเก็ตซัพพอร์ตเอง",
+        "th": "เดี๋ยวผมจัดการเรื่องทิกเก็ตซัพพอร์ตเองครับ",
         "slots": [
           "support ticket"
         ],
@@ -11105,7 +11105,7 @@
       {
         "id": "p053-s4",
         "en": "I'll take care of the customer complaint.",
-        "th": "เดี๋ยวฉันจัดการเรื่องข้อร้องเรียนของลูกค้าเอง",
+        "th": "เดี๋ยวผมจัดการเรื่องข้อร้องเรียนของลูกค้าเองครับ",
         "slots": [
           "customer complaint"
         ],
@@ -11138,7 +11138,7 @@
       {
         "id": "p053-s5",
         "en": "I'll take care of the database backup.",
-        "th": "เดี๋ยวฉันจัดการเรื่องสำรองฐานข้อมูลเอง",
+        "th": "เดี๋ยวผมจัดการเรื่องสำรองฐานข้อมูลเองครับ",
         "slots": [
           "database backup"
         ],
@@ -11170,7 +11170,7 @@
       {
         "id": "p053-s6",
         "en": "I'll take care of the handover.",
-        "th": "เดี๋ยวฉันจัดการเรื่องส่งมอบงานเอง",
+        "th": "เดี๋ยวผมจัดการเรื่องส่งมอบงานเองครับ",
         "slots": [
           "handover"
         ],
@@ -11216,7 +11216,7 @@
       {
         "id": "p054-s1",
         "en": "Do you mind waiting in the queue for a moment?",
-        "th": "ช่วยต่อคิวแทนสักครู่ได้ไหม",
+        "th": "ช่วยต่อคิวแทนสักครู่ได้ไหมครับ",
         "slots": [
           "waiting in the queue"
         ],
@@ -11244,7 +11244,7 @@
       {
         "id": "p054-s2",
         "en": "Do you mind holding my bag for a moment?",
-        "th": "ช่วยถือกระเป๋าให้สักครู่ได้ไหม",
+        "th": "ช่วยถือกระเป๋าให้สักครู่ได้ไหมครับ",
         "slots": [
           "holding my bag"
         ],
@@ -11277,7 +11277,7 @@
       {
         "id": "p054-s3",
         "en": "Do you mind watching my luggage for a moment?",
-        "th": "ช่วยเฝ้ากระเป๋าเดินทางให้สักครู่ได้ไหม",
+        "th": "ช่วยเฝ้ากระเป๋าเดินทางให้สักครู่ได้ไหมครับ",
         "slots": [
           "watching my luggage"
         ],
@@ -11310,7 +11310,7 @@
       {
         "id": "p054-s4",
         "en": "Do you mind sharing your screen for a moment?",
-        "th": "ช่วยแชร์หน้าจอสักครู่ได้ไหม",
+        "th": "ช่วยแชร์หน้าจอสักครู่ได้ไหมครับ",
         "slots": [
           "sharing your screen"
         ],
@@ -11343,7 +11343,7 @@
       {
         "id": "p054-s5",
         "en": "Do you mind moving your chair for a moment?",
-        "th": "ช่วยขยับเก้าอี้สักครู่ได้ไหม",
+        "th": "ช่วยขยับเก้าอี้สักครู่ได้ไหมครับ",
         "slots": [
           "moving your chair"
         ],
@@ -11376,7 +11376,7 @@
       {
         "id": "p054-s6",
         "en": "Do you mind closing the window for a moment?",
-        "th": "ช่วยปิดหน้าต่างให้สักครู่ได้ไหม",
+        "th": "ช่วยปิดหน้าต่างให้สักครู่ได้ไหมครับ",
         "slots": [
           "closing the window"
         ],
@@ -11412,7 +11412,7 @@
       {
         "id": "p055-s1",
         "en": "Could you send me a copy of the contract?",
-        "th": "ช่วยส่งสำเนาสัญญาให้หน่อยได้ไหม",
+        "th": "ช่วยส่งสำเนาสัญญาให้หน่อยได้ไหมครับ",
         "slots": [
           "contract"
         ],
@@ -11445,7 +11445,7 @@
       {
         "id": "p055-s2",
         "en": "Could you send me a copy of the receipt?",
-        "th": "ช่วยส่งสำเนาใบเสร็จให้หน่อยได้ไหม",
+        "th": "ช่วยส่งสำเนาใบเสร็จให้หน่อยได้ไหมครับ",
         "slots": [
           "receipt"
         ],
@@ -11483,7 +11483,7 @@
       {
         "id": "p055-s3",
         "en": "Could you send me a copy of the rental agreement?",
-        "th": "ช่วยส่งสำเนาสัญญาเช่าให้หน่อยได้ไหม",
+        "th": "ช่วยส่งสำเนาสัญญาเช่าให้หน่อยได้ไหมครับ",
         "slots": [
           "rental agreement"
         ],
@@ -11521,7 +11521,7 @@
       {
         "id": "p055-s4",
         "en": "Could you send me a copy of the meeting agenda?",
-        "th": "ช่วยส่งสำเนาวาระการประชุมให้หน่อยได้ไหม",
+        "th": "ช่วยส่งสำเนาวาระการประชุมให้หน่อยได้ไหมครับ",
         "slots": [
           "meeting agenda"
         ],
@@ -11554,7 +11554,7 @@
       {
         "id": "p055-s5",
         "en": "Could you send me a copy of the tax return?",
-        "th": "ช่วยส่งสำเนาแบบยื่นภาษีให้หน่อยได้ไหม",
+        "th": "ช่วยส่งสำเนาแบบยื่นภาษีให้หน่อยได้ไหมครับ",
         "slots": [
           "tax return"
         ],
@@ -11592,7 +11592,7 @@
       {
         "id": "p055-s6",
         "en": "Could you send me a copy of the cover letter?",
-        "th": "ช่วยส่งสำเนาจดหมายสมัครงานให้หน่อยได้ไหม",
+        "th": "ช่วยส่งสำเนาจดหมายสมัครงานให้หน่อยได้ไหมครับ",
         "slots": [
           "cover letter"
         ],
@@ -11632,7 +11632,7 @@
       {
         "id": "p056-s1",
         "en": "I haven't had a chance to review your report yet.",
-        "th": "ฉันยังไม่มีโอกาสตรวจรายงานของคุณเลย",
+        "th": "ผมยังไม่มีโอกาสตรวจรายงานของคุณเลยครับ",
         "slots": [
           "review your report"
         ],
@@ -11670,7 +11670,7 @@
       {
         "id": "p056-s2",
         "en": "I haven't had a chance to check my email yet.",
-        "th": "ฉันยังไม่มีโอกาสเช็กอีเมลเลย",
+        "th": "ผมยังไม่มีโอกาสเช็กอีเมลเลยครับ",
         "slots": [
           "check my email"
         ],
@@ -11697,7 +11697,7 @@
       {
         "id": "p056-s3",
         "en": "I haven't had a chance to update the roadmap yet.",
-        "th": "ฉันยังไม่มีโอกาสอัปเดตโรดแมปเลย",
+        "th": "ผมยังไม่มีโอกาสอัปเดตโรดแมปเลยครับ",
         "slots": [
           "update the roadmap"
         ],
@@ -11730,7 +11730,7 @@
       {
         "id": "p056-s4",
         "en": "I haven't had a chance to test the plugin yet.",
-        "th": "ฉันยังไม่มีโอกาสทดสอบปลั๊กอินเลย",
+        "th": "ผมยังไม่มีโอกาสทดสอบปลั๊กอินเลยครับ",
         "slots": [
           "test the plugin"
         ],
@@ -11762,7 +11762,7 @@
       {
         "id": "p056-s5",
         "en": "I haven't had a chance to call the landlord yet.",
-        "th": "ฉันยังไม่มีโอกาสโทรหาเจ้าของบ้านเลย",
+        "th": "ผมยังไม่มีโอกาสโทรหาเจ้าของบ้านเลยครับ",
         "slots": [
           "call the landlord"
         ],
@@ -11800,7 +11800,7 @@
       {
         "id": "p056-s6",
         "en": "I haven't had a chance to unpack my suitcase yet.",
-        "th": "ฉันยังไม่มีโอกาสรื้อกระเป๋าเดินทางเลย",
+        "th": "ผมยังไม่มีโอกาสรื้อกระเป๋าเดินทางเลยครับ",
         "slots": [
           "unpack my suitcase"
         ],
@@ -11840,7 +11840,7 @@
       {
         "id": "p057-s1",
         "en": "It's been a very busy week.",
-        "th": "สัปดาห์นี้ยุ่งมาก",
+        "th": "สัปดาห์นี้ยุ่งมากครับ",
         "slots": [
           "very busy"
         ],
@@ -11872,7 +11872,7 @@
       {
         "id": "p057-s2",
         "en": "It's been a really hectic week.",
-        "th": "สัปดาห์นี้วุ่นวายสุดๆ",
+        "th": "สัปดาห์นี้วุ่นวายสุดๆครับ",
         "slots": [
           "really hectic"
         ],
@@ -11904,7 +11904,7 @@
       {
         "id": "p057-s3",
         "en": "It's been a really chaotic week.",
-        "th": "สัปดาห์นี้อลหม่านมาก",
+        "th": "สัปดาห์นี้อลหม่านมากครับ",
         "slots": [
           "really chaotic"
         ],
@@ -11936,7 +11936,7 @@
       {
         "id": "p057-s4",
         "en": "It's been a surprisingly quiet week.",
-        "th": "สัปดาห์นี้เงียบเกินคาด",
+        "th": "สัปดาห์นี้เงียบเกินคาดครับ",
         "slots": [
           "surprisingly quiet"
         ],
@@ -11963,7 +11963,7 @@
       {
         "id": "p057-s5",
         "en": "It's been a very exciting week.",
-        "th": "สัปดาห์นี้น่าตื่นเต้นมาก",
+        "th": "สัปดาห์นี้น่าตื่นเต้นมากครับ",
         "slots": [
           "very exciting"
         ],
@@ -11990,7 +11990,7 @@
       {
         "id": "p057-s6",
         "en": "It's been a truly memorable week.",
-        "th": "สัปดาห์นี้น่าจดจำจริงๆ",
+        "th": "สัปดาห์นี้น่าจดจำจริงๆครับ",
         "slots": [
           "truly memorable"
         ],
@@ -12031,7 +12031,7 @@
       {
         "id": "p058-s1",
         "en": "Let's schedule a standup meeting for Thursday.",
-        "th": "นัดประชุมสั้นตอนเช้าวันพฤหัสกันเถอะ",
+        "th": "นัดประชุมสั้นตอนเช้าวันพฤหัสกันเถอะครับ",
         "slots": [
           "standup meeting"
         ],
@@ -12070,7 +12070,7 @@
       {
         "id": "p058-s2",
         "en": "Let's schedule a phone call for Thursday.",
-        "th": "นัดคุยโทรศัพท์วันพฤหัสกันเถอะ",
+        "th": "นัดคุยโทรศัพท์วันพฤหัสกันเถอะครับ",
         "slots": [
           "phone call"
         ],
@@ -12103,7 +12103,7 @@
       {
         "id": "p058-s3",
         "en": "Let's schedule a performance review for Thursday.",
-        "th": "นัดประเมินผลงานวันพฤหัสกันเถอะ",
+        "th": "นัดประเมินผลงานวันพฤหัสกันเถอะครับ",
         "slots": [
           "performance review"
         ],
@@ -12142,7 +12142,7 @@
       {
         "id": "p058-s4",
         "en": "Let's schedule a training session for Thursday.",
-        "th": "นัดรอบอบรมวันพฤหัสกันเถอะ",
+        "th": "นัดรอบอบรมวันพฤหัสกันเถอะครับ",
         "slots": [
           "training session"
         ],
@@ -12181,7 +12181,7 @@
       {
         "id": "p058-s5",
         "en": "Let's schedule a team lunch for Thursday.",
-        "th": "นัดกินข้าวเที่ยงกับทีมวันพฤหัสกันเถอะ",
+        "th": "นัดกินข้าวเที่ยงกับทีมวันพฤหัสกันเถอะครับ",
         "slots": [
           "team lunch"
         ],
@@ -12220,7 +12220,7 @@
       {
         "id": "p058-s6",
         "en": "Let's schedule a video conference for Thursday.",
-        "th": "นัดประชุมทางวิดีโอวันพฤหัสกันเถอะ",
+        "th": "นัดประชุมทางวิดีโอวันพฤหัสกันเถอะครับ",
         "slots": [
           "video conference"
         ],
@@ -12266,7 +12266,7 @@
       {
         "id": "p059-s1",
         "en": "Is it okay if I pay by credit card?",
-        "th": "ขอจ่ายด้วยบัตรเครดิตได้ไหม",
+        "th": "ขอจ่ายด้วยบัตรเครดิตได้ไหมครับ",
         "slots": [
           "credit card"
         ],
@@ -12299,7 +12299,7 @@
       {
         "id": "p059-s2",
         "en": "Is it okay if I pay by bank transfer?",
-        "th": "ขอจ่ายด้วยการโอนเงินได้ไหม",
+        "th": "ขอจ่ายด้วยการโอนเงินได้ไหมครับ",
         "slots": [
           "bank transfer"
         ],
@@ -12337,7 +12337,7 @@
       {
         "id": "p059-s3",
         "en": "Is it okay if I pay by bank card?",
-        "th": "ขอจ่ายด้วยบัตรธนาคารได้ไหม",
+        "th": "ขอจ่ายด้วยบัตรธนาคารได้ไหมครับ",
         "slots": [
           "bank card"
         ],
@@ -12375,7 +12375,7 @@
       {
         "id": "p059-s4",
         "en": "Is it okay if I pay by cash?",
-        "th": "ขอจ่ายเป็นเงินสดได้ไหม",
+        "th": "ขอจ่ายเป็นเงินสดได้ไหมครับ",
         "slots": [
           "cash"
         ],
@@ -12408,7 +12408,7 @@
       {
         "id": "p059-s5",
         "en": "Is it okay if I pay by scanning a barcode?",
-        "th": "ขอจ่ายด้วยการสแกนบาร์โค้ดได้ไหม",
+        "th": "ขอจ่ายด้วยการสแกนบาร์โค้ดได้ไหมครับ",
         "slots": [
           "scanning a barcode"
         ],
@@ -12446,7 +12446,7 @@
       {
         "id": "p059-s6",
         "en": "Is it okay if I pay by the end of the month?",
-        "th": "ขอจ่ายภายในสิ้นเดือนได้ไหม",
+        "th": "ขอจ่ายภายในสิ้นเดือนได้ไหมครับ",
         "slots": [
           "the end of the month"
         ],
@@ -12492,7 +12492,7 @@
       {
         "id": "p060-s1",
         "en": "I'd like to apply for a work permit.",
-        "th": "ฉันอยากยื่นขอใบอนุญาตทำงาน",
+        "th": "ผมอยากยื่นขอใบอนุญาตทำงานครับ",
         "slots": [
           "work permit"
         ],
@@ -12530,7 +12530,7 @@
       {
         "id": "p060-s2",
         "en": "I'd like to apply for a new passport.",
-        "th": "ฉันอยากยื่นขอพาสปอร์ตเล่มใหม่",
+        "th": "ผมอยากยื่นขอพาสปอร์ตเล่มใหม่ครับ",
         "slots": [
           "new passport"
         ],
@@ -12563,7 +12563,7 @@
       {
         "id": "p060-s3",
         "en": "I'd like to apply for a student visa.",
-        "th": "ฉันอยากยื่นขอวีซ่านักเรียน",
+        "th": "ผมอยากยื่นขอวีซ่านักเรียนครับ",
         "slots": [
           "student visa"
         ],
@@ -12601,7 +12601,7 @@
       {
         "id": "p060-s4",
         "en": "I'd like to apply for a part-time job.",
-        "th": "ฉันอยากสมัครงานพาร์ทไทม์",
+        "th": "ผมอยากสมัครงานพาร์ทไทม์ครับ",
         "slots": [
           "part-time job"
         ],
@@ -12639,7 +12639,7 @@
       {
         "id": "p060-s5",
         "en": "I'd like to apply for a scholarship.",
-        "th": "ฉันอยากสมัครทุนการศึกษา",
+        "th": "ผมอยากสมัครทุนการศึกษาครับ",
         "slots": [
           "scholarship"
         ],
@@ -12677,7 +12677,7 @@
       {
         "id": "p060-s6",
         "en": "I'd like to apply for a loyalty card.",
-        "th": "ฉันอยากสมัครบัตรสมาชิก",
+        "th": "ผมอยากสมัครบัตรสมาชิกครับ",
         "slots": [
           "loyalty card"
         ],
@@ -12718,7 +12718,7 @@
       {
         "id": "p061-s1",
         "en": "The meeting has been moved to the following morning.",
-        "th": "ประชุมถูกเลื่อนไปเช้าวันถัดไป",
+        "th": "ประชุมถูกเลื่อนไปเช้าวันถัดไปครับ",
         "slots": [
           "the following morning"
         ],
@@ -12751,7 +12751,7 @@
       {
         "id": "p061-s2",
         "en": "The meeting has been moved to early next month.",
-        "th": "ประชุมถูกเลื่อนไปต้นเดือนหน้า",
+        "th": "ประชุมถูกเลื่อนไปต้นเดือนหน้าครับ",
         "slots": [
           "early next month"
         ],
@@ -12784,7 +12784,7 @@
       {
         "id": "p061-s3",
         "en": "The meeting has been moved to the small room.",
-        "th": "ประชุมถูกย้ายไปห้องเล็ก",
+        "th": "ประชุมถูกย้ายไปห้องเล็กครับ",
         "slots": [
           "the small room"
         ],
@@ -12817,7 +12817,7 @@
       {
         "id": "p061-s4",
         "en": "The meeting has been moved to tomorrow morning.",
-        "th": "ประชุมถูกเลื่อนไปพรุ่งนี้เช้า",
+        "th": "ประชุมถูกเลื่อนไปพรุ่งนี้เช้าครับ",
         "slots": [
           "tomorrow morning"
         ],
@@ -12856,7 +12856,7 @@
       {
         "id": "p061-s5",
         "en": "The meeting has been moved to the second floor.",
-        "th": "ประชุมถูกย้ายไปชั้นสอง",
+        "th": "ประชุมถูกย้ายไปชั้นสองครับ",
         "slots": [
           "the second floor"
         ],
@@ -12895,7 +12895,7 @@
       {
         "id": "p061-s6",
         "en": "The meeting has been moved to a virtual meeting room.",
-        "th": "ประชุมถูกย้ายไปห้องประชุมออนไลน์",
+        "th": "ประชุมถูกย้ายไปห้องประชุมออนไลน์ครับ",
         "slots": [
           "a virtual meeting room"
         ],
@@ -12935,7 +12935,7 @@
       {
         "id": "p062-s1",
         "en": "Would you like me to take a photo?",
-        "th": "ให้ฉันถ่ายรูปให้ไหม",
+        "th": "ให้ผมถ่ายรูปให้ไหมครับ",
         "slots": [
           "take a photo"
         ],
@@ -12968,7 +12968,7 @@
       {
         "id": "p062-s2",
         "en": "Would you like me to call a taxi?",
-        "th": "ให้ฉันเรียกแท็กซี่ให้ไหม",
+        "th": "ให้ผมเรียกแท็กซี่ให้ไหมครับ",
         "slots": [
           "call a taxi"
         ],
@@ -13006,7 +13006,7 @@
       {
         "id": "p062-s3",
         "en": "Would you like me to carry your luggage?",
-        "th": "ให้ฉันช่วยถือกระเป๋าเดินทางไหม",
+        "th": "ให้ผมช่วยถือกระเป๋าเดินทางไหมครับ",
         "slots": [
           "carry your luggage"
         ],
@@ -13039,7 +13039,7 @@
       {
         "id": "p062-s4",
         "en": "Would you like me to make some coffee?",
-        "th": "ให้ฉันชงกาแฟให้ไหม",
+        "th": "ให้ผมชงกาแฟให้ไหมครับ",
         "slots": [
           "make some coffee"
         ],
@@ -13072,7 +13072,7 @@
       {
         "id": "p062-s5",
         "en": "Would you like me to book a table?",
-        "th": "ให้ฉันจองโต๊ะให้ไหม",
+        "th": "ให้ผมจองโต๊ะให้ไหมครับ",
         "slots": [
           "book a table"
         ],
@@ -13110,7 +13110,7 @@
       {
         "id": "p062-s6",
         "en": "Would you like me to explain the rules?",
-        "th": "ให้ฉันอธิบายกติกาให้ไหม",
+        "th": "ให้ผมอธิบายกติกาให้ไหมครับ",
         "slots": [
           "explain the rules"
         ],
@@ -13151,7 +13151,7 @@
       {
         "id": "p063-s1",
         "en": "I'm not sure how to use this software.",
-        "th": "ฉันไม่แน่ใจว่าใช้ซอฟต์แวร์นี้ยังไง",
+        "th": "ผมไม่แน่ใจว่าใช้ซอฟต์แวร์นี้ยังไงครับ",
         "slots": [
           "use this software"
         ],
@@ -13183,7 +13183,7 @@
       {
         "id": "p063-s2",
         "en": "I'm not sure how to explain this in English.",
-        "th": "ฉันไม่แน่ใจว่าจะอธิบายเรื่องนี้เป็นภาษาอังกฤษยังไง",
+        "th": "ผมไม่แน่ใจว่าจะอธิบายเรื่องนี้เป็นภาษาอังกฤษยังไงครับ",
         "slots": [
           "explain this in English"
         ],
@@ -13216,7 +13216,7 @@
       {
         "id": "p063-s3",
         "en": "I'm not sure how to fix the bug.",
-        "th": "ฉันไม่แน่ใจว่าจะแก้บั๊กยังไง",
+        "th": "ผมไม่แน่ใจว่าจะแก้บั๊กยังไงครับ",
         "slots": [
           "fix the bug"
         ],
@@ -13249,7 +13249,7 @@
       {
         "id": "p063-s4",
         "en": "I'm not sure how to cook this dish.",
-        "th": "ฉันไม่แน่ใจว่าเมนูนี้ทำยังไง",
+        "th": "ผมไม่แน่ใจว่าเมนูนี้ทำยังไงครับ",
         "slots": [
           "cook this dish"
         ],
@@ -13282,7 +13282,7 @@
       {
         "id": "p063-s5",
         "en": "I'm not sure how to use this shortcut.",
-        "th": "ฉันไม่แน่ใจว่าชอร์ตคัตนี้ใช้ยังไง",
+        "th": "ผมไม่แน่ใจว่าชอร์ตคัตนี้ใช้ยังไงครับ",
         "slots": [
           "use this shortcut"
         ],
@@ -13320,7 +13320,7 @@
       {
         "id": "p063-s6",
         "en": "I'm not sure how to get to the airport.",
-        "th": "ฉันไม่แน่ใจว่าจะไปสนามบินยังไง",
+        "th": "ผมไม่แน่ใจว่าจะไปสนามบินยังไงครับ",
         "slots": [
           "get to the airport"
         ],
@@ -13366,7 +13366,7 @@
       {
         "id": "p064-s1",
         "en": "Don't forget to save your file before you leave.",
-        "th": "อย่าลืมเซฟไฟล์ก่อนกลับนะ",
+        "th": "อย่าลืมเซฟไฟล์ก่อนกลับนะครับ",
         "slots": [
           "save your file"
         ],
@@ -13399,7 +13399,7 @@
       {
         "id": "p064-s2",
         "en": "Don't forget to turn off the lights before you leave.",
-        "th": "อย่าลืมปิดไฟก่อนกลับนะ",
+        "th": "อย่าลืมปิดไฟก่อนกลับนะครับ",
         "slots": [
           "turn off the lights"
         ],
@@ -13432,7 +13432,7 @@
       {
         "id": "p064-s3",
         "en": "Don't forget to lock the door before you leave.",
-        "th": "อย่าลืมล็อกประตูก่อนออกไปนะ",
+        "th": "อย่าลืมล็อกประตูก่อนออกไปนะครับ",
         "slots": [
           "lock the door"
         ],
@@ -13470,7 +13470,7 @@
       {
         "id": "p064-s4",
         "en": "Don't forget to charge your phone before you leave.",
-        "th": "อย่าลืมชาร์จมือถือก่อนออกไปนะ",
+        "th": "อย่าลืมชาร์จมือถือก่อนออกไปนะครับ",
         "slots": [
           "charge your phone"
         ],
@@ -13503,7 +13503,7 @@
       {
         "id": "p064-s5",
         "en": "Don't forget to sign the document before you leave.",
-        "th": "อย่าลืมเซ็นเอกสารก่อนกลับนะ",
+        "th": "อย่าลืมเซ็นเอกสารก่อนกลับนะครับ",
         "slots": [
           "sign the document"
         ],
@@ -13536,7 +13536,7 @@
       {
         "id": "p064-s6",
         "en": "Don't forget to return the key before you leave.",
-        "th": "อย่าลืมคืนกุญแจก่อนออกไปนะ",
+        "th": "อย่าลืมคืนกุญแจก่อนออกไปนะครับ",
         "slots": [
           "return the key"
         ],
@@ -13577,7 +13577,7 @@
       {
         "id": "p065-s1",
         "en": "I've been feeling a bit tired lately.",
-        "th": "ช่วงนี้รู้สึกเหนื่อยนิดหน่อย",
+        "th": "ช่วงนี้รู้สึกเหนื่อยนิดหน่อยครับ",
         "slots": [
           "a bit tired"
         ],
@@ -13609,7 +13609,7 @@
       {
         "id": "p065-s2",
         "en": "I've been feeling completely exhausted lately.",
-        "th": "ช่วงนี้รู้สึกหมดแรงเลย",
+        "th": "ช่วงนี้รู้สึกหมดแรงเลยครับ",
         "slots": [
           "completely exhausted"
         ],
@@ -13641,7 +13641,7 @@
       {
         "id": "p065-s3",
         "en": "I've been feeling a lot of stress lately.",
-        "th": "ช่วงนี้รู้สึกเครียดมาก",
+        "th": "ช่วงนี้รู้สึกเครียดมากครับ",
         "slots": [
           "a lot of stress"
         ],
@@ -13673,7 +13673,7 @@
       {
         "id": "p065-s4",
         "en": "I've been feeling really homesick lately.",
-        "th": "ช่วงนี้คิดถึงบ้านมาก",
+        "th": "ช่วงนี้คิดถึงบ้านมากครับ",
         "slots": [
           "really homesick"
         ],
@@ -13705,7 +13705,7 @@
       {
         "id": "p065-s5",
         "en": "I've been feeling much more confident lately.",
-        "th": "ช่วงนี้รู้สึกมั่นใจขึ้นเยอะ",
+        "th": "ช่วงนี้รู้สึกมั่นใจขึ้นเยอะครับ",
         "slots": [
           "much more confident"
         ],
@@ -13738,7 +13738,7 @@
       {
         "id": "p065-s6",
         "en": "I've been feeling quite restless lately.",
-        "th": "ช่วงนี้รู้สึกกระวนกระวายอยู่บ้าง",
+        "th": "ช่วงนี้รู้สึกกระวนกระวายอยู่บ้างครับ",
         "slots": [
           "quite restless"
         ],
@@ -13773,7 +13773,7 @@
       {
         "id": "p066-s1",
         "en": "Could you help me find the train station?",
-        "th": "ช่วยหาสถานีรถไฟให้หน่อยได้ไหม",
+        "th": "ช่วยหาสถานีรถไฟให้หน่อยได้ไหมครับ",
         "slots": [
           "train station"
         ],
@@ -13806,7 +13806,7 @@
       {
         "id": "p066-s2",
         "en": "Could you help me find the nearest pharmacy?",
-        "th": "ช่วยหาร้านยาที่ใกล้ที่สุดให้หน่อยได้ไหม",
+        "th": "ช่วยหาร้านยาที่ใกล้ที่สุดให้หน่อยได้ไหมครับ",
         "slots": [
           "nearest pharmacy"
         ],
@@ -13844,7 +13844,7 @@
       {
         "id": "p066-s3",
         "en": "Could you help me find the boarding gate?",
-        "th": "ช่วยหาประตูขึ้นเครื่องให้หน่อยได้ไหม",
+        "th": "ช่วยหาประตูขึ้นเครื่องให้หน่อยได้ไหมครับ",
         "slots": [
           "boarding gate"
         ],
@@ -13882,7 +13882,7 @@
       {
         "id": "p066-s4",
         "en": "Could you help me find the meeting room?",
-        "th": "ช่วยหาห้องประชุมให้หน่อยได้ไหม",
+        "th": "ช่วยหาห้องประชุมให้หน่อยได้ไหมครับ",
         "slots": [
           "meeting room"
         ],
@@ -13915,7 +13915,7 @@
       {
         "id": "p066-s5",
         "en": "Could you help me find the right size?",
-        "th": "ช่วยหาไซส์ที่พอดีให้หน่อยได้ไหม",
+        "th": "ช่วยหาไซส์ที่พอดีให้หน่อยได้ไหมครับ",
         "slots": [
           "right size"
         ],
@@ -13948,7 +13948,7 @@
       {
         "id": "p066-s6",
         "en": "Could you help me find the lost luggage counter?",
-        "th": "ช่วยหาเคาน์เตอร์กระเป๋าหายให้หน่อยได้ไหม",
+        "th": "ช่วยหาเคาน์เตอร์กระเป๋าหายให้หน่อยได้ไหมครับ",
         "slots": [
           "lost luggage counter"
         ],
@@ -13989,7 +13989,7 @@
       {
         "id": "p067-s1",
         "en": "I can't afford to buy a new car right now.",
-        "th": "ตอนนี้ฉันยังไม่มีเงินซื้อรถใหม่",
+        "th": "ตอนนี้ผมยังไม่มีเงินซื้อรถใหม่ครับ",
         "slots": [
           "buy a new car"
         ],
@@ -14027,7 +14027,7 @@
       {
         "id": "p067-s2",
         "en": "I can't afford to travel abroad right now.",
-        "th": "ตอนนี้ฉันยังไม่มีงบไปเที่ยวต่างประเทศ",
+        "th": "ตอนนี้ผมยังไม่มีงบไปเที่ยวต่างประเทศครับ",
         "slots": [
           "travel abroad"
         ],
@@ -14059,7 +14059,7 @@
       {
         "id": "p067-s3",
         "en": "I can't afford to miss this opportunity right now.",
-        "th": "ตอนนี้ฉันพลาดโอกาสนี้ไม่ได้เลย",
+        "th": "ตอนนี้ผมพลาดโอกาสนี้ไม่ได้เลยครับ",
         "slots": [
           "miss this opportunity"
         ],
@@ -14092,7 +14092,7 @@
       {
         "id": "p067-s4",
         "en": "I can't afford to take a long holiday right now.",
-        "th": "ตอนนี้ฉันยังลาพักยาวไม่ได้",
+        "th": "ตอนนี้ผมยังลาพักยาวไม่ได้ครับ",
         "slots": [
           "take a long holiday"
         ],
@@ -14130,7 +14130,7 @@
       {
         "id": "p067-s5",
         "en": "I can't afford to move to a bigger house right now.",
-        "th": "ตอนนี้ฉันยังไม่มีเงินย้ายไปบ้านหลังใหญ่ขึ้น",
+        "th": "ตอนนี้ผมยังไม่มีเงินย้ายไปบ้านหลังใหญ่ขึ้นครับ",
         "slots": [
           "move to a bigger house"
         ],
@@ -14162,7 +14162,7 @@
       {
         "id": "p067-s6",
         "en": "I can't afford to make another mistake right now.",
-        "th": "ตอนนี้ฉันจะพลาดอีกไม่ได้แล้ว",
+        "th": "ตอนนี้ผมจะพลาดอีกไม่ได้แล้วครับ",
         "slots": [
           "make another mistake"
         ],
@@ -14203,7 +14203,7 @@
       {
         "id": "p068-s1",
         "en": "What time does the museum open?",
-        "th": "พิพิธภัณฑ์เปิดกี่โมง",
+        "th": "พิพิธภัณฑ์เปิดกี่โมงครับ",
         "slots": [
           "museum"
         ],
@@ -14241,7 +14241,7 @@
       {
         "id": "p068-s2",
         "en": "What time does the pharmacy open?",
-        "th": "ร้านขายยาเปิดกี่โมง",
+        "th": "ร้านขายยาเปิดกี่โมงครับ",
         "slots": [
           "pharmacy"
         ],
@@ -14279,7 +14279,7 @@
       {
         "id": "p068-s3",
         "en": "What time does the bank open?",
-        "th": "ธนาคารเปิดกี่โมง",
+        "th": "ธนาคารเปิดกี่โมงครับ",
         "slots": [
           "bank"
         ],
@@ -14317,7 +14317,7 @@
       {
         "id": "p068-s4",
         "en": "What time does the library open?",
-        "th": "ห้องสมุดเปิดกี่โมง",
+        "th": "ห้องสมุดเปิดกี่โมงครับ",
         "slots": [
           "library"
         ],
@@ -14355,7 +14355,7 @@
       {
         "id": "p068-s5",
         "en": "What time does the supermarket open?",
-        "th": "ซูเปอร์มาร์เก็ตเปิดกี่โมง",
+        "th": "ซูเปอร์มาร์เก็ตเปิดกี่โมงครับ",
         "slots": [
           "supermarket"
         ],
@@ -14393,7 +14393,7 @@
       {
         "id": "p068-s6",
         "en": "What time does the swimming pool open?",
-        "th": "สระว่ายน้ำเปิดกี่โมง",
+        "th": "สระว่ายน้ำเปิดกี่โมงครับ",
         "slots": [
           "swimming pool"
         ],
@@ -14434,7 +14434,7 @@
       {
         "id": "p069-s1",
         "en": "As far as I know, the server is still offline.",
-        "th": "เท่าที่ฉันรู้ เซิร์ฟเวอร์ยังล่มอยู่",
+        "th": "เท่าที่ผมรู้ เซิร์ฟเวอร์ยังล่มอยู่ครับ",
         "slots": [
           "server",
           "offline"
@@ -14468,7 +14468,7 @@
       {
         "id": "p069-s2",
         "en": "As far as I know, the contract is still under review.",
-        "th": "เท่าที่ฉันรู้ สัญญายังอยู่ระหว่างตรวจ",
+        "th": "เท่าที่ผมรู้ สัญญายังอยู่ระหว่างตรวจครับ",
         "slots": [
           "contract",
           "under review"
@@ -14502,7 +14502,7 @@
       {
         "id": "p069-s3",
         "en": "As far as I know, the job is still available.",
-        "th": "เท่าที่ฉันรู้ งานตำแหน่งนั้นยังเปิดรับอยู่",
+        "th": "เท่าที่ผมรู้ งานตำแหน่งนั้นยังเปิดรับอยู่ครับ",
         "slots": [
           "job",
           "available"
@@ -14536,7 +14536,7 @@
       {
         "id": "p069-s4",
         "en": "As far as I know, the museum is still closed.",
-        "th": "เท่าที่ฉันรู้ พิพิธภัณฑ์ยังปิดอยู่",
+        "th": "เท่าที่ผมรู้ พิพิธภัณฑ์ยังปิดอยู่ครับ",
         "slots": [
           "museum",
           "closed"
@@ -14570,7 +14570,7 @@
       {
         "id": "p069-s5",
         "en": "As far as I know, the project is still on schedule.",
-        "th": "เท่าที่ฉันรู้ โปรเจกต์ยังเป็นไปตามกำหนด",
+        "th": "เท่าที่ผมรู้ โปรเจกต์ยังเป็นไปตามกำหนดครับ",
         "slots": [
           "project",
           "on schedule"
@@ -14604,7 +14604,7 @@
       {
         "id": "p069-s6",
         "en": "As far as I know, the flight is still delayed.",
-        "th": "เท่าที่ฉันรู้ เที่ยวบินยังล่าช้าอยู่",
+        "th": "เท่าที่ผมรู้ เที่ยวบินยังล่าช้าอยู่ครับ",
         "slots": [
           "flight",
           "delayed"
@@ -14651,7 +14651,7 @@
       {
         "id": "p070-s1",
         "en": "I'm afraid we've run out of printer paper.",
-        "th": "ขออภัย กระดาษพิมพ์หมดแล้ว",
+        "th": "ขออภัย กระดาษพิมพ์หมดแล้วครับ",
         "slots": [
           "printer paper"
         ],
@@ -14689,7 +14689,7 @@
       {
         "id": "p070-s2",
         "en": "I'm afraid we've run out of coffee.",
-        "th": "ขออภัย กาแฟหมดแล้ว",
+        "th": "ขออภัย กาแฟหมดแล้วครับ",
         "slots": [
           "coffee"
         ],
@@ -14722,7 +14722,7 @@
       {
         "id": "p070-s3",
         "en": "I'm afraid we've run out of fresh milk.",
-        "th": "ขออภัย นมสดหมดแล้ว",
+        "th": "ขออภัย นมสดหมดแล้วครับ",
         "slots": [
           "fresh milk"
         ],
@@ -14755,7 +14755,7 @@
       {
         "id": "p070-s4",
         "en": "I'm afraid we've run out of tickets.",
-        "th": "ขออภัย ตั๋วหมดแล้ว",
+        "th": "ขออภัย ตั๋วหมดแล้วครับ",
         "slots": [
           "tickets"
         ],
@@ -14788,7 +14788,7 @@
       {
         "id": "p070-s5",
         "en": "I'm afraid we've run out of souvenirs.",
-        "th": "ขออภัย ของที่ระลึกหมดแล้ว",
+        "th": "ขออภัย ของที่ระลึกหมดแล้วครับ",
         "slots": [
           "souvenirs"
         ],
@@ -14821,7 +14821,7 @@
       {
         "id": "p070-s6",
         "en": "I'm afraid we've run out of vegetarian food.",
-        "th": "ขออภัย อาหารมังสวิรัติหมดแล้ว",
+        "th": "ขออภัย อาหารมังสวิรัติหมดแล้วครับ",
         "slots": [
           "vegetarian food"
         ],
@@ -14862,7 +14862,7 @@
       {
         "id": "p071-s1",
         "en": "Have you finished your homework yet?",
-        "th": "ทำการบ้านเสร็จหรือยัง",
+        "th": "ทำการบ้านเสร็จหรือยังครับ",
         "slots": [
           "your homework"
         ],
@@ -14895,7 +14895,7 @@
       {
         "id": "p071-s2",
         "en": "Have you finished the weekly report yet?",
-        "th": "ทำรายงานประจำสัปดาห์เสร็จหรือยัง",
+        "th": "ทำรายงานประจำสัปดาห์เสร็จหรือยังครับ",
         "slots": [
           "the weekly report"
         ],
@@ -14928,7 +14928,7 @@
       {
         "id": "p071-s3",
         "en": "Have you finished packing your suitcase yet?",
-        "th": "จัดกระเป๋าเสร็จหรือยัง",
+        "th": "จัดกระเป๋าเสร็จหรือยังครับ",
         "slots": [
           "packing your suitcase"
         ],
@@ -14966,7 +14966,7 @@
       {
         "id": "p071-s4",
         "en": "Have you finished your lunch yet?",
-        "th": "กินข้าวเที่ยงเสร็จหรือยัง",
+        "th": "กินข้าวเที่ยงเสร็จหรือยังครับ",
         "slots": [
           "your lunch"
         ],
@@ -14999,7 +14999,7 @@
       {
         "id": "p071-s5",
         "en": "Have you finished the blueprint yet?",
-        "th": "ทำพิมพ์เขียวเสร็จหรือยัง",
+        "th": "ทำพิมพ์เขียวเสร็จหรือยังครับ",
         "slots": [
           "the blueprint"
         ],
@@ -15032,7 +15032,7 @@
       {
         "id": "p071-s6",
         "en": "Have you finished cleaning the kitchen yet?",
-        "th": "ทำความสะอาดครัวเสร็จหรือยัง",
+        "th": "ทำความสะอาดครัวเสร็จหรือยังครับ",
         "slots": [
           "cleaning the kitchen"
         ],
@@ -15073,7 +15073,7 @@
       {
         "id": "p072-s1",
         "en": "I'm calling about the job advertisement.",
-        "th": "ฉันโทรมาเรื่องประกาศรับสมัครงาน",
+        "th": "ผมโทรมาเรื่องประกาศรับสมัครงานครับ",
         "slots": [
           "job advertisement"
         ],
@@ -15105,7 +15105,7 @@
       {
         "id": "p072-s2",
         "en": "I'm calling about the apartment for rent.",
-        "th": "ฉันโทรมาเรื่องอพาร์ตเมนต์ให้เช่า",
+        "th": "ผมโทรมาเรื่องอพาร์ตเมนต์ให้เช่าครับ",
         "slots": [
           "apartment for rent"
         ],
@@ -15137,7 +15137,7 @@
       {
         "id": "p072-s3",
         "en": "I'm calling about the delivery problem.",
-        "th": "ฉันโทรมาเรื่องปัญหาการจัดส่ง",
+        "th": "ผมโทรมาเรื่องปัญหาการจัดส่งครับ",
         "slots": [
           "delivery problem"
         ],
@@ -15169,7 +15169,7 @@
       {
         "id": "p072-s4",
         "en": "I'm calling about the lost property.",
-        "th": "ฉันโทรมาเรื่องของหาย",
+        "th": "ผมโทรมาเรื่องของหายครับ",
         "slots": [
           "lost property"
         ],
@@ -15201,7 +15201,7 @@
       {
         "id": "p072-s5",
         "en": "I'm calling about the doctor's appointment.",
-        "th": "ฉันโทรมาเรื่องนัดหมอ",
+        "th": "ผมโทรมาเรื่องนัดหมอครับ",
         "slots": [
           "doctor's appointment"
         ],
@@ -15233,7 +15233,7 @@
       {
         "id": "p072-s6",
         "en": "I'm calling about the refund request.",
-        "th": "ฉันโทรมาเรื่องคำขอคืนเงิน",
+        "th": "ผมโทรมาเรื่องคำขอคืนเงินครับ",
         "slots": [
           "refund request"
         ],
@@ -15273,7 +15273,7 @@
       {
         "id": "p073-s1",
         "en": "It's up to the manager whether we hire more staff.",
-        "th": "จะจ้างคนเพิ่มหรือไม่ก็แล้วแต่ผู้จัดการ",
+        "th": "จะจ้างคนเพิ่มหรือไม่ก็แล้วแต่ผู้จัดการครับ",
         "slots": [
           "the manager",
           "hire more staff"
@@ -15307,7 +15307,7 @@
       {
         "id": "p073-s2",
         "en": "It's up to the client whether we accept the design.",
-        "th": "จะรับแบบนี้หรือไม่ก็แล้วแต่ลูกค้า",
+        "th": "จะรับแบบนี้หรือไม่ก็แล้วแต่ลูกค้าครับ",
         "slots": [
           "the client",
           "accept the design"
@@ -15341,7 +15341,7 @@
       {
         "id": "p073-s3",
         "en": "It's up to you whether we stay or leave.",
-        "th": "จะอยู่ต่อหรือกลับก็แล้วแต่คุณ",
+        "th": "จะอยู่ต่อหรือกลับก็แล้วแต่คุณครับ",
         "slots": [
           "you",
           "stay or leave"
@@ -15375,7 +15375,7 @@
       {
         "id": "p073-s4",
         "en": "It's up to the weather whether we go hiking.",
-        "th": "จะได้ไปเดินป่าไหมก็แล้วแต่สภาพอากาศ",
+        "th": "จะได้ไปเดินป่าไหมก็แล้วแต่สภาพอากาศครับ",
         "slots": [
           "the weather",
           "go hiking"
@@ -15414,7 +15414,7 @@
       {
         "id": "p073-s5",
         "en": "It's up to the team whether we change the schedule.",
-        "th": "จะเปลี่ยนตารางไหมก็แล้วแต่ทีม",
+        "th": "จะเปลี่ยนตารางไหมก็แล้วแต่ทีมครับ",
         "slots": [
           "the team",
           "change the schedule"
@@ -15448,7 +15448,7 @@
       {
         "id": "p073-s6",
         "en": "It's up to your parents whether we adopt a dog.",
-        "th": "จะรับเลี้ยงหมาไหมก็แล้วแต่พ่อแม่คุณ",
+        "th": "จะรับเลี้ยงหมาไหมก็แล้วแต่พ่อแม่คุณครับ",
         "slots": [
           "your parents",
           "adopt a dog"
@@ -15485,7 +15485,7 @@
       {
         "id": "p074-s1",
         "en": "You should try tramping sometime.",
-        "th": "คุณน่าจะลองเดินป่าระยะไกลสักครั้ง",
+        "th": "คุณน่าจะลองเดินป่าระยะไกลสักครั้งครับ",
         "slots": [
           "tramping"
         ],
@@ -15523,7 +15523,7 @@
       {
         "id": "p074-s2",
         "en": "You should try yoga sometime.",
-        "th": "คุณน่าจะลองเล่นโยคะสักครั้ง",
+        "th": "คุณน่าจะลองเล่นโยคะสักครั้งครับ",
         "slots": [
           "yoga"
         ],
@@ -15551,7 +15551,7 @@
       {
         "id": "p074-s3",
         "en": "You should try camping by the river sometime.",
-        "th": "คุณน่าจะลองตั้งแคมป์ริมแม่น้ำสักครั้ง",
+        "th": "คุณน่าจะลองตั้งแคมป์ริมแม่น้ำสักครั้งครับ",
         "slots": [
           "camping by the river"
         ],
@@ -15589,7 +15589,7 @@
       {
         "id": "p074-s4",
         "en": "You should try cooking at home sometime.",
-        "th": "คุณน่าจะลองทำอาหารกินเองที่บ้านสักครั้ง",
+        "th": "คุณน่าจะลองทำอาหารกินเองที่บ้านสักครั้งครับ",
         "slots": [
           "cooking at home"
         ],
@@ -15627,7 +15627,7 @@
       {
         "id": "p074-s5",
         "en": "You should try meditation sometime.",
-        "th": "คุณน่าจะลองนั่งสมาธิสักครั้ง",
+        "th": "คุณน่าจะลองนั่งสมาธิสักครั้งครับ",
         "slots": [
           "meditation"
         ],
@@ -15655,7 +15655,7 @@
       {
         "id": "p074-s6",
         "en": "You should try cycling to work sometime.",
-        "th": "คุณน่าจะลองปั่นจักรยานไปทำงานสักครั้ง",
+        "th": "คุณน่าจะลองปั่นจักรยานไปทำงานสักครั้งครับ",
         "slots": [
           "cycling to work"
         ],
@@ -15696,7 +15696,7 @@
       {
         "id": "p075-s1",
         "en": "I'm sorry for the delay.",
-        "th": "ขออภัยในความล่าช้า",
+        "th": "ขออภัยในความล่าช้าครับ",
         "slots": [
           "delay"
         ],
@@ -15729,7 +15729,7 @@
       {
         "id": "p075-s2",
         "en": "I'm sorry for the inconvenience.",
-        "th": "ขออภัยในความไม่สะดวก",
+        "th": "ขออภัยในความไม่สะดวกครับ",
         "slots": [
           "inconvenience"
         ],
@@ -15757,7 +15757,7 @@
       {
         "id": "p075-s3",
         "en": "I'm sorry for the misunderstanding.",
-        "th": "ขอโทษที่เข้าใจผิดกัน",
+        "th": "ขอโทษที่เข้าใจผิดกันครับ",
         "slots": [
           "misunderstanding"
         ],
@@ -15785,7 +15785,7 @@
       {
         "id": "p075-s4",
         "en": "I'm sorry for the late reply.",
-        "th": "ขอโทษที่ตอบช้า",
+        "th": "ขอโทษที่ตอบช้าครับ",
         "slots": [
           "late reply"
         ],
@@ -15817,7 +15817,7 @@
       {
         "id": "p075-s5",
         "en": "I'm sorry for the mistake in the report.",
-        "th": "ขอโทษที่รายงานมีข้อผิดพลาด",
+        "th": "ขอโทษที่รายงานมีข้อผิดพลาดครับ",
         "slots": [
           "mistake in the report"
         ],
@@ -15850,7 +15850,7 @@
       {
         "id": "p075-s6",
         "en": "I'm sorry for the inconsiderate comment.",
-        "th": "ขอโทษสำหรับคำพูดที่ไม่คิดถึงใจคนอื่น",
+        "th": "ขอโทษสำหรับคำพูดที่ไม่คิดถึงใจคนอื่นครับ",
         "slots": [
           "inconsiderate comment"
         ],
@@ -15886,7 +15886,7 @@
       {
         "id": "p076-s1",
         "en": "What's the best way to improve my English?",
-        "th": "ฝึกภาษาอังกฤษให้เก่งขึ้นยังไงดีที่สุด",
+        "th": "ฝึกภาษาอังกฤษให้เก่งขึ้นยังไงดีที่สุดครับ",
         "slots": [
           "improve my English"
         ],
@@ -15919,7 +15919,7 @@
       {
         "id": "p076-s2",
         "en": "What's the best way to manage stress?",
-        "th": "จัดการความเครียดยังไงดีที่สุด",
+        "th": "จัดการความเครียดยังไงดีที่สุดครับ",
         "slots": [
           "manage stress"
         ],
@@ -15952,7 +15952,7 @@
       {
         "id": "p076-s3",
         "en": "What's the best way to increase my income?",
-        "th": "หารายได้เพิ่มยังไงดีที่สุด",
+        "th": "หารายได้เพิ่มยังไงดีที่สุดครับ",
         "slots": [
           "increase my income"
         ],
@@ -15985,7 +15985,7 @@
       {
         "id": "p076-s4",
         "en": "What's the best way to memorize new words?",
-        "th": "จำคำศัพท์ใหม่ยังไงดีที่สุด",
+        "th": "จำคำศัพท์ใหม่ยังไงดีที่สุดครับ",
         "slots": [
           "memorize new words"
         ],
@@ -16018,7 +16018,7 @@
       {
         "id": "p076-s5",
         "en": "What's the best way to prepare for an interview?",
-        "th": "เตรียมตัวสัมภาษณ์งานยังไงดีที่สุด",
+        "th": "เตรียมตัวสัมภาษณ์งานยังไงดีที่สุดครับ",
         "slots": [
           "prepare for an interview"
         ],
@@ -16051,7 +16051,7 @@
       {
         "id": "p076-s6",
         "en": "What's the best way to travel around the region?",
-        "th": "เที่ยวรอบภูมิภาคนี้ยังไงดีที่สุด",
+        "th": "เที่ยวรอบภูมิภาคนี้ยังไงดีที่สุดครับ",
         "slots": [
           "travel around the region"
         ],
@@ -16097,7 +16097,7 @@
       {
         "id": "p077-s1",
         "en": "I'd be happy to help with your luggage.",
-        "th": "ยินดีช่วยถือกระเป๋าเดินทางให้",
+        "th": "ยินดีช่วยถือกระเป๋าเดินทางให้ครับ",
         "slots": [
           "help with your luggage"
         ],
@@ -16130,7 +16130,7 @@
       {
         "id": "p077-s2",
         "en": "I'd be happy to join your project.",
-        "th": "ยินดีเข้าร่วมโปรเจกต์ของคุณ",
+        "th": "ยินดีเข้าร่วมโปรเจกต์ของคุณครับ",
         "slots": [
           "join your project"
         ],
@@ -16158,7 +16158,7 @@
       {
         "id": "p077-s3",
         "en": "I'd be happy to answer any questions.",
-        "th": "ยินดีตอบทุกคำถาม",
+        "th": "ยินดีตอบทุกคำถามครับ",
         "slots": [
           "answer any questions"
         ],
@@ -16191,7 +16191,7 @@
       {
         "id": "p077-s4",
         "en": "I'd be happy to show you around the campus.",
-        "th": "ยินดีพาเดินชมรอบมหาวิทยาลัย",
+        "th": "ยินดีพาเดินชมรอบมหาวิทยาลัยครับ",
         "slots": [
           "show you around the campus"
         ],
@@ -16224,7 +16224,7 @@
       {
         "id": "p077-s5",
         "en": "I'd be happy to share my experience.",
-        "th": "ยินดีแบ่งปันประสบการณ์",
+        "th": "ยินดีแบ่งปันประสบการณ์ครับ",
         "slots": [
           "share my experience"
         ],
@@ -16258,7 +16258,7 @@
       {
         "id": "p077-s6",
         "en": "I'd be happy to give you a ride.",
-        "th": "ยินดีไปส่งคุณ",
+        "th": "ยินดีไปส่งคุณครับ",
         "slots": [
           "give you a ride"
         ],
@@ -16299,7 +16299,7 @@
       {
         "id": "p078-s1",
         "en": "We're running a bit behind schedule.",
-        "th": "เราช้ากว่ากำหนดอยู่นิดหน่อย",
+        "th": "เราช้ากว่ากำหนดอยู่นิดหน่อยครับ",
         "slots": [
           "behind schedule"
         ],
@@ -16332,7 +16332,7 @@
       {
         "id": "p078-s2",
         "en": "We're running a bit late for the meeting.",
-        "th": "เราจะไปประชุมสายนิดหน่อย",
+        "th": "เราจะไปประชุมสายนิดหน่อยครับ",
         "slots": [
           "late for the meeting"
         ],
@@ -16365,7 +16365,7 @@
       {
         "id": "p078-s3",
         "en": "We're running a bit short of one colleague.",
-        "th": "เราขาดเพื่อนร่วมงานไปคนหนึ่ง",
+        "th": "เราขาดเพื่อนร่วมงานไปคนหนึ่งครับ",
         "slots": [
           "short of one colleague"
         ],
@@ -16398,7 +16398,7 @@
       {
         "id": "p078-s4",
         "en": "We're running a bit over budget.",
-        "th": "เราใช้งบเกินไปนิดหน่อย",
+        "th": "เราใช้งบเกินไปนิดหน่อยครับ",
         "slots": [
           "over budget"
         ],
@@ -16431,7 +16431,7 @@
       {
         "id": "p078-s5",
         "en": "We're running a bit low on energy.",
-        "th": "พวกเราเริ่มหมดแรงนิดหน่อยแล้ว",
+        "th": "พวกเราเริ่มหมดแรงนิดหน่อยแล้วครับ",
         "slots": [
           "low on energy"
         ],
@@ -16464,7 +16464,7 @@
       {
         "id": "p078-s6",
         "en": "We're running a bit low on fuel.",
-        "th": "น้ำมันเราเหลือน้อยนิดหน่อย",
+        "th": "น้ำมันเราเหลือน้อยนิดหน่อยครับ",
         "slots": [
           "low on fuel"
         ],
@@ -16505,7 +16505,7 @@
       {
         "id": "p079-s1",
         "en": "I can't remember where I put my wallet.",
-        "th": "ฉันจำไม่ได้ว่าวางกระเป๋าสตางค์ไว้ไหน",
+        "th": "ผมจำไม่ได้ว่าวางกระเป๋าสตางค์ไว้ไหนครับ",
         "slots": [
           "wallet"
         ],
@@ -16532,7 +16532,7 @@
       {
         "id": "p079-s2",
         "en": "I can't remember where I put my glasses.",
-        "th": "ฉันจำไม่ได้ว่าวางแว่นไว้ไหน",
+        "th": "ผมจำไม่ได้ว่าวางแว่นไว้ไหนครับ",
         "slots": [
           "glasses"
         ],
@@ -16564,7 +16564,7 @@
       {
         "id": "p079-s3",
         "en": "I can't remember where I put my car keys.",
-        "th": "ฉันจำไม่ได้ว่าวางกุญแจรถไว้ไหน",
+        "th": "ผมจำไม่ได้ว่าวางกุญแจรถไว้ไหนครับ",
         "slots": [
           "car keys"
         ],
@@ -16596,7 +16596,7 @@
       {
         "id": "p079-s4",
         "en": "I can't remember where I put my passport.",
-        "th": "ฉันจำไม่ได้ว่าวางพาสปอร์ตไว้ไหน",
+        "th": "ผมจำไม่ได้ว่าวางพาสปอร์ตไว้ไหนครับ",
         "slots": [
           "passport"
         ],
@@ -16628,7 +16628,7 @@
       {
         "id": "p079-s5",
         "en": "I can't remember where I put my phone charger.",
-        "th": "ฉันจำไม่ได้ว่าวางที่ชาร์จมือถือไว้ไหน",
+        "th": "ผมจำไม่ได้ว่าวางที่ชาร์จมือถือไว้ไหนครับ",
         "slots": [
           "phone charger"
         ],
@@ -16660,7 +16660,7 @@
       {
         "id": "p079-s6",
         "en": "I can't remember where I put my umbrella.",
-        "th": "ฉันจำไม่ได้ว่าวางร่มไว้ไหน",
+        "th": "ผมจำไม่ได้ว่าวางร่มไว้ไหนครับ",
         "slots": [
           "umbrella"
         ],
@@ -16701,7 +16701,7 @@
       {
         "id": "p080-s1",
         "en": "Could you explain the difference between salary and wages?",
-        "th": "ช่วยอธิบายความต่างระหว่างเงินเดือนกับค่าจ้างได้ไหม",
+        "th": "ช่วยอธิบายความต่างระหว่างเงินเดือนกับค่าจ้างได้ไหมครับ",
         "slots": [
           "salary",
           "wages"
@@ -16735,7 +16735,7 @@
       {
         "id": "p080-s2",
         "en": "Could you explain the difference between a debit card and a credit card?",
-        "th": "ช่วยอธิบายความต่างระหว่างบัตรเดบิตกับบัตรเครดิตได้ไหม",
+        "th": "ช่วยอธิบายความต่างระหว่างบัตรเดบิตกับบัตรเครดิตได้ไหมครับ",
         "slots": [
           "a debit card",
           "a credit card"
@@ -16769,7 +16769,7 @@
       {
         "id": "p080-s3",
         "en": "Could you explain the difference between sympathy and empathy?",
-        "th": "ช่วยอธิบายความต่างระหว่าง sympathy กับ empathy ได้ไหม",
+        "th": "ช่วยอธิบายความต่างระหว่าง sympathy กับ empathy ได้ไหมครับ",
         "slots": [
           "sympathy",
           "empathy"
@@ -16803,7 +16803,7 @@
       {
         "id": "p080-s4",
         "en": "Could you explain the difference between the frontend and the backend?",
-        "th": "ช่วยอธิบายความต่างระหว่างฟรอนต์เอนด์กับแบ็กเอนด์ได้ไหม",
+        "th": "ช่วยอธิบายความต่างระหว่างฟรอนต์เอนด์กับแบ็กเอนด์ได้ไหมครับ",
         "slots": [
           "the frontend",
           "the backend"
@@ -16837,7 +16837,7 @@
       {
         "id": "p080-s5",
         "en": "Could you explain the difference between a virus and malware?",
-        "th": "ช่วยอธิบายความต่างระหว่างไวรัสกับมัลแวร์ได้ไหม",
+        "th": "ช่วยอธิบายความต่างระหว่างไวรัสกับมัลแวร์ได้ไหมครับ",
         "slots": [
           "a virus",
           "malware"
@@ -16871,7 +16871,7 @@
       {
         "id": "p080-s6",
         "en": "Could you explain the difference between annual leave and sick leave?",
-        "th": "ช่วยอธิบายความต่างระหว่างลาพักร้อนกับลาป่วยได้ไหม",
+        "th": "ช่วยอธิบายความต่างระหว่างลาพักร้อนกับลาป่วยได้ไหมครับ",
         "slots": [
           "annual leave",
           "sick leave"
@@ -16913,7 +16913,7 @@
       {
         "id": "p081-s1",
         "en": "I've never seen snow before.",
-        "th": "ฉันไม่เคยเห็นหิมะมาก่อนเลย",
+        "th": "ผมไม่เคยเห็นหิมะมาก่อนเลยครับ",
         "slots": [
           "seen snow"
         ],
@@ -16941,7 +16941,7 @@
       {
         "id": "p081-s2",
         "en": "I've never been on a cruise before.",
-        "th": "ฉันไม่เคยล่องเรือสำราญมาก่อนเลย",
+        "th": "ผมไม่เคยล่องเรือสำราญมาก่อนเลยครับ",
         "slots": [
           "been on a cruise"
         ],
@@ -16979,7 +16979,7 @@
       {
         "id": "p081-s3",
         "en": "I've never tried backpacking before.",
-        "th": "ฉันไม่เคยลองเที่ยวแบบแบ็กแพ็กมาก่อนเลย",
+        "th": "ผมไม่เคยลองเที่ยวแบบแบ็กแพ็กมาก่อนเลยครับ",
         "slots": [
           "tried backpacking"
         ],
@@ -17017,7 +17017,7 @@
       {
         "id": "p081-s4",
         "en": "I've never led a meeting before.",
-        "th": "ฉันไม่เคยนำประชุมมาก่อนเลย",
+        "th": "ผมไม่เคยนำประชุมมาก่อนเลยครับ",
         "slots": [
           "led a meeting"
         ],
@@ -17050,7 +17050,7 @@
       {
         "id": "p081-s5",
         "en": "I've never seen a volcano before.",
-        "th": "ฉันไม่เคยเห็นภูเขาไฟมาก่อนเลย",
+        "th": "ผมไม่เคยเห็นภูเขาไฟมาก่อนเลยครับ",
         "slots": [
           "seen a volcano"
         ],
@@ -17078,7 +17078,7 @@
       {
         "id": "p081-s6",
         "en": "I've never eaten such spicy food before.",
-        "th": "ฉันไม่เคยกินอาหารเผ็ดขนาดนี้มาก่อนเลย",
+        "th": "ผมไม่เคยกินอาหารเผ็ดขนาดนี้มาก่อนเลยครับ",
         "slots": [
           "eaten such spicy food"
         ],
@@ -17119,7 +17119,7 @@
       {
         "id": "p082-s1",
         "en": "Please let me know if you have any questions about the task.",
-        "th": "ถ้ามีคำถามเรื่องงานนี้บอกได้เลยนะ",
+        "th": "ถ้ามีคำถามเรื่องงานนี้บอกได้เลยนะครับ",
         "slots": [
           "questions about the task"
         ],
@@ -17153,7 +17153,7 @@
       {
         "id": "p082-s2",
         "en": "Please let me know if you have any concerns about the schedule.",
-        "th": "ถ้ามีข้อกังวลเรื่องตารางเวลาบอกได้เลยนะ",
+        "th": "ถ้ามีข้อกังวลเรื่องตารางเวลาบอกได้เลยนะครับ",
         "slots": [
           "concerns about the schedule"
         ],
@@ -17186,7 +17186,7 @@
       {
         "id": "p082-s3",
         "en": "Please let me know if you have any suggestions.",
-        "th": "ถ้ามีข้อเสนอแนะอะไรบอกได้เลยนะ",
+        "th": "ถ้ามีข้อเสนอแนะอะไรบอกได้เลยนะครับ",
         "slots": [
           "suggestions"
         ],
@@ -17219,7 +17219,7 @@
       {
         "id": "p082-s4",
         "en": "Please let me know if you have any side effects.",
-        "th": "ถ้ามีผลข้างเคียงอะไรบอกได้เลยนะ",
+        "th": "ถ้ามีผลข้างเคียงอะไรบอกได้เลยนะครับ",
         "slots": [
           "side effects"
         ],
@@ -17252,7 +17252,7 @@
       {
         "id": "p082-s5",
         "en": "Please let me know if you have any special requirements.",
-        "th": "ถ้ามีความต้องการพิเศษอะไรบอกได้เลยนะ",
+        "th": "ถ้ามีความต้องการพิเศษอะไรบอกได้เลยนะครับ",
         "slots": [
           "special requirements"
         ],
@@ -17285,7 +17285,7 @@
       {
         "id": "p082-s6",
         "en": "Please let me know if you have any technical problems.",
-        "th": "ถ้ามีปัญหาทางเทคนิคอะไรบอกได้เลยนะ",
+        "th": "ถ้ามีปัญหาทางเทคนิคอะไรบอกได้เลยนะครับ",
         "slots": [
           "technical problems"
         ],
@@ -17326,7 +17326,7 @@
       {
         "id": "p083-s1",
         "en": "The elevator is out of order.",
-        "th": "ลิฟต์เสีย",
+        "th": "ลิฟต์เสียครับ",
         "slots": [
           "elevator"
         ],
@@ -17359,7 +17359,7 @@
       {
         "id": "p083-s2",
         "en": "The ATM near the bank is out of order.",
-        "th": "ตู้เอทีเอ็มใกล้ธนาคารเสีย",
+        "th": "ตู้เอทีเอ็มใกล้ธนาคารเสียครับ",
         "slots": [
           "ATM near the bank"
         ],
@@ -17397,7 +17397,7 @@
       {
         "id": "p083-s3",
         "en": "The water dispenser is out of order.",
-        "th": "ตู้กดน้ำเสีย",
+        "th": "ตู้กดน้ำเสียครับ",
         "slots": [
           "water dispenser"
         ],
@@ -17430,7 +17430,7 @@
       {
         "id": "p083-s4",
         "en": "The ticket machine is out of order.",
-        "th": "ตู้ขายตั๋วเสีย",
+        "th": "ตู้ขายตั๋วเสียครับ",
         "slots": [
           "ticket machine"
         ],
@@ -17463,7 +17463,7 @@
       {
         "id": "p083-s5",
         "en": "The coffee machine is out of order.",
-        "th": "เครื่องชงกาแฟเสีย",
+        "th": "เครื่องชงกาแฟเสียครับ",
         "slots": [
           "coffee machine"
         ],
@@ -17496,7 +17496,7 @@
       {
         "id": "p083-s6",
         "en": "The shower in my room is out of order.",
-        "th": "ฝักบัวในห้องฉันเสีย",
+        "th": "ฝักบัวในห้องผมเสียครับ",
         "slots": [
           "shower in my room"
         ],
@@ -17537,7 +17537,7 @@
       {
         "id": "p084-s1",
         "en": "I'm saving up for a new phone.",
-        "th": "ฉันกำลังเก็บเงินซื้อมือถือใหม่",
+        "th": "ผมกำลังเก็บเงินซื้อมือถือใหม่ครับ",
         "slots": [
           "a new phone"
         ],
@@ -17569,7 +17569,7 @@
       {
         "id": "p084-s2",
         "en": "I'm saving up for a trip to Japan.",
-        "th": "ฉันกำลังเก็บเงินไปเที่ยวญี่ปุ่น",
+        "th": "ผมกำลังเก็บเงินไปเที่ยวญี่ปุ่นครับ",
         "slots": [
           "a trip to Japan"
         ],
@@ -17601,7 +17601,7 @@
       {
         "id": "p084-s3",
         "en": "I'm saving up for my own apartment.",
-        "th": "ฉันกำลังเก็บเงินซื้ออพาร์ตเมนต์ของตัวเอง",
+        "th": "ผมกำลังเก็บเงินซื้ออพาร์ตเมนต์ของตัวเองครับ",
         "slots": [
           "my own apartment"
         ],
@@ -17633,7 +17633,7 @@
       {
         "id": "p084-s4",
         "en": "I'm saving up for a new laptop.",
-        "th": "ฉันกำลังเก็บเงินซื้อโน้ตบุ๊กใหม่",
+        "th": "ผมกำลังเก็บเงินซื้อโน้ตบุ๊กใหม่ครับ",
         "slots": [
           "a new laptop"
         ],
@@ -17665,7 +17665,7 @@
       {
         "id": "p084-s5",
         "en": "I'm saving up for a rainy day.",
-        "th": "ฉันกำลังเก็บเงินไว้ใช้ยามฉุกเฉิน",
+        "th": "ผมกำลังเก็บเงินไว้ใช้ยามฉุกเฉินครับ",
         "slots": [
           "a rainy day"
         ],
@@ -17697,7 +17697,7 @@
       {
         "id": "p084-s6",
         "en": "I'm saving up for my studies abroad.",
-        "th": "ฉันกำลังเก็บเงินไปเรียนต่อต่างประเทศ",
+        "th": "ผมกำลังเก็บเงินไปเรียนต่อต่างประเทศครับ",
         "slots": [
           "my studies abroad"
         ],
@@ -17742,7 +17742,7 @@
       {
         "id": "p085-s1",
         "en": "Would you like to have dinner with us?",
-        "th": "อยากมากินข้าวเย็นกับพวกเราไหม",
+        "th": "อยากมากินข้าวเย็นกับพวกเราไหมครับ",
         "slots": [
           "have dinner"
         ],
@@ -17775,7 +17775,7 @@
       {
         "id": "p085-s2",
         "en": "Would you like to go camping with us?",
-        "th": "อยากไปตั้งแคมป์กับพวกเราไหม",
+        "th": "อยากไปตั้งแคมป์กับพวกเราไหมครับ",
         "slots": [
           "go camping"
         ],
@@ -17813,7 +17813,7 @@
       {
         "id": "p085-s3",
         "en": "Would you like to watch a movie with us?",
-        "th": "อยากดูหนังกับพวกเราไหม",
+        "th": "อยากดูหนังกับพวกเราไหมครับ",
         "slots": [
           "watch a movie"
         ],
@@ -17846,7 +17846,7 @@
       {
         "id": "p085-s4",
         "en": "Would you like to play football with us?",
-        "th": "อยากเตะบอลกับพวกเราไหม",
+        "th": "อยากเตะบอลกับพวกเราไหมครับ",
         "slots": [
           "play football"
         ],
@@ -17874,7 +17874,7 @@
       {
         "id": "p085-s5",
         "en": "Would you like to share a taxi with us?",
-        "th": "อยากนั่งแท็กซี่ไปด้วยกันกับพวกเราไหม",
+        "th": "อยากนั่งแท็กซี่ไปด้วยกันกับพวกเราไหมครับ",
         "slots": [
           "share a taxi"
         ],
@@ -17907,7 +17907,7 @@
       {
         "id": "p085-s6",
         "en": "Would you like to join our book club with us?",
-        "th": "อยากเข้าชมรมหนังสือกับพวกเราไหม",
+        "th": "อยากเข้าชมรมหนังสือกับพวกเราไหมครับ",
         "slots": [
           "join our book club"
         ],
@@ -17948,7 +17948,7 @@
       {
         "id": "p086-s1",
         "en": "I'm supposed to finish this task by Friday.",
-        "th": "ฉันต้องทำงานชิ้นนี้ให้เสร็จภายในวันศุกร์",
+        "th": "ผมต้องทำงานชิ้นนี้ให้เสร็จภายในวันศุกร์ครับ",
         "slots": [
           "finish this task"
         ],
@@ -17987,7 +17987,7 @@
       {
         "id": "p086-s2",
         "en": "I'm supposed to submit my assignment by Friday.",
-        "th": "ฉันต้องส่งงานที่ได้รับมอบหมายภายในวันศุกร์",
+        "th": "ผมต้องส่งงานที่ได้รับมอบหมายภายในวันศุกร์ครับ",
         "slots": [
           "submit my assignment"
         ],
@@ -18025,7 +18025,7 @@
       {
         "id": "p086-s3",
         "en": "I'm supposed to pay the electricity bill by Friday.",
-        "th": "ฉันต้องจ่ายค่าไฟภายในวันศุกร์",
+        "th": "ผมต้องจ่ายค่าไฟภายในวันศุกร์ครับ",
         "slots": [
           "pay the electricity bill"
         ],
@@ -18063,7 +18063,7 @@
       {
         "id": "p086-s4",
         "en": "I'm supposed to renew my visa by Friday.",
-        "th": "ฉันต้องต่อวีซ่าภายในวันศุกร์",
+        "th": "ผมต้องต่อวีซ่าภายในวันศุกร์ครับ",
         "slots": [
           "renew my visa"
         ],
@@ -18102,7 +18102,7 @@
       {
         "id": "p086-s5",
         "en": "I'm supposed to deploy the new version by Friday.",
-        "th": "ฉันต้องปล่อยเวอร์ชันใหม่ภายในวันศุกร์",
+        "th": "ผมต้องปล่อยเวอร์ชันใหม่ภายในวันศุกร์ครับ",
         "slots": [
           "deploy the new version"
         ],
@@ -18140,7 +18140,7 @@
       {
         "id": "p086-s6",
         "en": "I'm supposed to return these library books by Friday.",
-        "th": "ฉันต้องคืนหนังสือห้องสมุดภายในวันศุกร์",
+        "th": "ผมต้องคืนหนังสือห้องสมุดภายในวันศุกร์ครับ",
         "slots": [
           "return these library books"
         ],
@@ -18186,7 +18186,7 @@
       {
         "id": "p087-s1",
         "en": "Is there anything strange about it?",
-        "th": "มีอะไรแปลกๆ เกี่ยวกับเรื่องนี้ไหม",
+        "th": "มีอะไรแปลกๆ เกี่ยวกับเรื่องนี้ไหมครับ",
         "slots": [
           "strange"
         ],
@@ -18219,7 +18219,7 @@
       {
         "id": "p087-s2",
         "en": "Is there anything vague about it?",
-        "th": "มีอะไรที่คลุมเครือเกี่ยวกับเรื่องนี้ไหม",
+        "th": "มีอะไรที่คลุมเครือเกี่ยวกับเรื่องนี้ไหมครับ",
         "slots": [
           "vague"
         ],
@@ -18252,7 +18252,7 @@
       {
         "id": "p087-s3",
         "en": "Is there anything controversial about it?",
-        "th": "มีอะไรที่เป็นประเด็นถกเถียงเกี่ยวกับเรื่องนี้ไหม",
+        "th": "มีอะไรที่เป็นประเด็นถกเถียงเกี่ยวกับเรื่องนี้ไหมครับ",
         "slots": [
           "controversial"
         ],
@@ -18285,7 +18285,7 @@
       {
         "id": "p087-s4",
         "en": "Is there anything interesting about it?",
-        "th": "มีอะไรน่าสนใจเกี่ยวกับเรื่องนี้ไหม",
+        "th": "มีอะไรน่าสนใจเกี่ยวกับเรื่องนี้ไหมครับ",
         "slots": [
           "interesting"
         ],
@@ -18318,7 +18318,7 @@
       {
         "id": "p087-s5",
         "en": "Is there anything difficult about it?",
-        "th": "มีอะไรที่ยากเกี่ยวกับเรื่องนี้ไหม",
+        "th": "มีอะไรที่ยากเกี่ยวกับเรื่องนี้ไหมครับ",
         "slots": [
           "difficult"
         ],
@@ -18351,7 +18351,7 @@
       {
         "id": "p087-s6",
         "en": "Is there anything incredible about it?",
-        "th": "มีอะไรที่น่าเหลือเชื่อเกี่ยวกับเรื่องนี้ไหม",
+        "th": "มีอะไรที่น่าเหลือเชื่อเกี่ยวกับเรื่องนี้ไหมครับ",
         "slots": [
           "incredible"
         ],
@@ -18392,7 +18392,7 @@
       {
         "id": "p088-s1",
         "en": "I'm interested in learning about Maori culture.",
-        "th": "ฉันสนใจเรียนรู้เรื่องวัฒนธรรมเมารี",
+        "th": "ผมสนใจเรียนรู้เรื่องวัฒนธรรมเมารีครับ",
         "slots": [
           "Maori culture"
         ],
@@ -18425,7 +18425,7 @@
       {
         "id": "p088-s2",
         "en": "I'm interested in learning about artificial intelligence.",
-        "th": "ฉันสนใจเรียนรู้เรื่องปัญญาประดิษฐ์",
+        "th": "ผมสนใจเรียนรู้เรื่องปัญญาประดิษฐ์ครับ",
         "slots": [
           "artificial intelligence"
         ],
@@ -18458,7 +18458,7 @@
       {
         "id": "p088-s3",
         "en": "I'm interested in learning about climate change.",
-        "th": "ฉันสนใจเรียนรู้เรื่องการเปลี่ยนแปลงสภาพภูมิอากาศ",
+        "th": "ผมสนใจเรียนรู้เรื่องการเปลี่ยนแปลงสภาพภูมิอากาศครับ",
         "slots": [
           "climate change"
         ],
@@ -18490,7 +18490,7 @@
       {
         "id": "p088-s4",
         "en": "I'm interested in learning about renewable energy.",
-        "th": "ฉันสนใจเรียนรู้เรื่องพลังงานหมุนเวียน",
+        "th": "ผมสนใจเรียนรู้เรื่องพลังงานหมุนเวียนครับ",
         "slots": [
           "renewable energy"
         ],
@@ -18522,7 +18522,7 @@
       {
         "id": "p088-s5",
         "en": "I'm interested in learning about ancient history.",
-        "th": "ฉันสนใจเรียนรู้เรื่องประวัติศาสตร์โบราณ",
+        "th": "ผมสนใจเรียนรู้เรื่องประวัติศาสตร์โบราณครับ",
         "slots": [
           "ancient history"
         ],
@@ -18555,7 +18555,7 @@
       {
         "id": "p088-s6",
         "en": "I'm interested in learning about healthy cooking.",
-        "th": "ฉันสนใจเรียนรู้เรื่องการทำอาหารเพื่อสุขภาพ",
+        "th": "ผมสนใจเรียนรู้เรื่องการทำอาหารเพื่อสุขภาพครับ",
         "slots": [
           "healthy cooking"
         ],
@@ -18596,7 +18596,7 @@
       {
         "id": "p089-s1",
         "en": "The best thing about this cafe is the atmosphere.",
-        "th": "สิ่งที่ดีที่สุดของคาเฟ่นี้คือบรรยากาศ",
+        "th": "สิ่งที่ดีที่สุดของคาเฟ่นี้คือบรรยากาศครับ",
         "slots": [
           "this cafe",
           "atmosphere"
@@ -18630,7 +18630,7 @@
       {
         "id": "p089-s2",
         "en": "The best thing about New Zealand is the scenery.",
-        "th": "สิ่งที่ดีที่สุดของนิวซีแลนด์คือทิวทัศน์",
+        "th": "สิ่งที่ดีที่สุดของนิวซีแลนด์คือทิวทัศน์ครับ",
         "slots": [
           "New Zealand",
           "scenery"
@@ -18669,7 +18669,7 @@
       {
         "id": "p089-s3",
         "en": "The best thing about my job is the flexibility.",
-        "th": "สิ่งที่ดีที่สุดของงานฉันคือความยืดหยุ่น",
+        "th": "สิ่งที่ดีที่สุดของงานผมคือความยืดหยุ่นครับ",
         "slots": [
           "my job",
           "flexibility"
@@ -18702,7 +18702,7 @@
       {
         "id": "p089-s4",
         "en": "The best thing about this phone is the camera.",
-        "th": "สิ่งที่ดีที่สุดของมือถือเครื่องนี้คือกล้อง",
+        "th": "สิ่งที่ดีที่สุดของมือถือเครื่องนี้คือกล้องครับ",
         "slots": [
           "this phone",
           "camera"
@@ -18736,7 +18736,7 @@
       {
         "id": "p089-s5",
         "en": "The best thing about our office is the location.",
-        "th": "สิ่งที่ดีที่สุดของออฟฟิศเราคือทำเล",
+        "th": "สิ่งที่ดีที่สุดของออฟฟิศเราคือทำเลครับ",
         "slots": [
           "our office",
           "location"
@@ -18770,7 +18770,7 @@
       {
         "id": "p089-s6",
         "en": "The best thing about that hotel is the breakfast.",
-        "th": "สิ่งที่ดีที่สุดของโรงแรมนั้นคืออาหารเช้า",
+        "th": "สิ่งที่ดีที่สุดของโรงแรมนั้นคืออาหารเช้าครับ",
         "slots": [
           "that hotel",
           "breakfast"
@@ -18812,7 +18812,7 @@
       {
         "id": "p090-s1",
         "en": "I'll be there in a few minutes.",
-        "th": "อีกไม่กี่นาทีฉันจะไปถึง",
+        "th": "อีกไม่กี่นาทีผมจะไปถึงครับ",
         "slots": [
           "a few minutes"
         ],
@@ -18844,7 +18844,7 @@
       {
         "id": "p090-s2",
         "en": "I'll be there in half an hour.",
-        "th": "อีกครึ่งชั่วโมงฉันจะไปถึง",
+        "th": "อีกครึ่งชั่วโมงผมจะไปถึงครับ",
         "slots": [
           "half an hour"
         ],
@@ -18876,7 +18876,7 @@
       {
         "id": "p090-s3",
         "en": "I'll be there in about an hour.",
-        "th": "อีกประมาณชั่วโมงหนึ่งฉันจะไปถึง",
+        "th": "อีกประมาณชั่วโมงหนึ่งผมจะไปถึงครับ",
         "slots": [
           "about an hour"
         ],
@@ -18908,7 +18908,7 @@
       {
         "id": "p090-s4",
         "en": "I'll be there in a few seconds.",
-        "th": "แป๊บเดียวฉันจะไปถึง",
+        "th": "แป๊บเดียวผมจะไปถึงครับ",
         "slots": [
           "a few seconds"
         ],
@@ -18935,7 +18935,7 @@
       {
         "id": "p090-s5",
         "en": "I'll be there in about a month.",
-        "th": "อีกประมาณหนึ่งเดือนฉันจะไปที่นั่น",
+        "th": "อีกประมาณหนึ่งเดือนผมจะไปที่นั่นครับ",
         "slots": [
           "about a month"
         ],
@@ -18967,7 +18967,7 @@
       {
         "id": "p090-s6",
         "en": "I'll be there in the morning.",
-        "th": "ฉันจะไปถึงที่นั่นช่วงเช้า",
+        "th": "ผมจะไปถึงที่นั่นช่วงเช้าครับ",
         "slots": [
           "the morning"
         ],
@@ -19013,7 +19013,7 @@
       {
         "id": "p091-s1",
         "en": "Can you recommend a good restaurant?",
-        "th": "แนะนำร้านอาหารดีๆ ให้หน่อยได้ไหม",
+        "th": "แนะนำร้านอาหารดีๆ ให้หน่อยได้ไหมครับ",
         "slots": [
           "restaurant"
         ],
@@ -19051,7 +19051,7 @@
       {
         "id": "p091-s2",
         "en": "Can you recommend a good dentist?",
-        "th": "แนะนำหมอฟันดีๆ ให้หน่อยได้ไหม",
+        "th": "แนะนำหมอฟันดีๆ ให้หน่อยได้ไหมครับ",
         "slots": [
           "dentist"
         ],
@@ -19079,7 +19079,7 @@
       {
         "id": "p091-s3",
         "en": "Can you recommend a good book for beginners?",
-        "th": "แนะนำหนังสือดีๆ สำหรับผู้เริ่มต้นได้ไหม",
+        "th": "แนะนำหนังสือดีๆ สำหรับผู้เริ่มต้นได้ไหมครับ",
         "slots": [
           "book for beginners"
         ],
@@ -19112,7 +19112,7 @@
       {
         "id": "p091-s4",
         "en": "Can you recommend a good hotel near the station?",
-        "th": "แนะนำโรงแรมดีๆ ใกล้สถานีได้ไหม",
+        "th": "แนะนำโรงแรมดีๆ ใกล้สถานีได้ไหมครับ",
         "slots": [
           "hotel near the station"
         ],
@@ -19150,7 +19150,7 @@
       {
         "id": "p091-s5",
         "en": "Can you recommend a good movie for the weekend?",
-        "th": "แนะนำหนังดีๆ ไว้ดูสุดสัปดาห์ได้ไหม",
+        "th": "แนะนำหนังดีๆ ไว้ดูสุดสัปดาห์ได้ไหมครับ",
         "slots": [
           "movie for the weekend"
         ],
@@ -19183,7 +19183,7 @@
       {
         "id": "p091-s6",
         "en": "Can you recommend a good language app?",
-        "th": "แนะนำแอปเรียนภาษาดีๆ ได้ไหม",
+        "th": "แนะนำแอปเรียนภาษาดีๆ ได้ไหมครับ",
         "slots": [
           "language app"
         ],
@@ -19224,7 +19224,7 @@
       {
         "id": "p092-s1",
         "en": "I didn't realise the exam was so difficult.",
-        "th": "ฉันไม่รู้เลยว่าข้อสอบจะยากขนาดนี้",
+        "th": "ผมไม่รู้เลยว่าข้อสอบจะยากขนาดนี้ครับ",
         "slots": [
           "exam",
           "difficult"
@@ -19258,7 +19258,7 @@
       {
         "id": "p092-s2",
         "en": "I didn't realise the ticket was so expensive.",
-        "th": "ฉันไม่รู้เลยว่าตั๋วจะแพงขนาดนี้",
+        "th": "ผมไม่รู้เลยว่าตั๋วจะแพงขนาดนี้ครับ",
         "slots": [
           "ticket",
           "expensive"
@@ -19297,7 +19297,7 @@
       {
         "id": "p092-s3",
         "en": "I didn't realise the museum was so enormous.",
-        "th": "ฉันไม่รู้เลยว่าพิพิธภัณฑ์จะใหญ่โตขนาดนี้",
+        "th": "ผมไม่รู้เลยว่าพิพิธภัณฑ์จะใหญ่โตขนาดนี้ครับ",
         "slots": [
           "museum",
           "enormous"
@@ -19331,7 +19331,7 @@
       {
         "id": "p092-s4",
         "en": "I didn't realise the deadline was so close.",
-        "th": "ฉันไม่รู้เลยว่าเดดไลน์ใกล้ขนาดนี้แล้ว",
+        "th": "ผมไม่รู้เลยว่าเดดไลน์ใกล้ขนาดนี้แล้วครับ",
         "slots": [
           "deadline",
           "close"
@@ -19365,7 +19365,7 @@
       {
         "id": "p092-s5",
         "en": "I didn't realise the water was so cold.",
-        "th": "ฉันไม่รู้เลยว่าน้ำจะเย็นขนาดนี้",
+        "th": "ผมไม่รู้เลยว่าน้ำจะเย็นขนาดนี้ครับ",
         "slots": [
           "water",
           "cold"
@@ -19394,7 +19394,7 @@
       {
         "id": "p092-s6",
         "en": "I didn't realise the new system was so complicated.",
-        "th": "ฉันไม่รู้เลยว่าระบบใหม่จะซับซ้อนขนาดนี้",
+        "th": "ผมไม่รู้เลยว่าระบบใหม่จะซับซ้อนขนาดนี้ครับ",
         "slots": [
           "new system",
           "complicated"
@@ -19436,7 +19436,7 @@
       {
         "id": "p093-s1",
         "en": "We're planning to visit our grandparents next month.",
-        "th": "เดือนหน้าเราวางแผนจะไปเยี่ยมปู่ย่าตายาย",
+        "th": "เดือนหน้าเราวางแผนจะไปเยี่ยมปู่ย่าตายายครับ",
         "slots": [
           "visit our grandparents"
         ],
@@ -19469,7 +19469,7 @@
       {
         "id": "p093-s2",
         "en": "We're planning to launch the new product next month.",
-        "th": "เดือนหน้าเราวางแผนจะเปิดตัวสินค้าใหม่",
+        "th": "เดือนหน้าเราวางแผนจะเปิดตัวสินค้าใหม่ครับ",
         "slots": [
           "launch the new product"
         ],
@@ -19502,7 +19502,7 @@
       {
         "id": "p093-s3",
         "en": "We're planning to renovate the kitchen next month.",
-        "th": "เดือนหน้าเราวางแผนจะรีโนเวตครัว",
+        "th": "เดือนหน้าเราวางแผนจะรีโนเวตครัวครับ",
         "slots": [
           "renovate the kitchen"
         ],
@@ -19540,7 +19540,7 @@
       {
         "id": "p093-s4",
         "en": "We're planning to take a road trip next month.",
-        "th": "เดือนหน้าเราวางแผนจะขับรถเที่ยว",
+        "th": "เดือนหน้าเราวางแผนจะขับรถเที่ยวครับ",
         "slots": [
           "take a road trip"
         ],
@@ -19578,7 +19578,7 @@
       {
         "id": "p093-s5",
         "en": "We're planning to buy a house next month.",
-        "th": "เดือนหน้าเราวางแผนจะซื้อบ้าน",
+        "th": "เดือนหน้าเราวางแผนจะซื้อบ้านครับ",
         "slots": [
           "buy a house"
         ],
@@ -19616,7 +19616,7 @@
       {
         "id": "p093-s6",
         "en": "We're planning to hold a workshop next month.",
-        "th": "เดือนหน้าเราวางแผนจะจัดเวิร์กช็อป",
+        "th": "เดือนหน้าเราวางแผนจะจัดเวิร์กช็อปครับ",
         "slots": [
           "hold a workshop"
         ],
@@ -19657,7 +19657,7 @@
       {
         "id": "p094-s1",
         "en": "Would you mind giving me a hand?",
-        "th": "ช่วยฉันหน่อยได้ไหม",
+        "th": "ช่วยผมหน่อยได้ไหมครับ",
         "slots": [
           "a hand"
         ],
@@ -19690,7 +19690,7 @@
       {
         "id": "p094-s2",
         "en": "Would you mind giving me some advice?",
-        "th": "ช่วยให้คำแนะนำฉันหน่อยได้ไหม",
+        "th": "ช่วยให้คำแนะนำผมหน่อยได้ไหมครับ",
         "slots": [
           "some advice"
         ],
@@ -19718,7 +19718,7 @@
       {
         "id": "p094-s3",
         "en": "Would you mind giving me a few more days?",
-        "th": "ขอเวลาเพิ่มอีกสองสามวันได้ไหม",
+        "th": "ขอเวลาเพิ่มอีกสองสามวันได้ไหมครับ",
         "slots": [
           "a few more days"
         ],
@@ -19751,7 +19751,7 @@
       {
         "id": "p094-s4",
         "en": "Would you mind giving me your email?",
-        "th": "ขออีเมลของคุณได้ไหม",
+        "th": "ขออีเมลของคุณได้ไหมครับ",
         "slots": [
           "your email"
         ],
@@ -19784,7 +19784,7 @@
       {
         "id": "p094-s5",
         "en": "Would you mind giving me a second opinion?",
-        "th": "ช่วยให้ความเห็นอีกมุมหนึ่งได้ไหม",
+        "th": "ช่วยให้ความเห็นอีกมุมหนึ่งได้ไหมครับ",
         "slots": [
           "a second opinion"
         ],
@@ -19817,7 +19817,7 @@
       {
         "id": "p094-s6",
         "en": "Would you mind giving me a lift to the airport?",
-        "th": "ช่วยไปส่งที่สนามบินได้ไหม",
+        "th": "ช่วยไปส่งที่สนามบินได้ไหมครับ",
         "slots": [
           "a lift to the airport"
         ],
@@ -19863,7 +19863,7 @@
       {
         "id": "p095-s1",
         "en": "I'm so proud of my daughter.",
-        "th": "ฉันภูมิใจในตัวลูกสาวมาก",
+        "th": "ผมภูมิใจในตัวลูกสาวมากครับ",
         "slots": [
           "my daughter"
         ],
@@ -19896,7 +19896,7 @@
       {
         "id": "p095-s2",
         "en": "I'm so proud of our company culture.",
-        "th": "ฉันภูมิใจในวัฒนธรรมองค์กรของเรามาก",
+        "th": "ผมภูมิใจในวัฒนธรรมองค์กรของเรามากครับ",
         "slots": [
           "our company culture"
         ],
@@ -19929,7 +19929,7 @@
       {
         "id": "p095-s3",
         "en": "I'm so proud of your progress.",
-        "th": "ฉันภูมิใจในความก้าวหน้าของคุณมาก",
+        "th": "ผมภูมิใจในความก้าวหน้าของคุณมากครับ",
         "slots": [
           "your progress"
         ],
@@ -19962,7 +19962,7 @@
       {
         "id": "p095-s4",
         "en": "I'm so proud of your determination.",
-        "th": "ฉันภูมิใจในความมุ่งมั่นของคุณมาก",
+        "th": "ผมภูมิใจในความมุ่งมั่นของคุณมากครับ",
         "slots": [
           "your determination"
         ],
@@ -19995,7 +19995,7 @@
       {
         "id": "p095-s5",
         "en": "I'm so proud of your ambition.",
-        "th": "ฉันภูมิใจในความทะเยอทะยานของคุณมาก",
+        "th": "ผมภูมิใจในความทะเยอทะยานของคุณมากครับ",
         "slots": [
           "your ambition"
         ],
@@ -20023,7 +20023,7 @@
       {
         "id": "p095-s6",
         "en": "I'm so proud of my little brother.",
-        "th": "ฉันภูมิใจในตัวน้องชายมาก",
+        "th": "ผมภูมิใจในตัวน้องชายมากครับ",
         "slots": [
           "my little brother"
         ],
@@ -20064,7 +20064,7 @@
       {
         "id": "p096-s1",
         "en": "You'd better bring in the laundry before it rains.",
-        "th": "รีบเก็บผ้าก่อนฝนตกดีกว่านะ",
+        "th": "รีบเก็บผ้าก่อนฝนตกดีกว่านะครับ",
         "slots": [
           "bring in the laundry"
         ],
@@ -20097,7 +20097,7 @@
       {
         "id": "p096-s2",
         "en": "You'd better buy an umbrella before it rains.",
-        "th": "ซื้อร่มไว้ก่อนฝนตกดีกว่านะ",
+        "th": "ซื้อร่มไว้ก่อนฝนตกดีกว่านะครับ",
         "slots": [
           "buy an umbrella"
         ],
@@ -20130,7 +20130,7 @@
       {
         "id": "p096-s3",
         "en": "You'd better rush back to the office before it rains.",
-        "th": "รีบกลับออฟฟิศก่อนฝนตกดีกว่านะ",
+        "th": "รีบกลับออฟฟิศก่อนฝนตกดีกว่านะครับ",
         "slots": [
           "rush back to the office"
         ],
@@ -20163,7 +20163,7 @@
       {
         "id": "p096-s4",
         "en": "You'd better close all the windows before it rains.",
-        "th": "ปิดหน้าต่างให้หมดก่อนฝนตกดีกว่านะ",
+        "th": "ปิดหน้าต่างให้หมดก่อนฝนตกดีกว่านะครับ",
         "slots": [
           "close all the windows"
         ],
@@ -20191,7 +20191,7 @@
       {
         "id": "p096-s5",
         "en": "You'd better move the chairs inside before it rains.",
-        "th": "ย้ายเก้าอี้เข้าข้างในก่อนฝนตกดีกว่านะ",
+        "th": "ย้ายเก้าอี้เข้าข้างในก่อนฝนตกดีกว่านะครับ",
         "slots": [
           "move the chairs inside"
         ],
@@ -20229,7 +20229,7 @@
       {
         "id": "p096-s6",
         "en": "You'd better take some photos before it rains.",
-        "th": "รีบถ่ายรูปก่อนฝนตกดีกว่านะ",
+        "th": "รีบถ่ายรูปก่อนฝนตกดีกว่านะครับ",
         "slots": [
           "take some photos"
         ],
@@ -20270,7 +20270,7 @@
       {
         "id": "p097-s1",
         "en": "My favourite part of the trip was the food.",
-        "th": "ส่วนที่ฉันชอบที่สุดของทริปคืออาหาร",
+        "th": "ส่วนที่ผมชอบที่สุดของทริปคืออาหารครับ",
         "slots": [
           "trip",
           "food"
@@ -20304,7 +20304,7 @@
       {
         "id": "p097-s2",
         "en": "My favourite part of the movie was the ending.",
-        "th": "ส่วนที่ฉันชอบที่สุดของหนังคือตอนจบ",
+        "th": "ส่วนที่ผมชอบที่สุดของหนังคือตอนจบครับ",
         "slots": [
           "movie",
           "ending"
@@ -20338,7 +20338,7 @@
       {
         "id": "p097-s3",
         "en": "My favourite part of the conference was the keynote speech.",
-        "th": "ส่วนที่ฉันชอบที่สุดของงานประชุมคือปาฐกถาหลัก",
+        "th": "ส่วนที่ผมชอบที่สุดของงานประชุมคือปาฐกถาหลักครับ",
         "slots": [
           "conference",
           "keynote speech"
@@ -20372,7 +20372,7 @@
       {
         "id": "p097-s4",
         "en": "My favourite part of the tour was the view from the mountain.",
-        "th": "ส่วนที่ฉันชอบที่สุดของทัวร์คือวิวจากภูเขา",
+        "th": "ส่วนที่ผมชอบที่สุดของทัวร์คือวิวจากภูเขาครับ",
         "slots": [
           "tour",
           "view from the mountain"
@@ -20406,7 +20406,7 @@
       {
         "id": "p097-s5",
         "en": "My favourite part of the course was the group debate.",
-        "th": "ส่วนที่ฉันชอบที่สุดของคอร์สคือการโต้วาทีกลุ่ม",
+        "th": "ส่วนที่ผมชอบที่สุดของคอร์สคือการโต้วาทีกลุ่มครับ",
         "slots": [
           "course",
           "group debate"
@@ -20440,7 +20440,7 @@
       {
         "id": "p097-s6",
         "en": "My favourite part of the concert was the drum solo.",
-        "th": "ส่วนที่ฉันชอบที่สุดของคอนเสิร์ตคือช่วงโซโล่กลอง",
+        "th": "ส่วนที่ผมชอบที่สุดของคอนเสิร์ตคือช่วงโซโล่กลองครับ",
         "slots": [
           "concert",
           "drum solo"
@@ -20482,7 +20482,7 @@
       {
         "id": "p098-s1",
         "en": "I'm getting used to the cold weather.",
-        "th": "ฉันเริ่มชินกับอากาศหนาวแล้ว",
+        "th": "ผมเริ่มชินกับอากาศหนาวแล้วครับ",
         "slots": [
           "the cold weather"
         ],
@@ -20509,7 +20509,7 @@
       {
         "id": "p098-s2",
         "en": "I'm getting used to working night shifts.",
-        "th": "ฉันเริ่มชินกับการทำงานกะดึกแล้ว",
+        "th": "ผมเริ่มชินกับการทำงานกะดึกแล้วครับ",
         "slots": [
           "working night shifts"
         ],
@@ -20542,7 +20542,7 @@
       {
         "id": "p098-s3",
         "en": "I'm getting used to the new time zone.",
-        "th": "ฉันเริ่มชินกับโซนเวลาใหม่แล้ว",
+        "th": "ผมเริ่มชินกับโซนเวลาใหม่แล้วครับ",
         "slots": [
           "the new time zone"
         ],
@@ -20569,7 +20569,7 @@
       {
         "id": "p098-s4",
         "en": "I'm getting used to the local accent.",
-        "th": "ฉันเริ่มชินกับสำเนียงคนแถวนี้แล้ว",
+        "th": "ผมเริ่มชินกับสำเนียงคนแถวนี้แล้วครับ",
         "slots": [
           "the local accent"
         ],
@@ -20602,7 +20602,7 @@
       {
         "id": "p098-s5",
         "en": "I'm getting used to living abroad.",
-        "th": "ฉันเริ่มชินกับการอยู่ต่างประเทศแล้ว",
+        "th": "ผมเริ่มชินกับการอยู่ต่างประเทศแล้วครับ",
         "slots": [
           "living abroad"
         ],
@@ -20634,7 +20634,7 @@
       {
         "id": "p098-s6",
         "en": "I'm getting used to hybrid work.",
-        "th": "ฉันเริ่มชินกับการทำงานแบบไฮบริดแล้ว",
+        "th": "ผมเริ่มชินกับการทำงานแบบไฮบริดแล้วครับ",
         "slots": [
           "hybrid work"
         ],
@@ -20674,7 +20674,7 @@
       {
         "id": "p099-s1",
         "en": "What do you think about the new design?",
-        "th": "คุณคิดยังไงกับแบบใหม่",
+        "th": "คุณคิดยังไงกับแบบใหม่ครับ",
         "slots": [
           "the new design"
         ],
@@ -20707,7 +20707,7 @@
       {
         "id": "p099-s2",
         "en": "What do you think about remote work?",
-        "th": "คุณคิดยังไงกับการทำงานทางไกล",
+        "th": "คุณคิดยังไงกับการทำงานทางไกลครับ",
         "slots": [
           "remote work"
         ],
@@ -20734,7 +20734,7 @@
       {
         "id": "p099-s3",
         "en": "What do you think about this proposal?",
-        "th": "คุณคิดยังไงกับข้อเสนอนี้",
+        "th": "คุณคิดยังไงกับข้อเสนอนี้ครับ",
         "slots": [
           "this proposal"
         ],
@@ -20767,7 +20767,7 @@
       {
         "id": "p099-s4",
         "en": "What do you think about hiring a tutor?",
-        "th": "คุณคิดยังไงกับการจ้างติวเตอร์",
+        "th": "คุณคิดยังไงกับการจ้างติวเตอร์ครับ",
         "slots": [
           "hiring a tutor"
         ],
@@ -20800,7 +20800,7 @@
       {
         "id": "p099-s5",
         "en": "What do you think about moving the deadline?",
-        "th": "คุณคิดยังไงกับการเลื่อนเดดไลน์",
+        "th": "คุณคิดยังไงกับการเลื่อนเดดไลน์ครับ",
         "slots": [
           "moving the deadline"
         ],
@@ -20833,7 +20833,7 @@
       {
         "id": "p099-s6",
         "en": "What do you think about our price?",
-        "th": "คุณคิดยังไงกับราคาของเรา",
+        "th": "คุณคิดยังไงกับราคาของเราครับ",
         "slots": [
           "our price"
         ],
@@ -20879,7 +20879,7 @@
       {
         "id": "p100-s1",
         "en": "If you ask me, we should postpone the launch.",
-        "th": "ถ้าถามฉัน เราควรเลื่อนการเปิดตัว",
+        "th": "ถ้าถามผม เราควรเลื่อนการเปิดตัวครับ",
         "slots": [
           "postpone the launch"
         ],
@@ -20912,7 +20912,7 @@
       {
         "id": "p100-s2",
         "en": "If you ask me, we should narrow down the options.",
-        "th": "ถ้าถามฉัน เราควรคัดตัวเลือกให้แคบลง",
+        "th": "ถ้าถามผม เราควรคัดตัวเลือกให้แคบลงครับ",
         "slots": [
           "narrow down the options"
         ],
@@ -20945,7 +20945,7 @@
       {
         "id": "p100-s3",
         "en": "If you ask me, we should ask for professional advice.",
-        "th": "ถ้าถามฉัน เราควรขอคำแนะนำจากผู้เชี่ยวชาญ",
+        "th": "ถ้าถามผม เราควรขอคำแนะนำจากผู้เชี่ยวชาญครับ",
         "slots": [
           "ask for professional advice"
         ],
@@ -20978,7 +20978,7 @@
       {
         "id": "p100-s4",
         "en": "If you ask me, we should try a different approach.",
-        "th": "ถ้าถามฉัน เราควรลองวิธีอื่น",
+        "th": "ถ้าถามผม เราควรลองวิธีอื่นครับ",
         "slots": [
           "try a different approach"
         ],
@@ -21011,7 +21011,7 @@
       {
         "id": "p100-s5",
         "en": "If you ask me, we should call it a day.",
-        "th": "ถ้าถามฉัน วันนี้เราพอแค่นี้เถอะ",
+        "th": "ถ้าถามผม วันนี้เราพอแค่นี้เถอะครับ",
         "slots": [
           "call it a day"
         ],
@@ -21050,7 +21050,7 @@
       {
         "id": "p100-s6",
         "en": "If you ask me, we should book the tickets early.",
-        "th": "ถ้าถามฉัน เราควรจองตั๋วแต่เนิ่นๆ",
+        "th": "ถ้าถามผม เราควรจองตั๋วแต่เนิ่นๆครับ",
         "slots": [
           "book the tickets early"
         ],
