@@ -243,5 +243,825 @@
         }
       }
     ]
+  },
+  {
+    "id": "p002",
+    "frame": "The ___ was really ___.",
+    "topic": "travel",
+    "level": "A2",
+    "sentences": [
+      {
+        "id": "p002-s1",
+        "en": "The scenery was really breathtaking.",
+        "th": "วิวสวยมากจนตะลึงเลย",
+        "slots": [
+          "scenery",
+          "breathtaking"
+        ],
+        "vocabCardIds": [
+          "u041",
+          "u055"
+        ],
+        "scene": {
+          "background": "street",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "point",
+              "color": "teal",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "map",
+              "slot": "front-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p002-s2",
+        "en": "The palace was really impressive.",
+        "th": "วังอลังการมากเลย",
+        "slots": [
+          "palace",
+          "impressive"
+        ],
+        "vocabCardIds": [
+          "u028",
+          "u038"
+        ],
+        "scene": {
+          "background": "street",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "stand",
+              "color": "blue",
+              "slot": "center"
+            },
+            {
+              "kind": "object",
+              "id": "ticket",
+              "slot": "front-left"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p002-s3",
+        "en": "The statue was really ancient.",
+        "th": "รูปปั้นเก่าแก่มากเลย",
+        "slots": [
+          "statue",
+          "ancient"
+        ],
+        "vocabCardIds": [
+          "u034",
+          "u031"
+        ],
+        "scene": {
+          "background": "street",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "point",
+              "color": "purple",
+              "slot": "right"
+            },
+            {
+              "kind": "object",
+              "id": "book",
+              "slot": "front-left"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p002-s4",
+        "en": "The hotel was really ordinary.",
+        "th": "โรงแรมธรรมดามากเลย",
+        "slots": [
+          "hotel",
+          "ordinary"
+        ],
+        "vocabCardIds": [
+          "u024"
+        ],
+        "scene": {
+          "background": "hotel",
+          "items": [
+            {
+              "kind": "object",
+              "id": "suitcase",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "bed",
+              "slot": "center"
+            },
+            {
+              "kind": "person",
+              "pose": "stand",
+              "color": "red",
+              "slot": "right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p002-s5",
+        "en": "The festival was really memorable.",
+        "th": "งานเทศกาลน่าจดจำมากเลย",
+        "slots": [
+          "festival",
+          "memorable"
+        ],
+        "vocabCardIds": [
+          "u056",
+          "c0752"
+        ],
+        "scene": {
+          "background": "street",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "talk",
+              "color": "teal",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "gift",
+              "slot": "center"
+            },
+            {
+              "kind": "person",
+              "pose": "talk",
+              "color": "purple",
+              "slot": "right"
+            },
+            {
+              "kind": "badge",
+              "badge": "day",
+              "value": "SAT",
+              "slot": "top-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p002-s6",
+        "en": "The food was really strange.",
+        "th": "อาหารแปลกมากเลย",
+        "slots": [
+          "food",
+          "strange"
+        ],
+        "vocabCardIds": [
+          "u045"
+        ],
+        "scene": {
+          "background": "restaurant",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "sit",
+              "color": "blue",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "food",
+              "slot": "center"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "p003",
+    "frame": "Can we ___ the ___?",
+    "topic": "work",
+    "level": "A2",
+    "sentences": [
+      {
+        "id": "p003-s1",
+        "en": "Can we postpone the meeting?",
+        "th": "เราขอเลื่อนประชุมออกไปได้ไหม",
+        "slots": [
+          "postpone",
+          "meeting"
+        ],
+        "vocabCardIds": [
+          "u048",
+          "c040"
+        ],
+        "scene": {
+          "background": "meeting-room",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "talk",
+              "color": "teal",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "calendar",
+              "slot": "center"
+            },
+            {
+              "kind": "badge",
+              "badge": "day",
+              "value": "NEXT WK",
+              "slot": "top-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p003-s2",
+        "en": "Can we reschedule the interview?",
+        "th": "เราขอนัดสัมภาษณ์ใหม่ได้ไหม",
+        "slots": [
+          "reschedule",
+          "interview"
+        ],
+        "vocabCardIds": [
+          "c0591",
+          "c041"
+        ],
+        "scene": {
+          "background": "office",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "sit",
+              "color": "blue",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "clock",
+              "slot": "center"
+            },
+            {
+              "kind": "person",
+              "pose": "sit",
+              "color": "red",
+              "slot": "right"
+            },
+            {
+              "kind": "badge",
+              "badge": "time",
+              "value": "3:00 pm",
+              "slot": "top-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p003-s3",
+        "en": "Can we discuss the deadline?",
+        "th": "เราขอคุยเรื่องเดดไลน์กันหน่อยได้ไหม",
+        "slots": [
+          "discuss",
+          "deadline"
+        ],
+        "vocabCardIds": [
+          "c0586",
+          "c044"
+        ],
+        "scene": {
+          "background": "office",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "talk",
+              "color": "purple",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "calendar",
+              "slot": "center"
+            },
+            {
+              "kind": "badge",
+              "badge": "day",
+              "value": "FRI",
+              "slot": "top-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p003-s4",
+        "en": "Can we review the contract?",
+        "th": "เราขอดูสัญญาอีกรอบได้ไหม",
+        "slots": [
+          "review",
+          "contract"
+        ],
+        "vocabCardIds": [
+          "c0587",
+          "c050"
+        ],
+        "scene": {
+          "background": "office",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "sit",
+              "color": "teal",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "document",
+              "slot": "center"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p003-s5",
+        "en": "Can we cancel the appointment?",
+        "th": "เราขอยกเลิกนัดได้ไหม",
+        "slots": [
+          "cancel",
+          "appointment"
+        ],
+        "vocabCardIds": [
+          "c0590",
+          "c039"
+        ],
+        "scene": {
+          "background": "office",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "talk",
+              "color": "red",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "phone",
+              "slot": "center"
+            },
+            {
+              "kind": "badge",
+              "badge": "time",
+              "value": "10:00 am",
+              "slot": "top-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p003-s6",
+        "en": "Can we combine the reports?",
+        "th": "เรารวมรายงานเป็นฉบับเดียวได้ไหม",
+        "slots": [
+          "combine",
+          "reports"
+        ],
+        "vocabCardIds": [
+          "u043",
+          "c046"
+        ],
+        "scene": {
+          "background": "office",
+          "items": [
+            {
+              "kind": "object",
+              "id": "document",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "laptop",
+              "slot": "center"
+            },
+            {
+              "kind": "object",
+              "id": "document",
+              "slot": "right"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "p004",
+    "frame": "I'm trying to ___ my ___.",
+    "topic": "smalltalk",
+    "level": "B1",
+    "sentences": [
+      {
+        "id": "p004-s1",
+        "en": "I'm trying to improve my confidence.",
+        "th": "ช่วงนี้ฉันพยายามเพิ่มความมั่นใจในตัวเองอยู่",
+        "slots": [
+          "improve",
+          "confidence"
+        ],
+        "vocabCardIds": [
+          "u010",
+          "c057"
+        ],
+        "scene": {
+          "background": "cafe",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "talk",
+              "color": "teal",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "cup",
+              "slot": "center"
+            },
+            {
+              "kind": "person",
+              "pose": "sit",
+              "color": "blue",
+              "slot": "right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p004-s2",
+        "en": "I'm trying to reduce my expenses.",
+        "th": "ช่วงนี้ฉันพยายามลดค่าใช้จ่ายอยู่",
+        "slots": [
+          "reduce",
+          "expenses"
+        ],
+        "vocabCardIds": [
+          "u017",
+          "c0695"
+        ],
+        "scene": {
+          "background": "home",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "sit",
+              "color": "purple",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "money",
+              "slot": "center"
+            },
+            {
+              "kind": "object",
+              "id": "card",
+              "slot": "front-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p004-s3",
+        "en": "I'm trying to change my habits.",
+        "th": "ช่วงนี้ฉันพยายามเปลี่ยนนิสัยตัวเองอยู่",
+        "slots": [
+          "change",
+          "habits"
+        ],
+        "vocabCardIds": [
+          "c020"
+        ],
+        "scene": {
+          "background": "home",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "stand",
+              "color": "red",
+              "slot": "center"
+            },
+            {
+              "kind": "object",
+              "id": "clock",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "phone",
+              "slot": "front-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p004-s4",
+        "en": "I'm trying to organize my schedule.",
+        "th": "ช่วงนี้ฉันพยายามจัดตารางเวลาของตัวเองอยู่",
+        "slots": [
+          "organize",
+          "schedule"
+        ],
+        "vocabCardIds": [
+          "c0582",
+          "c038"
+        ],
+        "scene": {
+          "background": "office",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "sit",
+              "color": "blue",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "calendar",
+              "slot": "center"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p004-s5",
+        "en": "I'm trying to explore my neighborhood.",
+        "th": "ช่วงนี้ฉันพยายามเดินสำรวจละแวกบ้านอยู่",
+        "slots": [
+          "explore",
+          "neighborhood"
+        ],
+        "vocabCardIds": [
+          "u033",
+          "c0971"
+        ],
+        "scene": {
+          "background": "street",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "walk",
+              "color": "teal",
+              "slot": "center"
+            },
+            {
+              "kind": "object",
+              "id": "map",
+              "slot": "front-left"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p004-s6",
+        "en": "I'm trying to look after my health.",
+        "th": "ช่วงนี้ฉันพยายามดูแลสุขภาพอยู่",
+        "slots": [
+          "look after",
+          "health"
+        ],
+        "vocabCardIds": [
+          "c014"
+        ],
+        "scene": {
+          "background": "home",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "sit",
+              "color": "purple",
+              "slot": "right"
+            },
+            {
+              "kind": "object",
+              "id": "medicine",
+              "slot": "center"
+            },
+            {
+              "kind": "object",
+              "id": "cup",
+              "slot": "front-left"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "p005",
+    "frame": "Do you prefer ___ or ___?",
+    "topic": "smalltalk",
+    "level": "A2",
+    "sentences": [
+      {
+        "id": "p005-s1",
+        "en": "Do you prefer a window seat or an aisle seat?",
+        "th": "คุณชอบนั่งริมหน้าต่างหรือริมทางเดินมากกว่า",
+        "slots": [
+          "a window seat",
+          "an aisle seat"
+        ],
+        "vocabCardIds": [
+          "c0643",
+          "c0644"
+        ],
+        "scene": {
+          "background": "airport",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "talk",
+              "color": "teal",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "ticket",
+              "slot": "center"
+            },
+            {
+              "kind": "object",
+              "id": "plane",
+              "slot": "right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p005-s2",
+        "en": "Do you prefer traditional food or modern food?",
+        "th": "คุณชอบอาหารแบบดั้งเดิมหรืออาหารสมัยใหม่มากกว่า",
+        "slots": [
+          "traditional food",
+          "modern food"
+        ],
+        "vocabCardIds": [
+          "u003",
+          "c2223"
+        ],
+        "scene": {
+          "background": "restaurant",
+          "items": [
+            {
+              "kind": "object",
+              "id": "food",
+              "slot": "left"
+            },
+            {
+              "kind": "person",
+              "pose": "sit",
+              "color": "blue",
+              "slot": "center"
+            },
+            {
+              "kind": "object",
+              "id": "plate",
+              "slot": "right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p005-s3",
+        "en": "Do you prefer summer or autumn?",
+        "th": "คุณชอบหน้าร้อนหรือฤดูใบไม้ร่วงมากกว่า",
+        "slots": [
+          "summer",
+          "autumn"
+        ],
+        "vocabCardIds": [
+          "u002"
+        ],
+        "scene": {
+          "background": "street",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "walk",
+              "color": "red",
+              "slot": "center"
+            },
+            {
+              "kind": "object",
+              "id": "umbrella",
+              "slot": "front-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p005-s4",
+        "en": "Do you prefer a hostel or a guesthouse?",
+        "th": "คุณชอบพักโฮสเทลหรือเกสต์เฮาส์มากกว่า",
+        "slots": [
+          "a hostel",
+          "a guesthouse"
+        ],
+        "vocabCardIds": [
+          "c0651",
+          "c0652"
+        ],
+        "scene": {
+          "background": "hotel",
+          "items": [
+            {
+              "kind": "object",
+              "id": "bag",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "bed",
+              "slot": "center"
+            },
+            {
+              "kind": "object",
+              "id": "key",
+              "slot": "front-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p005-s5",
+        "en": "Do you prefer casual clothes or formal clothes?",
+        "th": "คุณชอบใส่เสื้อผ้าสบายๆ หรือชุดทางการมากกว่า",
+        "slots": [
+          "casual clothes",
+          "formal clothes"
+        ],
+        "vocabCardIds": [
+          "u061",
+          "c0771",
+          "c0772"
+        ],
+        "scene": {
+          "background": "shop",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "stand",
+              "color": "purple",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "bag",
+              "slot": "center"
+            },
+            {
+              "kind": "person",
+              "pose": "point",
+              "color": "teal",
+              "slot": "right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p005-s6",
+        "en": "Do you prefer the capital or the countryside?",
+        "th": "คุณชอบเมืองหลวงหรือต่างจังหวัดมากกว่า",
+        "slots": [
+          "the capital",
+          "the countryside"
+        ],
+        "vocabCardIds": [
+          "u032"
+        ],
+        "scene": {
+          "background": "street",
+          "items": [
+            {
+              "kind": "object",
+              "id": "bus",
+              "slot": "left"
+            },
+            {
+              "kind": "person",
+              "pose": "talk",
+              "color": "blue",
+              "slot": "right"
+            },
+            {
+              "kind": "object",
+              "id": "map",
+              "slot": "front-left"
+            }
+          ]
+        }
+      }
+    ]
   }
 ]
