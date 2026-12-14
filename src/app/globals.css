@@ -52,6 +52,13 @@
 
 /* ── Light mode: warm cream ── */
 :root {
+  --scene-skin: #e8b48c;
+  --scene-hair: #2b211c;
+  --scene-ink: #2b2622;
+  --scene-paper: #f3ede2;
+  --scene-wall: oklch(0.93 0.025 80);
+  --scene-wood: oklch(0.66 0.08 65);
+  --scene-wood-dark: oklch(0.55 0.07 58);
   --background: oklch(0.975 0.004 85);
   --foreground: oklch(0.16 0.01 60);
   --card: oklch(0.995 0.002 85);
@@ -90,6 +97,9 @@
 
 /* ── Dark mode: warm ink ── */
 .dark {
+  --scene-wall: oklch(0.23 0.012 60);
+  --scene-wood: oklch(0.45 0.07 60);
+  --scene-wood-dark: oklch(0.36 0.055 55);
   --background: oklch(0.14 0.005 60);
   --foreground: oklch(0.93 0.01 80);
   --card: oklch(0.18 0.006 60);
@@ -137,5 +147,34 @@
   }
   h1, h2, h3 {
     @apply tracking-tight;
+  }
+}
+
+/* Gentle movement in sentence-pattern illustrations (src/components/scene). */
+.scene-bob {
+  animation: scene-bob 3s ease-in-out infinite;
+}
+.scene-steam {
+  animation: scene-steam 2.6s ease-in-out infinite;
+}
+@keyframes scene-bob {
+  50% {
+    translate: 0 -4px;
+  }
+}
+@keyframes scene-steam {
+  0%,
+  100% {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-bob,
+  .scene-steam {
+    animation: none;
   }
 }
