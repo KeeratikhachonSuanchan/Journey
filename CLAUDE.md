@@ -18,9 +18,15 @@ npm run db:generate    # generate a Drizzle migration from schema.ts changes
 npm run db:migrate     # apply migrations (drizzle-kit migrate, uses DIRECT_URL)
 npm run db:seed        # seed one hardcoded user + sample data (tsx src/db/seed.ts)
 npm run db:studio      # Drizzle Studio
+npm test               # node:test via tsx (src/**/*.test.ts, *.test.tsx)
+
+npm run patterns:generate -- --count N   # Claude appends to pattern-data/patterns.json (paid; N = total wanted)
+npm run patterns:audio                   # ElevenLabs mp3s into public/audio/patterns (paid; --dry-run to count)
+npm run patterns:check                   # content rules, vocabulary ids, audio present
+npm run patterns:seed                    # upsert into pattern tables, never deletes
 ```
 
-There is no test runner configured in this repo. Type-check with `tsc --noEmit` (via the `next` build) since there's no standalone `typecheck` script.
+Tests cover only pure logic and the scene renderer. Type-check with `tsc --noEmit` (via the `next` build) since there's no standalone `typecheck` script.
 
 Env vars (`.env.local`): `DATABASE_URL` (pooled, used by `src/db/index.ts`) and `DIRECT_URL` (direct connection, used by `drizzle.config.ts` for migrations) — both point at the same Supabase Postgres instance.
 
@@ -40,4 +46,4 @@ Env vars (`.env.local`): `DATABASE_URL` (pooled, used by `src/db/index.ts`) and 
 - **i18n and theme are both cookie-backed, server-first**: `src/lib/i18n` (locale: `en`/`th`, dictionaries in `dictionaries.ts`) and `src/lib/theme` (light/dark) each follow the same `server.ts` (read cookie) + `context.tsx` (client provider) + `actions.ts` (server action to set cookie) split. Follow this same three-file split if adding another cookie-backed preference.
 - **`src/app/workout` is a separate, mostly static personal tracker** (exercise/running plan data + tables), not part of the finance/goals domain loop — its `data.ts`/`running-data.ts` are hand-authored content, not DB-backed.
 - Migrations in `drizzle/` are checked in and generated from `src/db/schema.ts` — never hand-edit a migration file; change the schema and run `db:generate`.
-- **`src/app/english` (Vocabulary SRS + Learning Roadmap) is a third domain loop, separate from finance/goals** — it does not reuse `habits`/`reflections`. `vocab_cards.user_id` is the one deliberate exception to "every table carries user_id": it's `NULL` for shared "common" catalog words and set only for words a user added (`source` enforces the pairing via a check constraint) — the catalog is content, not user data. Never filter `vocab_cards` with a bare `eq(userId)`; use `visibleCards(userId)` from `src/lib/srs/queries.ts`. Every other English table (`vocab_review_states`, `vocab_review_logs`, `english_practice_logs`) is strictly user-scoped like the rest of the schema. The supplied Leitner-box algorithm lives verbatim at `src/lib/srs/srs-logic.ts` (do not edit it); all DB/Bangkok-timezone reconciliation lives in `src/lib/srs/adapter.ts`. Review states are created lazily on first answer, not eagerly for the whole catalog — see `NEW_CARDS_PER_DAY` in `src/lib/srs/config.ts`.
+- **`src/app/english` (sentence-pattern review + Learning Roadmap) is a third domain loop, separate from finance/goals** — it does not reuse `habits`/`reflections`. The daily review at `/english/review` is **sentence patterns** (frame with `___` blanks, six sentences each, one scheduled state per pattern), not word cards. Content is generated offline into `pattern-data/patterns.json` + `public/audio/patterns/` and seeded into `sentence_patterns`/`pattern_sentences` (content, no `user_id`); `pattern_review_states`/`pattern_review_logs` are user-scoped. The app never calls a paid API for this. Pattern and sentence ids are permanent (progress is keyed by them). Illustrations are data, not markup: a `scene` names parts that `src/components/scene` draws. `/english/vocab` is now a plain word list; `vocab_review_states`/`vocab_review_logs` are history only (still counted in streak and activity). `vocab_cards.user_id` is `NULL` for shared catalog words and set only for user-added words — never filter it with a bare `eq(userId)`; use `visibleCards(userId)` from `src/lib/srs/queries.ts`. The Leitner algorithm is verbatim in `src/lib/srs/srs-logic.ts` (do not edit); DB/Bangkok reconciliation lives in `src/lib/srs/adapter.ts`, which patterns use by passing `patternId` as `cardId`. New patterns per day: `NEW_PATTERNS_PER_DAY` in `src/lib/patterns/session.ts`.
