@@ -235,7 +235,11 @@ export interface Dictionary {
     streakDays: (n: number) => string;
     activityLast30: string;
     reviewsPerDay: string;
-    tapToFlip: string;
+    sayItFirst: string;
+    showPattern: string;
+    replayAudio: string;
+    newPattern: string;
+    noPatterns: string;
     again: string;
     hard: string;
     good: string;
@@ -512,7 +516,7 @@ export const en: Dictionary = {
     tabReview: "Review",
     tabVocab: "Vocabulary",
     tabAdd: "Add word",
-    heroDueSub: "words due today",
+    heroDueSub: "sentences due today",
     startReview: "Start review",
     allCaughtUp: "All caught up",
     allCaughtUpSub: "Nothing left to review today",
@@ -524,18 +528,22 @@ export const en: Dictionary = {
     streakDays: (n: number) => `${n} day streak`,
     activityLast30: "Last 30 days",
     reviewsPerDay: "Reviews per day",
-    tapToFlip: "Tap to flip",
+    sayItFirst: "Say it in English, then tap to check",
+    showPattern: "Show pattern",
+    replayAudio: "Play again",
+    newPattern: "New pattern",
+    noPatterns: "No sentence patterns yet",
     again: "Again",
     hard: "Hard",
     good: "Good",
     easy: "Easy",
     remaining: (n: number) => `${n} remaining`,
     sessionDone: "Session done",
-    sessionSummary: (reviewed: number) => `You reviewed ${reviewed} word${reviewed === 1 ? "" : "s"}`,
+    sessionSummary: (reviewed: number) => `You reviewed ${reviewed} sentence${reviewed === 1 ? "" : "s"}`,
     reviewMore: "Review more",
     backToOverview: "Back to overview",
     saveFailed: "Couldn't save that answer, please try again.",
-    noCardsDue: "No cards due",
+    noCardsDue: "Nothing to review",
     noCardsDueSub: "You're all caught up — come back tomorrow for more.",
     search: "Search",
     searchPlaceholder: "Search words...",
@@ -799,7 +807,7 @@ export const th: Dictionary = {
     tabReview: "ทบทวน",
     tabVocab: "คลังคำศัพท์",
     tabAdd: "เพิ่มคำศัพท์",
-    heroDueSub: "คำรอทบทวนวันนี้",
+    heroDueSub: "ประโยครอทบทวนวันนี้",
     startReview: "เริ่มทบทวน",
     allCaughtUp: "ทบทวนครบแล้ว",
     allCaughtUpSub: "วันนี้ไม่มีอะไรต้องทบทวนแล้ว",
@@ -811,18 +819,22 @@ export const th: Dictionary = {
     streakDays: (n: number) => `ทำต่อเนื่อง ${n} วัน`,
     activityLast30: "30 วันที่ผ่านมา",
     reviewsPerDay: "จำนวนที่ทบทวนต่อวัน",
-    tapToFlip: "แตะเพื่อพลิกการ์ด",
+    sayItFirst: "พูดเป็นภาษาอังกฤษก่อน แล้วแตะเพื่อเฉลย",
+    showPattern: "ดูโครง",
+    replayAudio: "ฟังอีกครั้ง",
+    newPattern: "โครงใหม่",
+    noPatterns: "ยังไม่มีโครงประโยค",
     again: "จำไม่ได้",
     hard: "ยาก",
     good: "ทำได้",
     easy: "ง่าย",
-    remaining: (n: number) => `เหลืออีก ${n} คำ`,
+    remaining: (n: number) => `เหลืออีก ${n} ประโยค`,
     sessionDone: "ทบทวนเสร็จแล้ว",
-    sessionSummary: (reviewed: number) => `คุณทบทวนไป ${reviewed} คำ`,
+    sessionSummary: (reviewed: number) => `คุณทบทวนไป ${reviewed} ประโยค`,
     reviewMore: "ทบทวนต่อ",
     backToOverview: "กลับไปหน้าภาพรวม",
     saveFailed: "บันทึกคำตอบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
-    noCardsDue: "ไม่มีคำที่ต้องทบทวน",
+    noCardsDue: "ไม่มีประโยคที่ต้องทบทวน",
     noCardsDueSub: "วันนี้ทบทวนครบแล้ว พรุ่งนี้ค่อยกลับมาใหม่นะ",
     search: "ค้นหา",
     searchPlaceholder: "ค้นหาคำศัพท์...",

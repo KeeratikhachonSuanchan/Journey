@@ -2,11 +2,6 @@
 // "use server" file may only export async functions (and re-exported types) —
 // see src/app/english/actions.ts.
 
-// How many brand-new cards are introduced per calendar day (Bangkok-anchored),
-// on top of whatever is already due. Keeps day one of a 3,000-card bank from
-// being "3,000 cards due today".
-export const NEW_CARDS_PER_DAY = 15;
-
 // Upper bound on how many cards a single review session serves, so the queue
 // payload sent to the client stays small and a session is finishable on a phone.
 export const SESSION_LIMIT = 40;

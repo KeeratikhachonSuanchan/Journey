@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { Fragment, useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Spinner } from "@/components/spinner";
 import { cn } from "@/lib/utils";
-import { submitReview, type QueueCard } from "../actions";
+import { SceneArt } from "@/components/scene/scene";
+import { submitPatternReview, type PatternCard } from "../actions";
 import { useT } from "@/lib/i18n/context";
 import type { ReviewResult } from "@/db/schema";
 
@@ -23,20 +25,21 @@ export function ReviewSession({
   cards: initialCards,
   dueTotal,
 }: {
-  cards: QueueCard[];
+  cards: PatternCard[];
   dueTotal: number;
 }) {
   const t = useT().english;
   const router = useRouter();
-  // Snapshot the queue at mount and never let it change again. submitReview
-  // revalidates /english and /english/vocab (so the dashboard and browse
-  // page pick up the new box), but Next.js can refresh a *shared ancestor*
+  // Snapshot the queue at mount and never let it change again. submitPatternReview
+  // revalidates /english (so the dashboard picks up the new box), but Next.js can refresh a *shared ancestor*
   // of the current route as a side effect of that — which would otherwise
   // silently swap this prop for a freshly-fetched `cards` array mid-session,
   // making cards[index] resolve to a different word right after answering.
   const [cards] = useState(initialCards);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [hintShown, setHintShown] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const [results, setResults] = useState<ReviewResult[]>([]);
   const [error, setError] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -48,36 +51,63 @@ export function ReviewSession({
 
   const current = cards[index];
   const done = index >= cards.length;
+  // A new pattern is shown in full straight away; there is nothing to recall yet.
+  const revealed = current ? current.isIntro || flipped : false;
+
+  // A missing file or blocked autoplay only means silence, never a stuck card.
+  function playAudio(src: string) {
+    const audio = (audioRef.current ??= new Audio());
+    audio.pause();
+    audio.src = src;
+    audio.play().catch(() => {});
+  }
+
+  useEffect(() => {
+    if (current?.isIntro) playAudio(current.audioSrc);
+    return () => audioRef.current?.pause();
+  }, [current]);
+
+  function flip() {
+    if (!current || current.isIntro) return;
+    // Played here, inside the tap, so browsers allow it.
+    if (!flipped) playAudio(current.audioSrc);
+    else audioRef.current?.pause();
+    setFlipped(!flipped);
+  }
 
   function answer(result: ReviewResult) {
     if (!current) return;
     if (answeredIndexRef.current === index) return;
     answeredIndexRef.current = index;
-    const cardId = current.cardId;
+    const { patternId, sentenceId } = current;
     // Advance immediately — the write happens in the background, so there's
     // no per-card network wait (the `cards` snapshot above is what keeps
     // this safe even if the route refreshes in the background).
     startTransition(async () => {
       try {
-        await submitReview(cardId, result);
+        await submitPatternReview(patternId, sentenceId, result);
       } catch {
         setError(true);
       }
     });
     setResults((prev) => [...prev, result]);
     setFlipped(false);
+    setHintShown(false);
     setIndex((i) => i + 1);
   }
 
   useEffect(() => {
     if (done) return;
     function onKeyDown(e: KeyboardEvent) {
+      if (e.repeat) return;
       if (e.code === "Space") {
+        // A focused button or link keeps its own Space behaviour.
+        if (e.target instanceof Element && e.target.closest("button, a")) return;
         e.preventDefault();
-        setFlipped((f) => !f);
+        flip();
         return;
       }
-      if (!flipped) return;
+      if (!revealed) return;
       const match = RESULTS.find((r) => r.shortcut === e.key);
       if (match) answer(match.key);
     }
@@ -146,28 +176,70 @@ export function ReviewSession({
       <Card
         role="button"
         tabIndex={0}
-        onClick={() => setFlipped((f) => !f)}
-        className="min-h-64 cursor-pointer select-none"
+        onClick={flip}
+        className={cn("min-h-64 select-none", !current.isIntro && "cursor-pointer")}
       >
-        <CardContent className="flex min-h-64 flex-col items-center justify-center gap-4 py-8 text-center">
-          <div className="flex items-center gap-2">
-            <Badge variant="outline">{current.level}</Badge>
-            {current.pos && <span className="text-xs text-muted-foreground">{current.pos}</span>}
-          </div>
-          <div className="text-3xl font-semibold tracking-tight">{current.word}</div>
+        <CardContent className="flex min-h-64 flex-col items-center justify-center gap-4 py-6 text-center">
+          {current.isIntro && <Badge>{t.newPattern}</Badge>}
 
-          {!flipped ? (
-            <div className="text-xs text-muted-foreground">{t.tapToFlip}</div>
+          {!revealed ? (
+            <>
+              <div className="text-2xl font-semibold leading-relaxed">{current.th}</div>
+              <div className="text-xs text-muted-foreground">{t.sayItFirst}</div>
+              {hintShown ? (
+                <div className="rounded-lg bg-muted px-3 py-1.5 text-sm">{current.frame}</div>
+              ) : (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setHintShown(true);
+                  }}
+                >
+                  {t.showPattern}
+                </Button>
+              )}
+            </>
           ) : (
-            <div className="space-y-2">
-              <div className="text-lg text-foreground">{current.meaning}</div>
-              <div className="text-sm text-muted-foreground italic">&ldquo;{current.example}&rdquo;</div>
-            </div>
+            <>
+              <div className="w-full max-w-md overflow-hidden rounded-xl">
+                <SceneArt scene={current.scene} label={current.en} />
+              </div>
+              <div className="space-y-1">
+                <div className="text-2xl font-semibold tracking-tight">
+                  {current.frame.split("___").map((part, i) => (
+                    <Fragment key={i}>
+                      {i > 0 && <span className="text-primary">{current.slots[i - 1]}</span>}
+                      {part}
+                    </Fragment>
+                  ))}
+                </div>
+                <div className="text-sm text-muted-foreground">{current.th}</div>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  playAudio(current.audioSrc);
+                }}
+              >
+                <Volume2 />
+                {t.replayAudio}
+              </Button>
+              <div className="w-full rounded-lg bg-muted px-3 py-1.5 text-sm">{current.frame}</div>
+              {current.vocab.map((v) => (
+                <div key={v.word} className="text-sm text-muted-foreground">
+                  <span className="font-medium text-foreground">{v.word}</span> = {v.meaning}
+                </div>
+              ))}
+            </>
           )}
         </CardContent>
       </Card>
 
-      {flipped && (
+      {revealed && (
         <div className="grid grid-cols-4 gap-2">
           <Button
             variant="destructive"
