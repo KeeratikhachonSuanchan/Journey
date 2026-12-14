@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { nextPosition, newPatternLimit } from "./session";
+import { nextPosition, newPatternLimit, isAccidentalRating } from "./session";
 
 test("after the introduction the model sentence is recalled first", () => {
   for (const result of ["again", "hard", "good", "easy"] as const) {
@@ -24,4 +24,10 @@ test("new patterns are capped by the daily quota and the session limit", () => {
   assert.equal(newPatternLimit(40, 0, 40), 0);
   assert.equal(newPatternLimit(0, 3, 40), 0);
   assert.equal(newPatternLimit(0, 5, 40), 0);
+});
+
+test("a rating right after the previous one is an accidental double press", () => {
+  assert.equal(isAccidentalRating(1000, 1120), true);
+  assert.equal(isAccidentalRating(1000, 1700), false);
+  assert.equal(isAccidentalRating(null, 50), false);
 });

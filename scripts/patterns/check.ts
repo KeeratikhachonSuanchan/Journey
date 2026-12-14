@@ -12,7 +12,11 @@ async function main() {
   const { client, db } = connect();
   const cards = await readCards(db).finally(() => client.end());
 
-  const errors = validatePatterns(patterns, cards);
+  const errors = validatePatterns(patterns, cards, { written: new Set(patterns.map((p) => p.id)) });
+  const known = new Set(cards.map((c) => c.id));
+  for (const s of errors.length === 0 ? patterns.flatMap((p) => p.sentences) : []) {
+    for (const id of s.vocabCardIds) if (!known.has(id)) console.warn(`${s.id}: word ${id} is no longer in the list`);
+  }
   const sentences = errors.length === 0 ? patterns.flatMap((p) => p.sentences) : [];
   for (const s of sentences) {
     const file = join(AUDIO_DIR, `${s.id}.mp3`);

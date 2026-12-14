@@ -113,7 +113,7 @@ async function main() {
       const next = Math.max(0, ...patterns.map((p) => Number(p.id.slice(1)))) + 1;
       const id = `p${String(next).padStart(3, "0")}`;
       const candidate = { id, ...draft, sentences: draft.sentences.map((s, i) => ({ id: `${id}-s${i + 1}`, ...s })) };
-      const errors = validatePatterns([...patterns, candidate], cards);
+      const errors = validatePatterns([...patterns, candidate], cards, { written: new Set(patterns.map((p) => p.id)) });
       if (errors.length > 0) {
         console.warn(`Dropped "${draft.frame}":\n  ${errors.join("\n  ")}`);
         continue;

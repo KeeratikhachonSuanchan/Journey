@@ -36,7 +36,10 @@ function containsWord(text: string, word: string): boolean {
 /** Returns human-readable problems; an empty array means the content is valid. */
 export function validatePatterns(
   patterns: unknown,
-  cards: { id: string; word: string }[]
+  cards: { id: string; word: string }[],
+  // Ids of patterns already in the content file: a word they use may have been
+  // deleted since (the app skips it), so that alone does not make them invalid.
+  { written = new Set<string>() }: { written?: Set<string> } = {}
 ): string[] {
   const parsed = z.array(patternSchema).safeParse(patterns);
   if (!parsed.success) {
@@ -76,7 +79,7 @@ export function validatePatterns(
       for (const cardId of s.vocabCardIds) {
         const word = words.get(cardId);
         if (word === undefined) {
-          errors.push(`${s.id}: unknown vocabulary id ${cardId}`);
+          if (!written.has(pattern.id)) errors.push(`${s.id}: unknown vocabulary id ${cardId}`);
         } else if (!s.slots.some((slot) => containsWord(slot, word))) {
           errors.push(`${s.id}: "${word}" is not in any slot`);
         }

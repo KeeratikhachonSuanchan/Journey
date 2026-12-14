@@ -14,7 +14,7 @@ async function main() {
   const { client, db } = connect();
 
   try {
-    const errors = validatePatterns(patterns, await readCards(db));
+    const errors = validatePatterns(patterns, await readCards(db), { written: new Set(patterns.map((p) => p.id)) });
     if (errors.length > 0) throw new Error(`invalid content:\n  ${errors.join("\n  ")}`);
     console.log(`Validated ${patterns.length} patterns.`);
     if (checkOnly || patterns.length === 0) return;

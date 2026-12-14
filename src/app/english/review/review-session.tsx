@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { SceneArt } from "@/components/scene/scene";
 import { submitPatternReview, type PatternCard } from "../actions";
 import { useT } from "@/lib/i18n/context";
+import { isAccidentalRating } from "@/lib/patterns/session";
 import type { ReviewResult } from "@/db/schema";
 
 const RESULTS: { key: ReviewResult; shortcut: string }[] = [
@@ -48,6 +49,7 @@ export function ReviewSession({
   // these buttons — which would otherwise advance `index` by 2 and skip a
   // card the user never actually saw.
   const answeredIndexRef = useRef(-1);
+  const ratedAtRef = useRef<number | null>(null);
 
   const current = cards[index];
   const done = index >= cards.length;
@@ -77,7 +79,12 @@ export function ReviewSession({
 
   function answer(result: ReviewResult) {
     if (!current) return;
+    // Otherwise the clicked button keeps focus and Space would press it again.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     if (answeredIndexRef.current === index) return;
+    const now = performance.now();
+    if (isAccidentalRating(ratedAtRef.current, now)) return;
+    ratedAtRef.current = now;
     answeredIndexRef.current = index;
     const { patternId, sentenceId } = current;
     // Advance immediately — the write happens in the background, so there's
@@ -187,7 +194,13 @@ export function ReviewSession({
               <div className="text-2xl font-semibold leading-relaxed">{current.th}</div>
               <div className="text-xs text-muted-foreground">{t.sayItFirst}</div>
               {hintShown ? (
-                <div className="rounded-lg bg-muted px-3 py-1.5 text-sm">{current.frame}</div>
+                <div
+                  className="rounded-lg bg-muted px-3 py-1.5 text-sm"
+                  // The second tap of a double tap lands here; it must not reveal.
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {current.frame}
+                </div>
               ) : (
                 <Button
                   variant="ghost"

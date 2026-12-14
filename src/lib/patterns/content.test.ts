@@ -94,3 +94,13 @@ test("two scene items cannot share a slot", () => {
   });
   assert.match(errors, /slot/);
 });
+
+test("a word deleted after a pattern was written does not invalidate it", () => {
+  const p = fixture();
+  assert.deepEqual(validatePatterns([p], [cards[1]], { written: new Set(["p001"]) }), []);
+});
+
+test("a new pattern still may not use an unknown vocabulary id", () => {
+  const p = fixture();
+  assert.match(validatePatterns([p], [cards[1]], { written: new Set(["p999"]) }).join("\n"), /c1/);
+});
