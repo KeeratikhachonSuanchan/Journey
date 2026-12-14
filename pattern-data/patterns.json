@@ -1,0 +1,247 @@
+[
+  {
+    "id": "p001",
+    "frame": "Can I book ___ for ___?",
+    "topic": "travel",
+    "level": "A2",
+    "sentences": [
+      {
+        "id": "p001-s1",
+        "en": "Can I book a room for two nights?",
+        "th": "ขอจองห้องสองคืนได้ไหม",
+        "slots": [
+          "a room",
+          "two nights"
+        ],
+        "vocabCardIds": [
+          "c0103"
+        ],
+        "scene": {
+          "background": "hotel",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "talk",
+              "color": "teal",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "key",
+              "slot": "center"
+            },
+            {
+              "kind": "person",
+              "pose": "stand",
+              "color": "blue",
+              "slot": "right"
+            },
+            {
+              "kind": "object",
+              "id": "suitcase",
+              "slot": "front-left"
+            },
+            {
+              "kind": "badge",
+              "badge": "nights",
+              "value": "×2",
+              "slot": "top-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p001-s2",
+        "en": "Can I book a table for four people?",
+        "th": "ขอจองโต๊ะสำหรับสี่คนได้ไหม",
+        "slots": [
+          "a table",
+          "four people"
+        ],
+        "vocabCardIds": [
+          "c0115"
+        ],
+        "scene": {
+          "background": "restaurant",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "talk",
+              "color": "teal",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "table",
+              "slot": "center"
+            },
+            {
+              "kind": "person",
+              "pose": "stand",
+              "color": "purple",
+              "slot": "right"
+            },
+            {
+              "kind": "badge",
+              "badge": "number",
+              "value": "4",
+              "slot": "top-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p001-s3",
+        "en": "Can I book a room for one night?",
+        "th": "ขอจองห้องหนึ่งคืนได้ไหม",
+        "slots": [
+          "a room",
+          "one night"
+        ],
+        "vocabCardIds": [
+          "c0103"
+        ],
+        "scene": {
+          "background": "hotel",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "point",
+              "color": "red",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "bed",
+              "slot": "center"
+            },
+            {
+              "kind": "badge",
+              "badge": "nights",
+              "value": "×1",
+              "slot": "top-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p001-s4",
+        "en": "Can I book a table for tonight?",
+        "th": "ขอจองโต๊ะคืนนี้ได้ไหม",
+        "slots": [
+          "a table",
+          "tonight"
+        ],
+        "vocabCardIds": [
+          "c0115"
+        ],
+        "scene": {
+          "background": "restaurant",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "talk",
+              "color": "blue",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "table",
+              "slot": "center"
+            },
+            {
+              "kind": "object",
+              "id": "phone",
+              "slot": "front-left"
+            },
+            {
+              "kind": "badge",
+              "badge": "time",
+              "value": "tonight",
+              "slot": "top-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p001-s5",
+        "en": "Can I book two rooms for the weekend?",
+        "th": "ขอจองสองห้องช่วงสุดสัปดาห์ได้ไหม",
+        "slots": [
+          "two rooms",
+          "the weekend"
+        ],
+        "vocabCardIds": [
+          "c0103"
+        ],
+        "scene": {
+          "background": "hotel",
+          "items": [
+            {
+              "kind": "object",
+              "id": "bed",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "bed",
+              "slot": "right"
+            },
+            {
+              "kind": "person",
+              "pose": "stand",
+              "color": "teal",
+              "slot": "center"
+            },
+            {
+              "kind": "badge",
+              "badge": "day",
+              "value": "SAT-SUN",
+              "slot": "top-right"
+            }
+          ]
+        }
+      },
+      {
+        "id": "p001-s6",
+        "en": "Can I book a table for lunch?",
+        "th": "ขอจองโต๊ะมื้อเที่ยงได้ไหม",
+        "slots": [
+          "a table",
+          "lunch"
+        ],
+        "vocabCardIds": [
+          "c0115"
+        ],
+        "scene": {
+          "background": "restaurant",
+          "items": [
+            {
+              "kind": "person",
+              "pose": "sit",
+              "color": "purple",
+              "slot": "left"
+            },
+            {
+              "kind": "object",
+              "id": "food",
+              "slot": "center"
+            },
+            {
+              "kind": "person",
+              "pose": "sit",
+              "color": "teal",
+              "slot": "right"
+            },
+            {
+              "kind": "badge",
+              "badge": "time",
+              "value": "12:00",
+              "slot": "top-right"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]
