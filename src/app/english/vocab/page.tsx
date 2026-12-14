@@ -13,14 +13,12 @@ import type { VocabLevel, VocabSource } from "@/db/schema";
 type SearchParams = {
   level?: string;
   source?: string;
-  state?: string;
   q?: string;
   page?: string;
 };
 
 const LEVELS: VocabLevel[] = ["A1", "A2", "B1", "B2"];
 const SOURCES: VocabSource[] = ["user", "common"];
-const STATES = ["new", "learning", "mastered"] as const;
 
 export default async function VocabPage({
   searchParams,
@@ -33,20 +31,16 @@ export default async function VocabPage({
 
   const level = LEVELS.includes(sp.level as VocabLevel) ? (sp.level as VocabLevel) : undefined;
   const source = SOURCES.includes(sp.source as VocabSource) ? (sp.source as VocabSource) : undefined;
-  const state = STATES.includes(sp.state as (typeof STATES)[number])
-    ? (sp.state as (typeof STATES)[number])
-    : undefined;
   const q = sp.q?.trim() || undefined;
   const page = Math.max(1, parseInt(sp.page ?? "1", 10) || 1);
 
-  const { rows, total, pageSize } = await getVocabList({ level, source, state, q, page });
+  const { rows, total, pageSize } = await getVocabList({ level, source, q, page });
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   function pageHref(target: number) {
     const params = new URLSearchParams();
     if (level) params.set("level", level);
     if (source) params.set("source", source);
-    if (state) params.set("state", state);
     if (q) params.set("q", q);
     params.set("page", String(target));
     return `/english/vocab?${params.toString()}`;
@@ -60,7 +54,7 @@ export default async function VocabPage({
       </div>
 
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <VocabFilters initial={{ level, source, state, q }} />
+        <VocabFilters initial={{ level, source, q }} />
         <Link href="/english/vocab/new">
           <Button variant="outline">{dict.english.addWord}</Button>
         </Link>

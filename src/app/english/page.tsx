@@ -58,7 +58,7 @@ export default async function EnglishPage() {
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <Card>
             <CardContent className="py-4">
-              <div className="text-xs text-muted-foreground">{t.totalWords}</div>
+              <div className="text-xs text-muted-foreground">{t.totalPatterns}</div>
               <div className="text-2xl font-semibold font-mono tabular-nums">{progress.total}</div>
             </CardContent>
           </Card>

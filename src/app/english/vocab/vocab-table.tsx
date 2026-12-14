@@ -4,7 +4,6 @@ import { useTransition } from "react";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { BoxBadge } from "../box-badge";
 import { deleteUserWord, type BrowseRow } from "../actions";
 import { useT } from "@/lib/i18n/context";
 
@@ -33,7 +32,6 @@ export function VocabTable({ rows }: { rows: BrowseRow[] }) {
           <TableHead>{t.meaningLabel}</TableHead>
           <TableHead className="hidden sm:table-cell">{t.levelLabel}</TableHead>
           <TableHead className="hidden sm:table-cell">{t.allSources}</TableHead>
-          <TableHead>{t.progress}</TableHead>
           <TableHead />
         </TableRow>
       </TableHeader>
@@ -47,9 +45,6 @@ export function VocabTable({ rows }: { rows: BrowseRow[] }) {
             </TableCell>
             <TableCell className="hidden sm:table-cell text-xs text-muted-foreground">
               {row.source === "user" ? sourceLabels.user : sourceLabels.common}
-            </TableCell>
-            <TableCell>
-              <BoxBadge box={row.box} t={t} />
             </TableCell>
             <TableCell>
               {row.source === "user" && (

@@ -7,12 +7,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useT } from "@/lib/i18n/context";
 import type { VocabLevel, VocabSource } from "@/db/schema";
 
-type StateFilter = "new" | "learning" | "mastered";
-
 export function VocabFilters({
   initial,
 }: {
-  initial: { level?: VocabLevel; source?: VocabSource; state?: StateFilter; q?: string };
+  initial: { level?: VocabLevel; source?: VocabSource; q?: string };
 }) {
   const dict = useT();
   const t = dict.english;
@@ -43,13 +41,6 @@ export function VocabFilters({
 
   const levelItems = { all: t.allLevels, A1: "A1", A2: "A2", B1: "B1", B2: "B2" };
   const sourceItems = { all: t.allSources, user: sourceLabels.user, common: sourceLabels.common };
-  const stateItems = {
-    all: t.allStates,
-    new: t.notStartedLabel,
-    learning: t.learning,
-    mastered: t.mastered,
-  };
-
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Input
@@ -84,22 +75,6 @@ export function VocabFilters({
         </SelectTrigger>
         <SelectContent>
           {Object.entries(sourceItems).map(([value, label]) => (
-            <SelectItem key={value} value={value}>
-              {label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      <Select
-        items={stateItems}
-        value={initial.state ?? "all"}
-        onValueChange={(v) => updateParams({ state: v === "all" ? undefined : (v as string) })}
-      >
-        <SelectTrigger size="sm">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {Object.entries(stateItems).map(([value, label]) => (
             <SelectItem key={value} value={value}>
               {label}
             </SelectItem>

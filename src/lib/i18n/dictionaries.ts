@@ -228,7 +228,7 @@ export interface Dictionary {
     allCaughtUp: string;
     allCaughtUpSub: string;
     progress: string;
-    totalWords: string;
+    totalPatterns: string;
     mastered: string;
     learning: string;
     notStarted: string;
@@ -256,7 +256,6 @@ export interface Dictionary {
     searchPlaceholder: string;
     allLevels: string;
     allSources: string;
-    allStates: string;
     resultCount: (n: number) => string;
     noResults: string;
     prev: string;
@@ -264,8 +263,6 @@ export interface Dictionary {
     pageOf: (cur: number, total: number) => string;
     deleteWord: string;
     deleteWordConfirm: (word: string) => string;
-    boxLabel: (n: number) => string;
-    notStartedLabel: string;
     addWord: string;
     wordLabel: string;
     meaningLabel: string;
@@ -521,7 +518,7 @@ export const en: Dictionary = {
     allCaughtUp: "All caught up",
     allCaughtUpSub: "Nothing left to review today",
     progress: "Progress",
-    totalWords: "Total words",
+    totalPatterns: "Total patterns",
     mastered: "Mastered",
     learning: "Learning",
     notStarted: "Not started",
@@ -549,7 +546,6 @@ export const en: Dictionary = {
     searchPlaceholder: "Search words...",
     allLevels: "All levels",
     allSources: "All sources",
-    allStates: "All states",
     resultCount: (n: number) => `${n} words`,
     noResults: "No words match these filters.",
     prev: "Previous",
@@ -557,8 +553,6 @@ export const en: Dictionary = {
     pageOf: (cur: number, total: number) => `Page ${cur} of ${total}`,
     deleteWord: "Delete",
     deleteWordConfirm: (word: string) => `Delete "${word}"? This cannot be undone.`,
-    boxLabel: (n: number) => `Box ${n}`,
-    notStartedLabel: "Not started",
     addWord: "Add word",
     wordLabel: "Word",
     meaningLabel: "Meaning (Thai)",
@@ -812,7 +806,7 @@ export const th: Dictionary = {
     allCaughtUp: "ทบทวนครบแล้ว",
     allCaughtUpSub: "วันนี้ไม่มีอะไรต้องทบทวนแล้ว",
     progress: "ความคืบหน้า",
-    totalWords: "คำศัพท์ทั้งหมด",
+    totalPatterns: "โครงทั้งหมด",
     mastered: "จำได้แล้ว",
     learning: "กำลังเรียนรู้",
     notStarted: "ยังไม่เริ่ม",
@@ -840,7 +834,6 @@ export const th: Dictionary = {
     searchPlaceholder: "ค้นหาคำศัพท์...",
     allLevels: "ทุกระดับ",
     allSources: "ทุกแหล่งที่มา",
-    allStates: "ทุกสถานะ",
     resultCount: (n: number) => `${n} คำ`,
     noResults: "ไม่พบคำศัพท์ที่ตรงกับตัวกรองนี้",
     prev: "ก่อนหน้า",
@@ -848,8 +841,6 @@ export const th: Dictionary = {
     pageOf: (cur: number, total: number) => `หน้า ${cur} จาก ${total}`,
     deleteWord: "ลบ",
     deleteWordConfirm: (word: string) => `ลบคำว่า "${word}" ใช่ไหม? ไม่สามารถกู้คืนได้`,
-    boxLabel: (n: number) => `กล่อง ${n}`,
-    notStartedLabel: "ยังไม่เริ่ม",
     addWord: "เพิ่มคำศัพท์",
     wordLabel: "คำศัพท์",
     meaningLabel: "ความหมาย (ภาษาไทย)",

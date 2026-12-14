@@ -16,7 +16,7 @@ import {
   type EnglishPhase,
 } from "@/db/schema";
 import { getCurrentUserId } from "@/lib/currentUser";
-import { eq, and, isNull, isNotNull, lte, asc, inArray, ilike, count, sql } from "drizzle-orm";
+import { eq, and, isNull, lte, asc, inArray, ilike, count, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { today, formatDate } from "@/lib/dates";
 import { subDays } from "date-fns";
@@ -59,14 +59,11 @@ export type BrowseRow = {
   level: VocabLevel;
   pos: string | null;
   source: VocabSource;
-  box: number | null;
-  dueDate: string | null;
 };
 
 export type BrowseFilters = {
   level?: VocabLevel;
   source?: VocabSource;
-  state?: "new" | "learning" | "mastered";
   q?: string;
   page?: number;
 };
@@ -78,16 +75,14 @@ export async function getEnglishOverview() {
   const todayStr = formatDate(today());
   const historyFloor = formatDate(subDays(today(), 400));
 
-  const [totalVisible] = await db
-    .select({ n: count() })
-    .from(vocabCards)
-    .where(visibleCards(userId));
+  // Progress is counted in sentence patterns, the thing that is reviewed daily.
+  const [totalRow] = await db.select({ n: count() }).from(sentencePatterns);
 
   const stateCounts = await db
-    .select({ box: vocabReviewStates.box, n: count() })
-    .from(vocabReviewStates)
-    .where(eq(vocabReviewStates.userId, userId))
-    .groupBy(vocabReviewStates.box);
+    .select({ box: patternReviewStates.box, n: count() })
+    .from(patternReviewStates)
+    .where(eq(patternReviewStates.userId, userId))
+    .groupBy(patternReviewStates.box);
 
   let started = 0;
   let mastered = 0;
@@ -96,12 +91,20 @@ export async function getEnglishOverview() {
     if (row.box === MASTERED_BOX) mastered += row.n;
   }
   const learning = started - mastered;
-  const notStarted = totalVisible.n - started;
+  const notStarted = totalRow.n - started;
 
   const [dueRow] = await db
     .select({ n: count() })
-    .from(vocabReviewStates)
-    .where(and(eq(vocabReviewStates.userId, userId), lte(vocabReviewStates.dueDate, todayStr)));
+    .from(patternReviewStates)
+    .where(and(eq(patternReviewStates.userId, userId), lte(patternReviewStates.dueDate, todayStr)));
+
+  const [introducedRow] = await db
+    .select({ n: count() })
+    .from(patternReviewStates)
+    .where(and(eq(patternReviewStates.userId, userId), eq(patternReviewStates.introducedOn, todayStr)));
+
+  // What the review page would serve: due patterns plus today's new ones.
+  const due = dueRow.n + Math.min(newPatternLimit(dueRow.n, introducedRow.n, SESSION_LIMIT), notStarted);
 
   const reviewDays = await db
     .selectDistinct({ d: vocabReviewLogs.occurredOn })
@@ -115,7 +118,13 @@ export async function getEnglishOverview() {
       and(eq(englishPracticeLogs.userId, userId), sql`${englishPracticeLogs.occurredOn} >= ${historyFloor}`)
     );
 
-  const allDays = new Set([...reviewDays.map((r) => r.d), ...practiceDays.map((r) => r.d)]);
+  const patternDays = await db
+    .selectDistinct({ d: patternReviewLogs.occurredOn })
+    .from(patternReviewLogs)
+    .where(and(eq(patternReviewLogs.userId, userId), sql`${patternReviewLogs.occurredOn} >= ${historyFloor}`));
+
+  // Word-card history from before sentence patterns still counts.
+  const allDays = new Set([...reviewDays, ...patternDays, ...practiceDays].map((r) => r.d));
   const streak = computeStreak(allDays, today());
 
   const phaseStreaks: Record<string, number> = {};
@@ -149,7 +158,15 @@ export async function getEnglishOverview() {
     .from(vocabReviewLogs)
     .where(and(eq(vocabReviewLogs.userId, userId), sql`${vocabReviewLogs.occurredOn} >= ${activityStart}`))
     .groupBy(vocabReviewLogs.occurredOn);
-  const activityByDay = new Map(activityRows.map((r) => [r.day, r.n]));
+  const patternActivityRows = await db
+    .select({ day: patternReviewLogs.occurredOn, n: count() })
+    .from(patternReviewLogs)
+    .where(and(eq(patternReviewLogs.userId, userId), sql`${patternReviewLogs.occurredOn} >= ${activityStart}`))
+    .groupBy(patternReviewLogs.occurredOn);
+  const activityByDay = new Map<string, number>();
+  for (const r of [...activityRows, ...patternActivityRows]) {
+    activityByDay.set(r.day, (activityByDay.get(r.day) ?? 0) + r.n);
+  }
   const activity: { day: string; reviewed: number }[] = [];
   for (let i = 29; i >= 0; i--) {
     const day = formatDate(subDays(today(), i));
@@ -157,11 +174,11 @@ export async function getEnglishOverview() {
   }
 
   const progress: ProgressSummary = {
-    total: totalVisible.n,
+    total: totalRow.n,
     mastered,
     learning,
     notStarted,
-    due: dueRow.n,
+    due,
   };
 
   return { progress, streak, phaseStreaks, checkedToday, activity, todayStr };
@@ -279,48 +296,30 @@ export async function getVocabList(
   if (filters.level) conditions.push(eq(vocabCards.level, filters.level));
   if (filters.source) conditions.push(eq(vocabCards.source, filters.source));
   if (filters.q) conditions.push(ilike(vocabCards.word, `%${filters.q}%`));
-  if (filters.state === "new") conditions.push(isNull(vocabReviewStates.id));
-  if (filters.state === "mastered") conditions.push(eq(vocabReviewStates.box, MASTERED_BOX));
-  if (filters.state === "learning") {
-    conditions.push(isNotNull(vocabReviewStates.box));
-    conditions.push(sql`${vocabReviewStates.box} < ${MASTERED_BOX}`);
-  }
 
-  const base = db
-    .select({
-      id: vocabCards.id,
-      word: vocabCards.word,
-      meaning: vocabCards.meaning,
-      example: vocabCards.example,
-      level: vocabCards.level,
-      pos: vocabCards.pos,
-      source: vocabCards.source,
-      box: vocabReviewStates.box,
-      dueDate: vocabReviewStates.dueDate,
-    })
-    .from(vocabCards)
-    .leftJoin(
-      vocabReviewStates,
-      and(eq(vocabReviewStates.cardId, vocabCards.id), eq(vocabReviewStates.userId, userId))
-    )
-    .where(and(...conditions));
-
-  const [rows, [totalRow]] = await Promise.all([
-    base
+  const [rows, [matchRow]] = await Promise.all([
+    db
+      .select({
+        id: vocabCards.id,
+        word: vocabCards.word,
+        meaning: vocabCards.meaning,
+        example: vocabCards.example,
+        level: vocabCards.level,
+        pos: vocabCards.pos,
+        source: vocabCards.source,
+      })
+      .from(vocabCards)
+      .where(and(...conditions))
       .orderBy(asc(vocabCards.level), asc(vocabCards.word))
       .limit(pageSize)
       .offset((page - 1) * pageSize),
     db
       .select({ n: count() })
       .from(vocabCards)
-      .leftJoin(
-        vocabReviewStates,
-        and(eq(vocabReviewStates.cardId, vocabCards.id), eq(vocabReviewStates.userId, userId))
-      )
       .where(and(...conditions)),
   ]);
 
-  return { rows, total: totalRow.n, page, pageSize };
+  return { rows, total: matchRow.n, page, pageSize };
 }
 
 // ---- mutations ----
