@@ -69,6 +69,11 @@ export function validatePatterns(
       const expectedId = `${pattern.id}-s${index + 1}`;
       if (s.id !== expectedId) errors.push(`${expectedId}: id is "${s.id}"`);
 
+      // One voice across all patterns: the learner is a man.
+      if (!s.th.trim().endsWith("ครับ") || /ฉัน|ค่ะ/.test(s.th)) {
+        errors.push(`${s.id}: "th" must end with ครับ and use ผม, not ฉัน or ค่ะ`);
+      }
+
       if (s.slots.length !== blanks) {
         errors.push(`${s.id}: ${s.slots.length} slots for ${blanks} blanks`);
       } else {

@@ -24,7 +24,7 @@ function fixture(): Pattern {
     sentences: rows.map(([what, when, th, card], i) => ({
       id: `p001-s${i + 1}`,
       en: `Can I book ${what} for ${when}?`,
-      th,
+      th: `${th}ครับ`,
       slots: [what, when],
       vocabCardIds: [card],
       scene: { background: "hotel", items: [{ kind: "object", id: "bed", slot: "center" }] },
@@ -103,4 +103,11 @@ test("a word deleted after a pattern was written does not invalidate it", () => 
 test("a new pattern still may not use an unknown vocabulary id", () => {
   const p = fixture();
   assert.match(validatePatterns([p], [cards[1]], { written: new Set(["p999"]) }).join("\n"), /c1/);
+});
+
+test("the Thai translation speaks as a man: ends with ครับ, no ฉัน or ค่ะ", () => {
+  for (const th of ["ขอจองห้องได้ไหม", "ขอจองห้องได้ไหมคะ", "ฉันขอจองห้องครับ", "ได้ค่ะ ขอจองห้องครับ"]) {
+    assert.match(errorsFor((p) => (p.sentences[0].th = th)), /p001-s1.*ครับ/, th);
+  }
+  assert.equal(errorsFor((p) => (p.sentences[0].th = "ผมอยากลองเล่นโยคะครับ")), "");
 });

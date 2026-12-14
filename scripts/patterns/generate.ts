@@ -46,7 +46,7 @@ A pattern is a frame with one or two blanks written as ___, plus exactly six sen
 Rules:
 - The frame is something a person really says, and works with all six fillings.
 - "en" is exactly the frame with each ___ replaced, in order, by the entries of "slots". Check spelling, spacing and punctuation character by character.
-- "th" is natural spoken Thai, the way a Thai person would actually say it.
+- "th" is natural spoken Thai, the way a Thai person would actually say it. The learner is a man: every "th" ends with ครับ (never ค่ะ or คะ), and "I" is ผม, never ฉัน.
 - Every sentence uses at least one word from the vocabulary list inside a slot (the word itself or its plural, not another form). List the ids of those words in "vocabCardIds". Prefer the ids starting with "u" (the learner's own words) whenever they fit naturally.
 - The first sentence is the model the learner sees first: the clearest, most typical one.
 - The six sentences differ in meaning, not just in a number.
