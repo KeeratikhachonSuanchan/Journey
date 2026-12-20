@@ -10,6 +10,7 @@ import {
   patternSentences,
   patternReviewStates,
   patternReviewLogs,
+  vocabTestResults,
   type VocabLevel,
   type VocabSource,
   type ReviewResult,
@@ -412,6 +413,15 @@ export async function addUserWord(
 export async function deleteUserWord(cardId: string): Promise<void> {
   const userId = getCurrentUserId();
 
+  // Only a word this user added; a shared catalog word keeps its history.
+  const [own] = await db
+    .select({ id: vocabCards.id })
+    .from(vocabCards)
+    .where(and(eq(vocabCards.id, cardId), eq(vocabCards.userId, userId), eq(vocabCards.source, "user")))
+    .limit(1);
+  if (!own) return;
+
+  await db.delete(vocabTestResults).where(eq(vocabTestResults.cardId, cardId));
   await db.delete(vocabReviewLogs).where(eq(vocabReviewLogs.cardId, cardId));
   await db.delete(vocabReviewStates).where(eq(vocabReviewStates.cardId, cardId));
   await db

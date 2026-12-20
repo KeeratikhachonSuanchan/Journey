@@ -14,7 +14,8 @@ export function SectionNav({
   active,
   t,
 }: {
-  active: (typeof LINKS)[number]["key"];
+  /** Left out on a page that has no tab of its own, such as the vocabulary test. */
+  active?: (typeof LINKS)[number]["key"];
   t: Dictionary["english"];
 }) {
   const labels: Record<(typeof LINKS)[number]["key"], string> = {

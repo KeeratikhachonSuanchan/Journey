@@ -306,6 +306,22 @@ export interface Dictionary {
     vocabTestKnown: (known: number, total: number) => string;
     vocabTestContinue: string;
     vocabTestStart: string;
+    testTitle: string;
+    testTested: (tested: number, total: number) => string;
+    testEstimate: (known: number, margin: number) => string;
+    testEstimateOf: (known: number, margin: number, total: number) => string;
+    testInvite: string;
+    testFirstSet: string;
+    testNextSet: string;
+    testRetest: (n: number) => string;
+    testNextRetestOn: (date: string) => string;
+    testAllDone: string;
+    testNothingNow: string;
+    testQuestion: (i: number, n: number) => string;
+    testDontKnow: string;
+    testSetDone: (correct: number, dontKnow: number, wrong: number) => string;
+    testUnknownHeading: string;
+    testStartFailed: string;
   };
 }
 
@@ -626,6 +642,26 @@ export const en: Dictionary = {
       `About ${known.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} words known`,
     vocabTestContinue: "Keep testing",
     vocabTestStart: "Test how many words you know",
+    testTitle: "Vocabulary test",
+    testTested: (tested: number, total: number) =>
+      `Tested ${tested.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} words`,
+    testEstimate: (known: number, margin: number) =>
+      `About ${known.toLocaleString("en-US")} ± ${margin.toLocaleString("en-US")} words known`,
+    testEstimateOf: (known: number, margin: number, total: number) =>
+      `About ${known.toLocaleString("en-US")} ± ${margin.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} words known`,
+    testInvite: "Test at least 50 words to see roughly how many you know.",
+    testFirstSet: "Start the first set",
+    testNextSet: "Next set",
+    testRetest: (n: number) => `Retest words you didn't know · ${n}`,
+    testNextRetestOn: (date: string) => `Words you didn't know can be retested from ${date}.`,
+    testAllDone: "Every word has been tested.",
+    testNothingNow: "There is nothing to test right now.",
+    testQuestion: (i: number, n: number) => `Question ${i}/${n}`,
+    testDontKnow: "Don't know",
+    testSetDone: (correct: number, dontKnow: number, wrong: number) =>
+      `Set done · ${correct} right · ${dontKnow} don't know · ${wrong} wrong`,
+    testUnknownHeading: "Words you didn't know in this set",
+    testStartFailed: "Couldn't start the set, please try again.",
   },
 };
 
@@ -944,5 +980,25 @@ export const th: Dictionary = {
       `รู้แล้วประมาณ ${known.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} คำ`,
     vocabTestContinue: "ทดสอบต่อ",
     vocabTestStart: "ทดสอบว่ารู้กี่คำ",
+    testTitle: "ทดสอบคลังคำ",
+    testTested: (tested: number, total: number) =>
+      `ทดสอบแล้ว ${tested.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} คำ`,
+    testEstimate: (known: number, margin: number) =>
+      `รู้แล้วประมาณ ${known.toLocaleString("en-US")} ± ${margin.toLocaleString("en-US")} คำ`,
+    testEstimateOf: (known: number, margin: number, total: number) =>
+      `รู้แล้วประมาณ ${known.toLocaleString("en-US")} ± ${margin.toLocaleString("en-US")} จาก ${total.toLocaleString("en-US")} คำ`,
+    testInvite: "ทดสอบอย่างน้อย 50 คำ แล้วจะเห็นว่ารู้ประมาณกี่คำ",
+    testFirstSet: "เริ่มชุดแรก",
+    testNextSet: "ทำชุดต่อไป",
+    testRetest: (n: number) => `ทดสอบซ้ำคำที่ยังไม่รู้ · ${n} คำ`,
+    testNextRetestOn: (date: string) => `คำที่ยังไม่รู้ทดสอบซ้ำได้ตั้งแต่ ${date}`,
+    testAllDone: "ทดสอบครบทุกคำแล้ว",
+    testNothingNow: "ตอนนี้ยังไม่มีคำให้ทดสอบ",
+    testQuestion: (i: number, n: number) => `ข้อ ${i}/${n}`,
+    testDontKnow: "ไม่รู้",
+    testSetDone: (correct: number, dontKnow: number, wrong: number) =>
+      `จบชุดแล้ว · ถูก ${correct} · ไม่รู้ ${dontKnow} · ผิด ${wrong}`,
+    testUnknownHeading: "คำที่ยังไม่รู้ในชุดนี้",
+    testStartFailed: "เริ่มชุดไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
   },
 };

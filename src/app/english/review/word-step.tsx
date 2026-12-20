@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n/context";
 import type { WordItem } from "@/lib/round/progress";
+import { QuizOptions } from "../quiz-options";
 
 const AUTO_ADVANCE_MS = 800;
 
@@ -77,32 +77,13 @@ export function WordStep({
         <div className="text-3xl font-semibold tracking-tight">{item.word}</div>
         {item.pos && <div className="text-sm text-muted-foreground">{item.pos}</div>}
       </div>
-      <div className="grid w-full gap-2 sm:grid-cols-2">
-        {item.options.map((option) => {
-          const isAnswer = option.cardId === item.cardId;
-          const isPicked = option.cardId === picked;
-          return (
-            <Button
-              key={option.cardId}
-              variant="outline"
-              className={cn(
-                "h-auto min-h-12 whitespace-normal px-3 py-2 text-base",
-                // The outline variant sets its own dark and hover colours; each needs overriding.
-                picked !== null &&
-                  isAnswer &&
-                  "border-success bg-success/15 text-success hover:bg-success/15 hover:text-success dark:border-success dark:bg-success/15 dark:hover:bg-success/15",
-                isPicked &&
-                  !isAnswer &&
-                  "border-destructive bg-destructive/15 text-destructive hover:bg-destructive/15 hover:text-destructive dark:border-destructive dark:bg-destructive/15 dark:hover:bg-destructive/15"
-              )}
-              aria-pressed={isPicked}
-              onClick={() => pick(option.cardId)}
-            >
-              {option.meaning}
-            </Button>
-          );
-        })}
-      </div>
+      <QuizOptions
+        options={item.options}
+        answerId={item.cardId}
+        picked={picked}
+        revealed={picked !== null}
+        onPick={pick}
+      />
       {picked !== null && !correct && (
         <Button className="h-11 w-full max-w-xs" onClick={() => guard() && onDone()}>
           {t.roundNext}

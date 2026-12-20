@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Spinner } from "@/components/spinner";
 import { useT } from "@/lib/i18n/context";
-import { isAccidentalRating } from "@/lib/patterns/session";
 import {
   attemptCount,
   nextStep,
@@ -17,6 +16,7 @@ import {
   type RoundStep,
   type TodayRound,
 } from "@/lib/round/progress";
+import { usePressGuard } from "../use-press-guard";
 import { BuildStep } from "./build-step";
 import { DoneToday, RoundEnd, type SaveState } from "./round-end";
 import { SentenceView } from "./sentence-view";
@@ -53,18 +53,8 @@ export function RoundSession({
   const queueRef = useRef<AnswerInput[]>([]);
   const drainingRef = useRef(false);
   const failedRef = useRef(false);
-  const pressedAtRef = useRef<number | null>(null);
   const { play, stop } = useAudio();
-
-  /** False for a press that came too soon after the previous one (a double tap). */
-  const guard = useCallback(() => {
-    // Otherwise the pressed button keeps focus and Enter or Space presses it again.
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    const now = performance.now();
-    if (isAccidentalRating(pressedAtRef.current, now)) return false;
-    pressedAtRef.current = now;
-    return true;
-  }, []);
+  const guard = usePressGuard();
 
   const drain = useCallback(async () => {
     if (drainingRef.current) return;
