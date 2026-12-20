@@ -1,0 +1,92 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  estimateKnown,
+  nextRetestOn,
+  outcomeOf,
+  pickTestSet,
+  retestEligible,
+  wordStatus,
+  type TestOutcome,
+  type TestResultRow,
+} from "./logic";
+import { seededRng } from "../quiz/distractors";
+
+let nextId = 0;
+const rows = (n: number, outcome: TestOutcome, lastOutcome?: TestOutcome, lastOn = "2026-12-01"): TestResultRow[] =>
+  Array.from({ length: n }, () => ({
+    cardId: `c${nextId++}`,
+    firstResult: outcome,
+    lastResult: lastOutcome ?? outcome,
+    lastOn,
+  }));
+
+test("estimate extrapolates the first-attempt rate and subtracts lucky guesses", () =>
+  assert.deepEqual(estimateKnown(1000, [...rows(60, "correct"), ...rows(30, "wrong"), ...rows(10, "dont_know")]), {
+    known: 500,
+    margin: 90,
+  }));
+
+test("retests change tested words but not the rate used for untested ones", () => {
+  // first 60/30/10, last 70 correct / 25 wrong / 5 dont_know → 70 - 25/3 + 900 * 0.5
+  const flipped = [
+    ...rows(60, "correct"),
+    ...rows(10, "wrong", "correct"),
+    ...rows(20, "wrong"),
+    ...rows(5, "dont_know", "wrong"),
+    ...rows(5, "dont_know"),
+  ];
+  assert.equal(estimateKnown(1000, flipped)!.known, 512);
+});
+
+test("no estimate before fifty words", () => assert.equal(estimateKnown(1000, rows(49, "correct")), null));
+
+test("everything tested gives the exact count and no margin", () =>
+  assert.deepEqual(estimateKnown(100, [...rows(80, "correct"), ...rows(15, "wrong"), ...rows(5, "dont_know")]), {
+    known: 75,
+    margin: 0,
+  }));
+
+test("heavy guessing never goes below zero", () =>
+  assert.deepEqual(estimateKnown(1000, [...rows(10, "correct"), ...rows(40, "wrong")]), { known: 0, margin: 0 }));
+
+test("unknown words can be retested after seven days", () => {
+  const today = "2026-12-20";
+  const list: TestResultRow[] = [
+    { cardId: "w13", firstResult: "wrong", lastResult: "wrong", lastOn: "2026-12-13" },
+    { cardId: "w14", firstResult: "wrong", lastResult: "wrong", lastOn: "2026-12-14" },
+    { cardId: "ok", firstResult: "wrong", lastResult: "correct", lastOn: "2026-12-01" },
+    { cardId: "dk", firstResult: "dont_know", lastResult: "dont_know", lastOn: "2026-12-01" },
+  ];
+  assert.deepEqual(retestEligible(list, today).sort(), ["dk", "w13"]);
+});
+
+test("the next retest date is the earliest waiting word plus seven days", () => {
+  const today = "2026-12-20";
+  const list: TestResultRow[] = [
+    { cardId: "a", firstResult: "wrong", lastResult: "wrong", lastOn: "2026-12-18" },
+    { cardId: "b", firstResult: "dont_know", lastResult: "dont_know", lastOn: "2026-12-15" },
+    { cardId: "c", firstResult: "correct", lastResult: "correct", lastOn: "2026-12-19" },
+  ];
+  assert.equal(nextRetestOn(list, today), "2026-12-22");
+  assert.equal(nextRetestOn(list.slice(2), today), null);
+});
+
+test("a test set has at most fifty distinct words from the given ids", () => {
+  const ids = Array.from({ length: 120 }, (_, i) => `id${i}`);
+  const set = pickTestSet(ids, seededRng("set"));
+  assert.equal(set.length, 50);
+  assert.equal(new Set(set).size, 50);
+  assert.ok(set.every((id) => ids.includes(id)));
+  assert.equal(pickTestSet(ids.slice(0, 30), seededRng("set")).length, 30);
+});
+
+test("outcome and status", () => {
+  assert.equal(outcomeOf("a", "a"), "correct");
+  assert.equal(outcomeOf("a", "b"), "wrong");
+  assert.equal(outcomeOf("a", null), "dont_know");
+  assert.equal(wordStatus("correct"), "known");
+  assert.equal(wordStatus("wrong"), "unknown");
+  assert.equal(wordStatus("dont_know"), "unknown");
+  assert.equal(wordStatus(undefined), "untested");
+});
