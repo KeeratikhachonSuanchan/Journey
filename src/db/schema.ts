@@ -16,6 +16,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import type { Scene } from "../lib/patterns/scene";
+import type { RoundPlan, RoundProgress } from "../lib/round/progress";
 
 // --- Enums ---
 
@@ -60,6 +61,7 @@ export const englishPhaseEnum = pgEnum("english_phase", [
   "role_play",
   "reading_writing",
 ]);
+export const vocabTestResultEnum = pgEnum("vocab_test_result", ["correct", "wrong", "dont_know"]);
 
 // --- Tables ---
 
@@ -379,6 +381,48 @@ export const patternReviewLogs = pgTable(
   (table) => [index("pattern_review_logs_user_date_idx").on(table.userId, table.occurredOn)]
 );
 
+// --- Daily round and vocabulary test ---
+
+// One row per user per day: the day's plan, fixed when the round is first
+// opened, and every answer given (src/lib/round/progress.ts). A day counts as
+// studied only once finished_at is set; `day` is the day the round started.
+export const englishDailyRounds = pgTable(
+  "english_daily_rounds",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id),
+    day: date("day").notNull(),
+    plan: jsonb("plan").$type<RoundPlan>().notNull(),
+    progress: jsonb("progress").$type<RoundProgress>().notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).defaultNow().notNull(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (table) => [uniqueIndex("english_daily_rounds_user_day_idx").on(table.userId, table.day)]
+);
+
+// One row per user per word, latest answer wins (src/lib/vocab-test/logic.ts).
+// Test answers never create or change review states.
+export const vocabTestResults = pgTable(
+  "vocab_test_results",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id),
+    cardId: text("card_id")
+      .notNull()
+      .references(() => vocabCards.id),
+    firstResult: vocabTestResultEnum("first_result").notNull(),
+    firstOn: date("first_on").notNull(),
+    lastResult: vocabTestResultEnum("last_result").notNull(),
+    lastOn: date("last_on").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [uniqueIndex("vocab_test_results_user_card_idx").on(table.userId, table.cardId)]
+);
+
 // --- Types ---
 
 export type User = typeof users.$inferSelect;
@@ -392,6 +436,8 @@ export type VocabCard = typeof vocabCards.$inferSelect;
 export type VocabReviewState = typeof vocabReviewStates.$inferSelect;
 export type VocabReviewLog = typeof vocabReviewLogs.$inferSelect;
 export type EnglishPracticeLog = typeof englishPracticeLogs.$inferSelect;
+export type EnglishDailyRound = typeof englishDailyRounds.$inferSelect;
+export type VocabTestResult = typeof vocabTestResults.$inferSelect;
 
 export type VocabLevel = (typeof vocabLevelEnum.enumValues)[number];
 export type VocabSource = (typeof vocabSourceEnum.enumValues)[number];
