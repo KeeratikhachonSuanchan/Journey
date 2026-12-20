@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic";
 
-import { getPatternQueue } from "../actions";
-import { ReviewSession } from "./review-session";
+import { answerRoundItem, getTodayRound } from "./actions";
+import { RoundSession } from "./round-session";
 import { SectionNav } from "../section-nav";
 import { Card, CardContent } from "@/components/ui/card";
 import { getLocale } from "@/lib/i18n/server";
@@ -10,7 +10,8 @@ import { getDictionary } from "@/lib/i18n";
 export default async function ReviewPage() {
   const locale = await getLocale();
   const dict = getDictionary(locale);
-  const { cards, dueTotal, patternTotal } = await getPatternQueue();
+  // Creates today's round on the first visit of the day (this page is dynamic).
+  const round = await getTodayRound();
 
   return (
     <div className="space-y-6">
@@ -19,21 +20,14 @@ export default async function ReviewPage() {
         <SectionNav active="review" t={dict.english} />
       </div>
 
-      {cards.length === 0 ? (
+      {round === null ? (
         <Card>
-          <CardContent className="py-8 text-center text-muted-foreground">
-            {patternTotal === 0 ? (
-              dict.english.noPatterns
-            ) : (
-              <>
-                {dict.english.noCardsDue}
-                <div className="mt-1 text-xs">{dict.english.noCardsDueSub}</div>
-              </>
-            )}
-          </CardContent>
+          <CardContent className="py-8 text-center text-muted-foreground">{dict.english.noPatterns}</CardContent>
         </Card>
       ) : (
-        <ReviewSession cards={cards} dueTotal={dueTotal} />
+        // A finished round renders inside RoundSession too, so finishing it
+        // mid-play cannot swap the end screen for a different component.
+        <RoundSession round={round} save={answerRoundItem} />
       )}
     </div>
   );

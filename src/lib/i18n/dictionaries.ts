@@ -276,6 +276,26 @@ export interface Dictionary {
     roadmapSub: string;
     phaseStreak: (n: number) => string;
     todayChecklist: string;
+    roundWordHeading: (n: number, total: number) => string;
+    roundNewWord: string;
+    roundContinue: string;
+    roundNext: string;
+    roundCheck: string;
+    roundRetryBadge: string;
+    roundBuildPrompt: string;
+    roundTapToPlace: string;
+    roundSayAloud: string;
+    roundCorrect: string;
+    roundNotQuite: string;
+    roundRetrySave: string;
+    roundSaving: string;
+    roundExpired: string;
+    roundReload: string;
+    roundDone: string;
+    roundStreakChange: (before: number, after: number) => string;
+    roundStreakNow: (n: number) => string;
+    roundTotalDays: (n: number) => string;
+    roundDoneToday: string;
   };
 }
 
@@ -566,6 +586,26 @@ export const en: Dictionary = {
     roadmapSub: "Six phases to build real communication skills",
     phaseStreak: (n: number) => `${n} day streak`,
     todayChecklist: "Today's checklist",
+    roundWordHeading: (n: number, total: number) => `Word ${n}/${total}`,
+    roundNewWord: "New word",
+    roundContinue: "Continue",
+    roundNext: "Next",
+    roundCheck: "Check",
+    roundRetryBadge: "One more time",
+    roundBuildPrompt: "Put the words in order to say this",
+    roundTapToPlace: "Tap the words below, one at a time",
+    roundSayAloud: "Now say it out loud",
+    roundCorrect: "Correct!",
+    roundNotQuite: "Not quite. Here's the right sentence",
+    roundRetrySave: "Try again",
+    roundSaving: "Saving...",
+    roundExpired: "This round has expired. Reload to start today's round.",
+    roundReload: "Reload",
+    roundDone: "Done for today",
+    roundStreakChange: (before: number, after: number) => `Streak ${before} → ${after}`,
+    roundStreakNow: (n: number) => `${n}-day streak`,
+    roundTotalDays: (n: number) => `${n} days completed in total`,
+    roundDoneToday: "You're done for today. See you tomorrow!",
   },
 };
 
@@ -854,5 +894,25 @@ export const th: Dictionary = {
     roadmapSub: "6 เฟส เพื่อสร้างทักษะการสื่อสารที่ใช้ได้จริง",
     phaseStreak: (n: number) => `ทำต่อเนื่อง ${n} วัน`,
     todayChecklist: "เช็คลิสต์วันนี้",
+    roundWordHeading: (n: number, total: number) => `คำศัพท์ ${n}/${total}`,
+    roundNewWord: "คำใหม่",
+    roundContinue: "ไปต่อ",
+    roundNext: "ต่อไป",
+    roundCheck: "ตรวจ",
+    roundRetryBadge: "ลองอีกรอบ",
+    roundBuildPrompt: "เรียงคำให้เป็นประโยคนี้",
+    roundTapToPlace: "แตะคำด้านล่างเพื่อวางทีละคำ",
+    roundSayAloud: "ลองพูดตามดูนะ",
+    roundCorrect: "ถูกต้อง!",
+    roundNotQuite: "ยังไม่ถูก ดูประโยคที่ถูกก่อนนะ",
+    roundRetrySave: "ลองอีกครั้ง",
+    roundSaving: "กำลังบันทึก...",
+    roundExpired: "รอบนี้หมดเวลาแล้ว โหลดหน้าใหม่เพื่อเริ่มรอบของวันนี้",
+    roundReload: "โหลดหน้าใหม่",
+    roundDone: "เรียนจบวันนี้แล้ว",
+    roundStreakChange: (before: number, after: number) => `วันต่อเนื่อง ${before} → ${after}`,
+    roundStreakNow: (n: number) => `${n} วันต่อเนื่อง`,
+    roundTotalDays: (n: number) => `เรียนจบทั้งหมด ${n} วัน`,
+    roundDoneToday: "วันนี้เรียนจบแล้ว พรุ่งนี้กลับมาเล่นต่อนะ",
   },
 };
