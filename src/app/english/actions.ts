@@ -24,6 +24,10 @@ import { visibleCards } from "@/lib/srs/queries";
 import { newStateFields, applyReview } from "@/lib/srs/adapter";
 import { SESSION_LIMIT, MASTERED_BOX, BROWSE_PAGE_SIZE } from "@/lib/srs/config";
 import { computeStreak } from "@/lib/streak";
+import { monthGrid, monthParam, parseMonthParam, streakSummary } from "@/lib/round/days";
+import { loadCountedDays, loadRoundStatus } from "@/lib/round/queries";
+import type { TestSummary } from "@/lib/vocab-test/logic";
+import { loadTestSummary } from "@/lib/vocab-test/queries";
 import { newPatternLimit, nextPosition } from "@/lib/patterns/session";
 import { sceneSchema, type Scene } from "@/lib/patterns/scene";
 import { roadmapPhases } from "./roadmap-data";
@@ -48,7 +52,6 @@ export type ProgressSummary = {
   mastered: number;
   learning: number;
   notStarted: number;
-  due: number;
 };
 
 export type BrowseRow = {
@@ -70,19 +73,43 @@ export type BrowseFilters = {
 
 // ---- reads ----
 
-export async function getEnglishOverview() {
+export type OverviewCalendar = {
+  year: number;
+  monthIndex: number;
+  weeks: (string | null)[][];
+  /** Counted days inside the shown month. */
+  studied: string[];
+  todayStr: string;
+  isCurrentMonth: boolean;
+};
+
+export async function getEnglishOverview(month?: string): Promise<{
+  progress: ProgressSummary;
+  streak: number;
+  totalDays: number;
+  todayStatus: "none" | "started" | "finished";
+  calendar: OverviewCalendar;
+  vocabTest: TestSummary;
+  phaseStreaks: Record<string, number>;
+  checkedToday: string[];
+}> {
   const userId = getCurrentUserId();
-  const todayStr = formatDate(today());
-  const historyFloor = formatDate(subDays(today(), 400));
+  const now = today();
+  const todayStr = formatDate(now);
+  const historyFloor = formatDate(subDays(now, 400));
 
-  // Progress is counted in sentence patterns, the thing that is reviewed daily.
-  const [totalRow] = await db.select({ n: count() }).from(sentencePatterns);
-
-  const stateCounts = await db
-    .select({ box: patternReviewStates.box, n: count() })
-    .from(patternReviewStates)
-    .where(eq(patternReviewStates.userId, userId))
-    .groupBy(patternReviewStates.box);
+  // Progress is counted in sentence patterns, the thing the daily round practises.
+  const [[totalRow], stateCounts, days, todayStatus, vocabTest] = await Promise.all([
+    db.select({ n: count() }).from(sentencePatterns),
+    db
+      .select({ box: patternReviewStates.box, n: count() })
+      .from(patternReviewStates)
+      .where(eq(patternReviewStates.userId, userId))
+      .groupBy(patternReviewStates.box),
+    loadCountedDays(userId),
+    loadRoundStatus(userId, todayStr),
+    loadTestSummary(userId, todayStr),
+  ]);
 
   let started = 0;
   let mastered = 0;
@@ -90,46 +117,30 @@ export async function getEnglishOverview() {
     started += row.n;
     if (row.box === MASTERED_BOX) mastered += row.n;
   }
-  const learning = started - mastered;
-  const notStarted = totalRow.n - started;
+  const progress: ProgressSummary = {
+    total: totalRow.n,
+    mastered,
+    learning: started - mastered,
+    notStarted: totalRow.n - started,
+  };
 
-  const [dueRow] = await db
-    .select({ n: count() })
-    .from(patternReviewStates)
-    .where(and(eq(patternReviewStates.userId, userId), lte(patternReviewStates.dueDate, todayStr)));
+  const { streak, total: totalDays } = streakSummary(days, now);
 
-  const [introducedRow] = await db
-    .select({ n: count() })
-    .from(patternReviewStates)
-    .where(and(eq(patternReviewStates.userId, userId), eq(patternReviewStates.introducedOn, todayStr)));
-
-  // What the review page would serve: due patterns plus today's new ones.
-  const due = dueRow.n + Math.min(newPatternLimit(dueRow.n, introducedRow.n, SESSION_LIMIT), notStarted);
-
-  const reviewDays = await db
-    .selectDistinct({ d: vocabReviewLogs.occurredOn })
-    .from(vocabReviewLogs)
-    .where(and(eq(vocabReviewLogs.userId, userId), sql`${vocabReviewLogs.occurredOn} >= ${historyFloor}`));
-
-  const practiceDays = await db
-    .selectDistinct({ d: englishPracticeLogs.occurredOn })
-    .from(englishPracticeLogs)
-    .where(
-      and(eq(englishPracticeLogs.userId, userId), sql`${englishPracticeLogs.occurredOn} >= ${historyFloor}`)
-    );
-
-  const patternDays = await db
-    .selectDistinct({ d: patternReviewLogs.occurredOn })
-    .from(patternReviewLogs)
-    .where(and(eq(patternReviewLogs.userId, userId), sql`${patternReviewLogs.occurredOn} >= ${historyFloor}`));
-
-  // Word-card history from before sentence patterns still counts.
-  const allDays = new Set([...reviewDays, ...patternDays, ...practiceDays].map((r) => r.d));
-  const streak = computeStreak(allDays, today());
+  // A server action is reachable by direct POST, so `month` may not be a string.
+  const { year, monthIndex } = parseMonthParam(typeof month === "string" ? month : undefined, now);
+  const monthPrefix = `${monthParam(year, monthIndex)}-`;
+  const calendar: OverviewCalendar = {
+    year,
+    monthIndex,
+    weeks: monthGrid(year, monthIndex),
+    studied: [...days].filter((d) => d.startsWith(monthPrefix)).sort(),
+    todayStr,
+    isCurrentMonth: year === now.getFullYear() && monthIndex === now.getMonth(),
+  };
 
   const phaseStreaks: Record<string, number> = {};
   for (const phase of roadmapPhases) {
-    const days = await db
+    const phaseDays = await db
       .selectDistinct({ d: englishPracticeLogs.occurredOn })
       .from(englishPracticeLogs)
       .where(
@@ -140,8 +151,8 @@ export async function getEnglishOverview() {
         )
       );
     phaseStreaks[phase.key] = computeStreak(
-      days.map((d) => d.d),
-      today()
+      phaseDays.map((d) => d.d),
+      now
     );
   }
 
@@ -151,37 +162,7 @@ export async function getEnglishOverview() {
     .where(and(eq(englishPracticeLogs.userId, userId), eq(englishPracticeLogs.occurredOn, todayStr)));
   const checkedToday = checkedRows.map((r) => `${r.phase}.${r.itemKey}`);
 
-  // Last 30 days of review activity, zero-filled so the chart never has gaps.
-  const activityStart = formatDate(subDays(today(), 29));
-  const activityRows = await db
-    .select({ day: vocabReviewLogs.occurredOn, n: count() })
-    .from(vocabReviewLogs)
-    .where(and(eq(vocabReviewLogs.userId, userId), sql`${vocabReviewLogs.occurredOn} >= ${activityStart}`))
-    .groupBy(vocabReviewLogs.occurredOn);
-  const patternActivityRows = await db
-    .select({ day: patternReviewLogs.occurredOn, n: count() })
-    .from(patternReviewLogs)
-    .where(and(eq(patternReviewLogs.userId, userId), sql`${patternReviewLogs.occurredOn} >= ${activityStart}`))
-    .groupBy(patternReviewLogs.occurredOn);
-  const activityByDay = new Map<string, number>();
-  for (const r of [...activityRows, ...patternActivityRows]) {
-    activityByDay.set(r.day, (activityByDay.get(r.day) ?? 0) + r.n);
-  }
-  const activity: { day: string; reviewed: number }[] = [];
-  for (let i = 29; i >= 0; i--) {
-    const day = formatDate(subDays(today(), i));
-    activity.push({ day, reviewed: activityByDay.get(day) ?? 0 });
-  }
-
-  const progress: ProgressSummary = {
-    total: totalRow.n,
-    mastered,
-    learning,
-    notStarted,
-    due,
-  };
-
-  return { progress, streak, phaseStreaks, checkedToday, activity, todayStr };
+  return { progress, streak, totalDays, todayStatus, calendar, vocabTest, phaseStreaks, checkedToday };
 }
 
 export async function getPatternQueue(): Promise<{

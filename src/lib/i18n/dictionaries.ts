@@ -233,8 +233,6 @@ export interface Dictionary {
     learning: string;
     notStarted: string;
     streakDays: (n: number) => string;
-    activityLast30: string;
-    reviewsPerDay: string;
     sayItFirst: string;
     showPattern: string;
     replayAudio: string;
@@ -296,6 +294,18 @@ export interface Dictionary {
     roundStreakNow: (n: number) => string;
     roundTotalDays: (n: number) => string;
     roundDoneToday: string;
+    overviewStreakLabel: string;
+    overviewStart: string;
+    overviewResume: string;
+    overviewFinished: string;
+    calendarPrev: string;
+    calendarNext: string;
+    calendarStudied: string;
+    /** Monday first. */
+    weekdaysShort: string[];
+    vocabTestKnown: (known: number, total: number) => string;
+    vocabTestContinue: string;
+    vocabTestStart: string;
   };
 }
 
@@ -543,8 +553,6 @@ export const en: Dictionary = {
     learning: "Learning",
     notStarted: "Not started",
     streakDays: (n: number) => `${n} day streak`,
-    activityLast30: "Last 30 days",
-    reviewsPerDay: "Reviews per day",
     sayItFirst: "Say it in English, then tap to check",
     showPattern: "Show pattern",
     replayAudio: "Play again",
@@ -606,6 +614,18 @@ export const en: Dictionary = {
     roundStreakNow: (n: number) => `${n}-day streak`,
     roundTotalDays: (n: number) => `${n} days completed in total`,
     roundDoneToday: "You're done for today. See you tomorrow!",
+    overviewStreakLabel: "day streak",
+    overviewStart: "Start today's round",
+    overviewResume: "Continue today's round",
+    overviewFinished: "Done for today",
+    calendarPrev: "Previous month",
+    calendarNext: "Next month",
+    calendarStudied: "completed",
+    weekdaysShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    vocabTestKnown: (known: number, total: number) =>
+      `About ${known.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} words known`,
+    vocabTestContinue: "Keep testing",
+    vocabTestStart: "Test how many words you know",
   },
 };
 
@@ -851,8 +871,6 @@ export const th: Dictionary = {
     learning: "กำลังเรียนรู้",
     notStarted: "ยังไม่เริ่ม",
     streakDays: (n: number) => `ทำต่อเนื่อง ${n} วัน`,
-    activityLast30: "30 วันที่ผ่านมา",
-    reviewsPerDay: "จำนวนที่ทบทวนต่อวัน",
     sayItFirst: "พูดเป็นภาษาอังกฤษก่อน แล้วแตะเพื่อเฉลย",
     showPattern: "ดูโครง",
     replayAudio: "ฟังอีกครั้ง",
@@ -914,5 +932,17 @@ export const th: Dictionary = {
     roundStreakNow: (n: number) => `${n} วันต่อเนื่อง`,
     roundTotalDays: (n: number) => `เรียนจบทั้งหมด ${n} วัน`,
     roundDoneToday: "วันนี้เรียนจบแล้ว พรุ่งนี้กลับมาเล่นต่อนะ",
+    overviewStreakLabel: "วันต่อเนื่อง",
+    overviewStart: "เริ่มรอบวันนี้",
+    overviewResume: "เล่นต่อ",
+    overviewFinished: "วันนี้เรียนจบแล้ว",
+    calendarPrev: "เดือนก่อน",
+    calendarNext: "เดือนถัดไป",
+    calendarStudied: "เรียนจบ",
+    weekdaysShort: ["จ", "อ", "พ", "พฤ", "ศ", "ส", "อา"],
+    vocabTestKnown: (known: number, total: number) =>
+      `รู้แล้วประมาณ ${known.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} คำ`,
+    vocabTestContinue: "ทดสอบต่อ",
+    vocabTestStart: "ทดสอบว่ารู้กี่คำ",
   },
 };

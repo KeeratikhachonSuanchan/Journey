@@ -1,20 +1,27 @@
 export const dynamic = "force-dynamic";
 
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { getEnglishOverview } from "./actions";
 import { SectionNav } from "./section-nav";
-import { ActivityChart } from "./activity-chart";
+import { StudyCalendar } from "./study-calendar";
 import { RoadmapSection } from "./roadmap-section";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getLocale } from "@/lib/i18n/server";
 import { getDictionary } from "@/lib/i18n";
 
-export default async function EnglishPage() {
+export default async function EnglishPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ month?: string | string[] }>;
+}) {
   const locale = await getLocale();
   const dict = getDictionary(locale);
   const t = dict.english;
-  const { progress, streak, phaseStreaks, checkedToday, activity } = await getEnglishOverview();
+  const { month } = await searchParams;
+  const { progress, streak, totalDays, todayStatus, calendar, vocabTest, phaseStreaks, checkedToday } =
+    await getEnglishOverview(typeof month === "string" ? month : undefined);
 
   const statPct = (n: number) => (progress.total > 0 ? Math.round((n / progress.total) * 100) : 0);
   const stats = [
@@ -22,6 +29,7 @@ export default async function EnglishPage() {
     { label: t.learning, value: progress.learning },
     { label: t.notStarted, value: progress.notStarted },
   ];
+  const roundLabel = { none: t.overviewStart, started: t.overviewResume, finished: t.overviewFinished }[todayStatus];
 
   return (
     <div className="space-y-6">
@@ -30,27 +38,35 @@ export default async function EnglishPage() {
         <SectionNav active="overview" t={t} />
       </div>
 
-      {/* Hero: the one number that matters right now */}
+      {/* Hero: the streak, the days completed, and today's round */}
       <Card className="border-primary/25 bg-primary/5">
-        <CardContent className="flex items-center justify-between gap-4 py-5">
-          {progress.due === 0 ? (
-            <div>
-              <p className="text-lg font-semibold">{t.allCaughtUp}</p>
-              <p className="text-sm text-muted-foreground">{t.allCaughtUpSub}</p>
-            </div>
-          ) : (
-            <div className="flex items-baseline gap-3">
-              <span className="text-4xl font-semibold font-mono tabular-nums text-primary">
-                {progress.due}
-              </span>
-              <span className="text-sm text-muted-foreground">{t.heroDueSub}</span>
-            </div>
-          )}
+        <CardContent className="flex flex-wrap items-center justify-between gap-4 py-5">
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <span className="text-4xl font-semibold font-mono tabular-nums text-primary">{streak}</span>
+            <span className="text-sm font-medium">{t.overviewStreakLabel}</span>
+            <span className="text-sm text-muted-foreground">· {t.roundTotalDays(totalDays)}</span>
+          </div>
           <Link href="/english/review">
-            <Button size="sm">{t.startReview}</Button>
+            <Button className="h-11 px-4" variant={todayStatus === "finished" ? "outline" : "default"}>
+              {roundLabel}
+            </Button>
           </Link>
         </CardContent>
       </Card>
+
+      <StudyCalendar calendar={calendar} locale={locale} t={t} />
+
+      {/* How many list words are known, from the vocabulary test */}
+      <Link
+        href="/english/test"
+        className="flex min-h-11 items-center justify-between gap-3 rounded-xl border px-4 py-2 text-sm hover:bg-muted"
+      >
+        <span>{vocabTest.estimate ? t.vocabTestKnown(vocabTest.estimate.known, vocabTest.total) : t.vocabTestStart}</span>
+        <span className="flex shrink-0 items-center gap-1 text-primary">
+          {vocabTest.estimate && t.vocabTestContinue}
+          <ChevronRight className="size-4" />
+        </span>
+      </Link>
 
       {/* Progress */}
       <section>
@@ -77,12 +93,7 @@ export default async function EnglishPage() {
             </Card>
           ))}
         </div>
-        {streak > 0 && (
-          <p className="mt-2 text-xs font-mono tabular-nums text-primary">{t.streakDays(streak)}</p>
-        )}
       </section>
-
-      <ActivityChart activity={activity} />
 
       <RoadmapSection checkedToday={checkedToday} phaseStreaks={phaseStreaks} />
     </div>
