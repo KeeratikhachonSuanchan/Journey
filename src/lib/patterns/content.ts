@@ -27,10 +27,15 @@ export type PatternSentence = Pattern["sentences"][number];
 
 const BLANK = "___";
 
-/** Whole-word, case-insensitive, allowing a plural s/es. */
-function containsWord(text: string, word: string): boolean {
+/** Matches `word` as a whole word, case-insensitive, allowing a plural s/es. */
+export function wordRegex(word: string, flags = "i"): RegExp {
   const escaped = word.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?<![A-Za-z])${escaped}(e?s)?(?![A-Za-z])`, "i").test(text);
+  return new RegExp(`(?<![A-Za-z])${escaped}(e?s)?(?![A-Za-z])`, flags);
+}
+
+/** Whole-word, case-insensitive, allowing a plural s/es. */
+export function containsWord(text: string, word: string): boolean {
+  return wordRegex(word).test(text);
 }
 
 /** Returns human-readable problems; an empty array means the content is valid. */
@@ -81,14 +86,21 @@ export function validatePatterns(
         if (filled !== s.en) errors.push(`${s.id}: "${s.en}" is not the frame filled with its slots`);
       }
 
+      // A tagged word may be anywhere in the sentence, frame included, but at
+      // least one of them must be in a slot: that is what the pattern practises.
+      let known = 0;
+      let inSlot = 0;
       for (const cardId of s.vocabCardIds) {
         const word = words.get(cardId);
         if (word === undefined) {
           if (!written.has(pattern.id)) errors.push(`${s.id}: unknown vocabulary id ${cardId}`);
-        } else if (!s.slots.some((slot) => containsWord(slot, word))) {
-          errors.push(`${s.id}: "${word}" is not in any slot`);
+          continue;
         }
+        known++;
+        if (!containsWord(s.en, word)) errors.push(`${s.id}: "${word}" is not in the sentence`);
+        if (s.slots.some((slot) => containsWord(slot, word))) inSlot++;
       }
+      if (known > 0 && inSlot === 0) errors.push(`${s.id}: no tagged word is in a slot`);
     });
   }
 

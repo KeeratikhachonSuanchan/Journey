@@ -172,7 +172,8 @@
           "the weekend"
         ],
         "vocabCardIds": [
-          "c0103"
+          "c0103",
+          "c004"
         ],
         "scene": {
           "background": "hotel",
@@ -211,7 +212,8 @@
           "lunch"
         ],
         "vocabCardIds": [
-          "c0115"
+          "c0115",
+          "c008"
         ],
         "scene": {
           "background": "restaurant",
@@ -346,7 +348,8 @@
           "ordinary"
         ],
         "vocabCardIds": [
-          "u024"
+          "u024",
+          "c0347"
         ],
         "scene": {
           "background": "hotel",
@@ -874,7 +877,8 @@
         ],
         "vocabCardIds": [
           "c0643",
-          "c0644"
+          "c0644",
+          "u051"
         ],
         "scene": {
           "background": "airport",
@@ -908,7 +912,8 @@
         ],
         "vocabCardIds": [
           "u003",
-          "c2223"
+          "c2223",
+          "u051"
         ],
         "scene": {
           "background": "restaurant",
@@ -941,7 +946,9 @@
           "autumn"
         ],
         "vocabCardIds": [
-          "u002"
+          "u002",
+          "u051",
+          "c0326"
         ],
         "scene": {
           "background": "street",
@@ -970,7 +977,8 @@
         ],
         "vocabCardIds": [
           "c0651",
-          "c0652"
+          "c0652",
+          "u051"
         ],
         "scene": {
           "background": "hotel",
@@ -1004,7 +1012,8 @@
         "vocabCardIds": [
           "u061",
           "c0771",
-          "c0772"
+          "c0772",
+          "u051"
         ],
         "scene": {
           "background": "shop",
@@ -1038,7 +1047,9 @@
           "the countryside"
         ],
         "vocabCardIds": [
-          "u032"
+          "u032",
+          "u051",
+          "c0365"
         ],
         "scene": {
           "background": "street",
@@ -1293,7 +1304,8 @@
         ],
         "vocabCardIds": [
           "u048",
-          "c040"
+          "c040",
+          "c0256"
         ],
         "scene": {
           "background": "office",
@@ -1327,7 +1339,8 @@
         ],
         "vocabCardIds": [
           "c0590",
-          "c0631"
+          "c0631",
+          "c0256"
         ],
         "scene": {
           "background": "restaurant",
@@ -1361,7 +1374,8 @@
         ],
         "vocabCardIds": [
           "c0591",
-          "c039"
+          "c039",
+          "c0256"
         ],
         "scene": {
           "background": "office",
@@ -1394,7 +1408,9 @@
           "trip"
         ],
         "vocabCardIds": [
-          "u048"
+          "u048",
+          "c0256",
+          "c0354"
         ],
         "scene": {
           "background": "home",
@@ -1428,7 +1444,8 @@
         ],
         "vocabCardIds": [
           "c0591",
-          "c041"
+          "c041",
+          "c0256"
         ],
         "scene": {
           "background": "meeting-room",
@@ -1468,7 +1485,8 @@
           "itinerary"
         ],
         "vocabCardIds": [
-          "c0649"
+          "c0649",
+          "c0256"
         ],
         "scene": {
           "background": "airport",
@@ -2140,7 +2158,9 @@
           "valley"
         ],
         "vocabCardIds": [
-          "u035"
+          "u035",
+          "u033",
+          "c004"
         ],
         "scene": {
           "background": "street",
@@ -2179,7 +2199,9 @@
           "palace"
         ],
         "vocabCardIds": [
-          "u028"
+          "u028",
+          "u033",
+          "c004"
         ],
         "scene": {
           "background": "street",
@@ -2217,7 +2239,9 @@
           "capital"
         ],
         "vocabCardIds": [
-          "u032"
+          "u032",
+          "u033",
+          "c004"
         ],
         "scene": {
           "background": "street",
@@ -2249,7 +2273,10 @@
           "ancient temple"
         ],
         "vocabCardIds": [
-          "u031"
+          "u031",
+          "u033",
+          "c0544",
+          "c004"
         ],
         "scene": {
           "background": "street",
@@ -2281,7 +2308,9 @@
           "vineyard"
         ],
         "vocabCardIds": [
-          "c1589"
+          "c1589",
+          "u033",
+          "c004"
         ],
         "scene": {
           "background": "street",
@@ -2313,7 +2342,9 @@
           "national park"
         ],
         "vocabCardIds": [
-          "c0913"
+          "c0913",
+          "u033",
+          "c004"
         ],
         "scene": {
           "background": "street",
@@ -2756,7 +2787,8 @@
           "hiking trip"
         ],
         "vocabCardIds": [
-          "c0901"
+          "c0901",
+          "c0354"
         ],
         "scene": {
           "background": "street",
@@ -2796,7 +2828,9 @@
           "a window seat"
         ],
         "vocabCardIds": [
-          "c0643"
+          "c0643",
+          "u051",
+          "u006"
         ],
         "scene": {
           "background": "airport",
@@ -2828,7 +2862,9 @@
           "an aisle seat"
         ],
         "vocabCardIds": [
-          "c0644"
+          "c0644",
+          "u051",
+          "u006"
         ],
         "scene": {
           "background": "airport",
@@ -2860,7 +2896,9 @@
           "a vegetarian meal"
         ],
         "vocabCardIds": [
-          "c1226"
+          "c1226",
+          "u051",
+          "u006"
         ],
         "scene": {
           "background": "restaurant",
@@ -2893,7 +2931,9 @@
           "a refund"
         ],
         "vocabCardIds": [
-          "c0688"
+          "c0688",
+          "u051",
+          "u006"
         ],
         "scene": {
           "background": "shop",
@@ -2925,7 +2965,10 @@
           "a traditional breakfast"
         ],
         "vocabCardIds": [
-          "u003"
+          "u003",
+          "u051",
+          "c007",
+          "u006"
         ],
         "scene": {
           "background": "hotel",
@@ -2963,7 +3006,9 @@
           "a virtual meeting"
         ],
         "vocabCardIds": [
-          "c2066"
+          "c2066",
+          "u051",
+          "u006"
         ],
         "scene": {
           "background": "home",
@@ -3005,7 +3050,9 @@
         ],
         "vocabCardIds": [
           "c0604",
-          "c046"
+          "c046",
+          "c0255",
+          "c0593"
         ],
         "scene": {
           "background": "office",
@@ -3040,7 +3087,9 @@
         ],
         "vocabCardIds": [
           "c0589",
-          "c0631"
+          "c0631",
+          "c0255",
+          "c0593"
         ],
         "scene": {
           "background": "hotel",
@@ -3074,7 +3123,9 @@
         ],
         "vocabCardIds": [
           "u048",
-          "c040"
+          "c040",
+          "c0255",
+          "c0593"
         ],
         "scene": {
           "background": "meeting-room",
@@ -3108,7 +3159,9 @@
         ],
         "vocabCardIds": [
           "c0601",
-          "c050"
+          "c050",
+          "c0255",
+          "c0593"
         ],
         "scene": {
           "background": "office",
@@ -3142,7 +3195,9 @@
         ],
         "vocabCardIds": [
           "c0590",
-          "c0700"
+          "c0700",
+          "c0255",
+          "c0593"
         ],
         "scene": {
           "background": "home",
@@ -3175,7 +3230,9 @@
           "forecast"
         ],
         "vocabCardIds": [
-          "c0748"
+          "c0748",
+          "c0255",
+          "c0593"
         ],
         "scene": {
           "background": "home",
@@ -3215,7 +3272,8 @@
           "confidence"
         ],
         "vocabCardIds": [
-          "u010"
+          "u010",
+          "u019"
         ],
         "scene": {
           "background": "meeting-room",
@@ -3248,7 +3306,8 @@
           "teamwork"
         ],
         "vocabCardIds": [
-          "c0843"
+          "c0843",
+          "u019"
         ],
         "scene": {
           "background": "office",
@@ -3287,7 +3346,8 @@
           "creativity"
         ],
         "vocabCardIds": [
-          "c2008"
+          "c2008",
+          "u019"
         ],
         "scene": {
           "background": "office",
@@ -3319,7 +3379,8 @@
           "discipline"
         ],
         "vocabCardIds": [
-          "c0957"
+          "c0957",
+          "u019"
         ],
         "scene": {
           "background": "home",
@@ -3352,7 +3413,8 @@
           "attitude"
         ],
         "vocabCardIds": [
-          "c0953"
+          "c0953",
+          "u019"
         ],
         "scene": {
           "background": "cafe",
@@ -3385,7 +3447,8 @@
           "resilience"
         ],
         "vocabCardIds": [
-          "c0956"
+          "c0956",
+          "u019"
         ],
         "scene": {
           "background": "street",
@@ -3425,7 +3488,8 @@
           "palace"
         ],
         "vocabCardIds": [
-          "u028"
+          "u028",
+          "u044"
         ],
         "scene": {
           "background": "street",
@@ -3457,7 +3521,9 @@
           "ancient temple"
         ],
         "vocabCardIds": [
-          "u031"
+          "u031",
+          "u044",
+          "c0544"
         ],
         "scene": {
           "background": "street",
@@ -3489,7 +3555,8 @@
           "valley"
         ],
         "vocabCardIds": [
-          "u035"
+          "u035",
+          "u044"
         ],
         "scene": {
           "background": "street",
@@ -3521,7 +3588,8 @@
           "statue"
         ],
         "vocabCardIds": [
-          "u034"
+          "u034",
+          "u044"
         ],
         "scene": {
           "background": "street",
@@ -3554,7 +3622,8 @@
           "capital"
         ],
         "vocabCardIds": [
-          "u032"
+          "u032",
+          "u044"
         ],
         "scene": {
           "background": "airport",
@@ -3586,7 +3655,8 @@
           "glacier"
         ],
         "vocabCardIds": [
-          "c1587"
+          "c1587",
+          "u044"
         ],
         "scene": {
           "background": "street",
@@ -3693,7 +3763,8 @@
           "try an alternative route"
         ],
         "vocabCardIds": [
-          "u005"
+          "u005",
+          "c0302"
         ],
         "scene": {
           "background": "street",
@@ -3726,7 +3797,8 @@
         ],
         "vocabCardIds": [
           "u003",
-          "c1217"
+          "c1217",
+          "c0192"
         ],
         "scene": {
           "background": "restaurant",
@@ -3834,7 +3906,8 @@
           "rude"
         ],
         "vocabCardIds": [
-          "c2238"
+          "c2238",
+          "c0256"
         ],
         "scene": {
           "background": "cafe",
@@ -3867,7 +3940,8 @@
           "impatient"
         ],
         "vocabCardIds": [
-          "c0778"
+          "c0778",
+          "c0256"
         ],
         "scene": {
           "background": "shop",
@@ -3900,7 +3974,8 @@
           "careless"
         ],
         "vocabCardIds": [
-          "c032"
+          "c032",
+          "c0256"
         ],
         "scene": {
           "background": "office",
@@ -3932,7 +4007,8 @@
           "blunt"
         ],
         "vocabCardIds": [
-          "c1489"
+          "c1489",
+          "c0256"
         ],
         "scene": {
           "background": "meeting-room",
@@ -3965,7 +4041,8 @@
           "disrespectful"
         ],
         "vocabCardIds": [
-          "c2242"
+          "c2242",
+          "c0256"
         ],
         "scene": {
           "background": "home",
@@ -3998,7 +4075,8 @@
           "judgmental"
         ],
         "vocabCardIds": [
-          "c2247"
+          "c2247",
+          "c0256"
         ],
         "scene": {
           "background": "restaurant",
@@ -4039,7 +4117,8 @@
           "boarding pass"
         ],
         "vocabCardIds": [
-          "c0635"
+          "c0635",
+          "u015"
         ],
         "scene": {
           "background": "airport",
@@ -4071,7 +4150,9 @@
           "gym clothes"
         ],
         "vocabCardIds": [
-          "u061"
+          "u061",
+          "u015",
+          "c0499"
         ],
         "scene": {
           "background": "home",
@@ -4103,7 +4184,9 @@
           "portable charger"
         ],
         "vocabCardIds": [
-          "u049"
+          "u049",
+          "u015",
+          "c0385"
         ],
         "scene": {
           "background": "cafe",
@@ -4136,7 +4219,8 @@
           "medicine"
         ],
         "vocabCardIds": [
-          "c016"
+          "c016",
+          "u015"
         ],
         "scene": {
           "background": "hotel",
@@ -4168,7 +4252,8 @@
           "PIN"
         ],
         "vocabCardIds": [
-          "c0855"
+          "c0855",
+          "u015"
         ],
         "scene": {
           "background": "shop",
@@ -4200,7 +4285,8 @@
           "driver's license"
         ],
         "vocabCardIds": [
-          "c0861"
+          "c0861",
+          "u015"
         ],
         "scene": {
           "background": "street",
@@ -4241,7 +4327,8 @@
           "Friday"
         ],
         "vocabCardIds": [
-          "c046"
+          "c046",
+          "c0293"
         ],
         "scene": {
           "background": "office",
@@ -4280,7 +4367,8 @@
           "Monday"
         ],
         "vocabCardIds": [
-          "c0830"
+          "c0830",
+          "c0293"
         ],
         "scene": {
           "background": "meeting-room",
@@ -4320,7 +4408,9 @@
           "tomorrow"
         ],
         "vocabCardIds": [
-          "c0696"
+          "c0696",
+          "c0293",
+          "c0329"
         ],
         "scene": {
           "background": "office",
@@ -4359,7 +4449,8 @@
           "10 am"
         ],
         "vocabCardIds": [
-          "c0821"
+          "c0821",
+          "c0293"
         ],
         "scene": {
           "background": "meeting-room",
@@ -4398,7 +4489,8 @@
           "Wednesday"
         ],
         "vocabCardIds": [
-          "c050"
+          "c050",
+          "c0293"
         ],
         "scene": {
           "background": "office",
@@ -4443,7 +4535,8 @@
           "lunchtime"
         ],
         "vocabCardIds": [
-          "c0822"
+          "c0822",
+          "c0293"
         ],
         "scene": {
           "background": "meeting-room",
@@ -4489,7 +4582,8 @@
           "gate"
         ],
         "vocabCardIds": [
-          "c0636"
+          "c0636",
+          "c0257"
         ],
         "scene": {
           "background": "airport",
@@ -4528,7 +4622,8 @@
           "hostel"
         ],
         "vocabCardIds": [
-          "c0651"
+          "c0651",
+          "c0257"
         ],
         "scene": {
           "background": "street",
@@ -4565,7 +4660,8 @@
           "palace"
         ],
         "vocabCardIds": [
-          "u028"
+          "u028",
+          "c0257"
         ],
         "scene": {
           "background": "street",
@@ -4603,7 +4699,8 @@
           "ferry"
         ],
         "vocabCardIds": [
-          "c1586"
+          "c1586",
+          "c0257"
         ],
         "scene": {
           "background": "street",
@@ -4635,7 +4732,8 @@
           "national park"
         ],
         "vocabCardIds": [
-          "c0913"
+          "c0913",
+          "c0257"
         ],
         "scene": {
           "background": "street",
@@ -4672,7 +4770,8 @@
           "statue"
         ],
         "vocabCardIds": [
-          "u034"
+          "u034",
+          "c0257"
         ],
         "scene": {
           "background": "street",
@@ -4713,7 +4812,8 @@
           "festival"
         ],
         "vocabCardIds": [
-          "c0752"
+          "c0752",
+          "c004"
         ],
         "scene": {
           "background": "street",
@@ -4752,7 +4852,8 @@
           "concert"
         ],
         "vocabCardIds": [
-          "c0751"
+          "c0751",
+          "c004"
         ],
         "scene": {
           "background": "cafe",
@@ -4791,7 +4892,8 @@
           "exhibition"
         ],
         "vocabCardIds": [
-          "c0753"
+          "c0753",
+          "c004"
         ],
         "scene": {
           "background": "street",
@@ -4823,7 +4925,8 @@
           "barbecue"
         ],
         "vocabCardIds": [
-          "c1581"
+          "c1581",
+          "c004"
         ],
         "scene": {
           "background": "home",
@@ -4860,7 +4963,8 @@
           "rugby"
         ],
         "vocabCardIds": [
-          "c1576"
+          "c1576",
+          "c004"
         ],
         "scene": {
           "background": "street",
@@ -4899,7 +5003,8 @@
           "workshop"
         ],
         "vocabCardIds": [
-          "c1043"
+          "c1043",
+          "c004"
         ],
         "scene": {
           "background": "office",
@@ -4939,7 +5044,8 @@
           "report"
         ],
         "vocabCardIds": [
-          "c046"
+          "c046",
+          "c0828"
         ],
         "scene": {
           "background": "office",
@@ -4972,7 +5078,8 @@
           "proposal"
         ],
         "vocabCardIds": [
-          "c0830"
+          "c0830",
+          "c0828"
         ],
         "scene": {
           "background": "meeting-room",
@@ -5005,7 +5112,8 @@
           "draft"
         ],
         "vocabCardIds": [
-          "c0831"
+          "c0831",
+          "c0828"
         ],
         "scene": {
           "background": "office",
@@ -5037,7 +5145,8 @@
           "slide deck"
         ],
         "vocabCardIds": [
-          "c1542"
+          "c1542",
+          "c0828"
         ],
         "scene": {
           "background": "meeting-room",
@@ -5070,7 +5179,8 @@
           "cover letter"
         ],
         "vocabCardIds": [
-          "c1508"
+          "c1508",
+          "c0828"
         ],
         "scene": {
           "background": "cafe",
@@ -5108,7 +5218,8 @@
           "recipe"
         ],
         "vocabCardIds": [
-          "c0717"
+          "c0717",
+          "c0828"
         ],
         "scene": {
           "background": "home",
@@ -5154,7 +5265,8 @@
           "scenery"
         ],
         "vocabCardIds": [
-          "u041"
+          "u041",
+          "u055"
         ],
         "scene": {
           "background": "street",
@@ -5187,7 +5299,8 @@
           "valley"
         ],
         "vocabCardIds": [
-          "u035"
+          "u035",
+          "u055"
         ],
         "scene": {
           "background": "street",
@@ -5219,7 +5332,8 @@
           "glacier"
         ],
         "vocabCardIds": [
-          "c1587"
+          "c1587",
+          "u055"
         ],
         "scene": {
           "background": "street",
@@ -5257,7 +5371,8 @@
           "fjord"
         ],
         "vocabCardIds": [
-          "c1588"
+          "c1588",
+          "u055"
         ],
         "scene": {
           "background": "street",
@@ -5290,7 +5405,8 @@
           "skyline"
         ],
         "vocabCardIds": [
-          "c1952"
+          "c1952",
+          "u055"
         ],
         "scene": {
           "background": "street",
@@ -5323,7 +5439,8 @@
           "palace"
         ],
         "vocabCardIds": [
-          "u028"
+          "u028",
+          "u055"
         ],
         "scene": {
           "background": "street",
@@ -5404,7 +5521,9 @@
           "tomorrow morning"
         ],
         "vocabCardIds": [
-          "c041"
+          "c041",
+          "c0329",
+          "c005"
         ],
         "scene": {
           "background": "office",
@@ -5609,7 +5728,8 @@
           "a window seat"
         ],
         "vocabCardIds": [
-          "c0643"
+          "c0643",
+          "c0255"
         ],
         "scene": {
           "background": "airport",
@@ -5641,7 +5761,8 @@
           "an aisle seat"
         ],
         "vocabCardIds": [
-          "c0644"
+          "c0644",
+          "c0255"
         ],
         "scene": {
           "background": "airport",
@@ -5674,7 +5795,8 @@
           "a refund"
         ],
         "vocabCardIds": [
-          "c0688"
+          "c0688",
+          "c0255"
         ],
         "scene": {
           "background": "shop",
@@ -5712,7 +5834,8 @@
           "a vegetarian meal"
         ],
         "vocabCardIds": [
-          "c1226"
+          "c1226",
+          "c0255"
         ],
         "scene": {
           "background": "restaurant",
@@ -5744,7 +5867,9 @@
           "a late check-out"
         ],
         "vocabCardIds": [
-          "c0634"
+          "c0634",
+          "c0337",
+          "c0255"
         ],
         "scene": {
           "background": "hotel",
@@ -5782,7 +5907,8 @@
           "a gift card"
         ],
         "vocabCardIds": [
-          "c1261"
+          "c1261",
+          "c0255"
         ],
         "scene": {
           "background": "shop",
@@ -5822,7 +5948,8 @@
           "hiking"
         ],
         "vocabCardIds": [
-          "c0901"
+          "c0901",
+          "c092"
         ],
         "scene": {
           "background": "street",
@@ -5854,7 +5981,8 @@
           "meditation"
         ],
         "vocabCardIds": [
-          "c1360"
+          "c1360",
+          "c092"
         ],
         "scene": {
           "background": "home",
@@ -5882,7 +6010,8 @@
           "the guitar"
         ],
         "vocabCardIds": [
-          "c0755"
+          "c0755",
+          "c092"
         ],
         "scene": {
           "background": "home",
@@ -5914,7 +6043,9 @@
           "cooking traditional Thai food"
         ],
         "vocabCardIds": [
-          "u003"
+          "u003",
+          "c092",
+          "c0507"
         ],
         "scene": {
           "background": "home",
@@ -5946,7 +6077,8 @@
           "a Maori language course"
         ],
         "vocabCardIds": [
-          "c1579"
+          "c1579",
+          "c092"
         ],
         "scene": {
           "background": "meeting-room",
@@ -5978,7 +6110,8 @@
           "volunteer work"
         ],
         "vocabCardIds": [
-          "c0996"
+          "c0996",
+          "c092"
         ],
         "scene": {
           "background": "street",
@@ -6084,7 +6217,8 @@
           "ask my colleague"
         ],
         "vocabCardIds": [
-          "u018"
+          "u018",
+          "c0314"
         ],
         "scene": {
           "background": "office",
@@ -6150,7 +6284,8 @@
           "find out the price"
         ],
         "vocabCardIds": [
-          "c0817"
+          "c0817",
+          "c0216"
         ],
         "scene": {
           "background": "shop",
@@ -6224,7 +6359,9 @@
           "storm"
         ],
         "vocabCardIds": [
-          "c0741"
+          "c0741",
+          "c0285",
+          "c0928"
         ],
         "scene": {
           "background": "home",
@@ -6258,7 +6395,10 @@
         ],
         "vocabCardIds": [
           "u048",
-          "c0748"
+          "c0748",
+          "c0354",
+          "c0928",
+          "c003"
         ],
         "scene": {
           "background": "home",
@@ -6291,7 +6431,9 @@
           "rush hour"
         ],
         "vocabCardIds": [
-          "c0875"
+          "c0875",
+          "c0348",
+          "c0928"
         ],
         "scene": {
           "background": "street",
@@ -6326,7 +6468,9 @@
         ],
         "vocabCardIds": [
           "u035",
-          "u037"
+          "u037",
+          "c0417",
+          "c0928"
         ],
         "scene": {
           "background": "street",
@@ -6360,7 +6504,8 @@
         ],
         "vocabCardIds": [
           "c0649",
-          "c0744"
+          "c0744",
+          "c0928"
         ],
         "scene": {
           "background": "hotel",
@@ -6395,7 +6540,9 @@
         ],
         "vocabCardIds": [
           "c0651",
-          "c0686"
+          "c0686",
+          "c0285",
+          "c0928"
         ],
         "scene": {
           "background": "hotel",
@@ -6436,7 +6583,9 @@
           "hotel"
         ],
         "vocabCardIds": [
-          "u028"
+          "u028",
+          "c0434",
+          "c0347"
         ],
         "scene": {
           "background": "hotel",
@@ -6470,7 +6619,9 @@
           "station"
         ],
         "vocabCardIds": [
-          "u034"
+          "u034",
+          "c0434",
+          "c0352"
         ],
         "scene": {
           "background": "street",
@@ -6503,7 +6654,8 @@
           "campsite"
         ],
         "vocabCardIds": [
-          "u035"
+          "u035",
+          "c0434"
         ],
         "scene": {
           "background": "street",
@@ -6536,7 +6688,8 @@
           "city centre"
         ],
         "vocabCardIds": [
-          "c0637"
+          "c0637",
+          "c0434"
         ],
         "scene": {
           "background": "airport",
@@ -6570,7 +6723,8 @@
         ],
         "vocabCardIds": [
           "c1587",
-          "c0652"
+          "c0652",
+          "c0434"
         ],
         "scene": {
           "background": "hotel",
@@ -6603,7 +6757,8 @@
           "harbour"
         ],
         "vocabCardIds": [
-          "c1589"
+          "c1589",
+          "c0434"
         ],
         "scene": {
           "background": "street",
@@ -6643,7 +6798,8 @@
           "your birthday"
         ],
         "vocabCardIds": [
-          "c1099"
+          "c1099",
+          "c0412"
         ],
         "scene": {
           "background": "home",
@@ -6676,7 +6832,8 @@
           "Christmas"
         ],
         "vocabCardIds": [
-          "c1101"
+          "c1101",
+          "c0412"
         ],
         "scene": {
           "background": "home",
@@ -6709,7 +6866,8 @@
           "New Year"
         ],
         "vocabCardIds": [
-          "c1100"
+          "c1100",
+          "c0412"
         ],
         "scene": {
           "background": "street",
@@ -6742,7 +6900,8 @@
           "a long weekend"
         ],
         "vocabCardIds": [
-          "c1097"
+          "c1097",
+          "c0412"
         ],
         "scene": {
           "background": "street",
@@ -6775,7 +6934,8 @@
           "public holidays"
         ],
         "vocabCardIds": [
-          "c1096"
+          "c1096",
+          "c0412"
         ],
         "scene": {
           "background": "cafe",
@@ -6808,7 +6968,8 @@
           "your anniversary"
         ],
         "vocabCardIds": [
-          "c1098"
+          "c1098",
+          "c0412"
         ],
         "scene": {
           "background": "restaurant",
@@ -6854,7 +7015,8 @@
           "clarify"
         ],
         "vocabCardIds": [
-          "c0834"
+          "c0834",
+          "c0255"
         ],
         "scene": {
           "background": "meeting-room",
@@ -6887,7 +7049,8 @@
           "describe"
         ],
         "vocabCardIds": [
-          "u057"
+          "u057",
+          "c0255"
         ],
         "scene": {
           "background": "cafe",
@@ -6920,7 +7083,8 @@
           "summarize"
         ],
         "vocabCardIds": [
-          "c0826"
+          "c0826",
+          "c0255"
         ],
         "scene": {
           "background": "meeting-room",
@@ -6952,7 +7116,8 @@
           "forward"
         ],
         "vocabCardIds": [
-          "c0597"
+          "c0597",
+          "c0255"
         ],
         "scene": {
           "background": "office",
@@ -6985,7 +7150,8 @@
           "scan"
         ],
         "vocabCardIds": [
-          "c0600"
+          "c0600",
+          "c0255"
         ],
         "scene": {
           "background": "office",
@@ -7017,7 +7183,8 @@
           "confirm"
         ],
         "vocabCardIds": [
-          "c0589"
+          "c0589",
+          "c0255"
         ],
         "scene": {
           "background": "office",
@@ -7059,7 +7226,9 @@
         ],
         "vocabCardIds": [
           "c0604",
-          "c046"
+          "c046",
+          "c0304",
+          "c0328"
         ],
         "scene": {
           "background": "office",
@@ -7099,7 +7268,9 @@
         ],
         "vocabCardIds": [
           "c0601",
-          "c050"
+          "c050",
+          "c0304",
+          "c0328"
         ],
         "scene": {
           "background": "office",
@@ -7134,7 +7305,9 @@
         ],
         "vocabCardIds": [
           "c0599",
-          "c0821"
+          "c0821",
+          "c0304",
+          "c0328"
         ],
         "scene": {
           "background": "meeting-room",
@@ -7168,7 +7341,9 @@
         ],
         "vocabCardIds": [
           "c0588",
-          "c0686"
+          "c0686",
+          "c0304",
+          "c0328"
         ],
         "scene": {
           "background": "office",
@@ -7207,7 +7382,9 @@
         ],
         "vocabCardIds": [
           "c0589",
-          "c0631"
+          "c0631",
+          "c0304",
+          "c0328"
         ],
         "scene": {
           "background": "hotel",
@@ -7241,7 +7418,9 @@
         ],
         "vocabCardIds": [
           "c0587",
-          "c0830"
+          "c0830",
+          "c0304",
+          "c0328"
         ],
         "scene": {
           "background": "meeting-room",
@@ -7281,7 +7460,8 @@
           "clinic"
         ],
         "vocabCardIds": [
-          "c0713"
+          "c0713",
+          "c0433"
         ],
         "scene": {
           "background": "street",
@@ -7313,7 +7493,8 @@
           "petrol station"
         ],
         "vocabCardIds": [
-          "c0867"
+          "c0867",
+          "c0433"
         ],
         "scene": {
           "background": "street",
@@ -7340,7 +7521,8 @@
           "hostel"
         ],
         "vocabCardIds": [
-          "c0651"
+          "c0651",
+          "c0433"
         ],
         "scene": {
           "background": "street",
@@ -7372,7 +7554,8 @@
           "co-working space"
         ],
         "vocabCardIds": [
-          "c2067"
+          "c2067",
+          "c0433"
         ],
         "scene": {
           "background": "street",
@@ -7404,7 +7587,8 @@
           "palace"
         ],
         "vocabCardIds": [
-          "u028"
+          "u028",
+          "c0433"
         ],
         "scene": {
           "background": "street",
@@ -7437,7 +7621,9 @@
           "duty-free shop"
         ],
         "vocabCardIds": [
-          "c0640"
+          "c0640",
+          "c0213",
+          "c0433"
         ],
         "scene": {
           "background": "airport",
@@ -7680,7 +7866,8 @@
           "project"
         ],
         "vocabCardIds": [
-          "c045"
+          "c045",
+          "c0404"
         ],
         "scene": {
           "background": "office",
@@ -7713,7 +7900,8 @@
           "new system"
         ],
         "vocabCardIds": [
-          "c0458"
+          "c0458",
+          "c0404"
         ],
         "scene": {
           "background": "meeting-room",
@@ -7746,7 +7934,8 @@
           "job position"
         ],
         "vocabCardIds": [
-          "c0392"
+          "c0392",
+          "c0404"
         ],
         "scene": {
           "background": "office",
@@ -7779,7 +7968,8 @@
           "training course"
         ],
         "vocabCardIds": [
-          "c1170"
+          "c1170",
+          "c0404"
         ],
         "scene": {
           "background": "meeting-room",
@@ -7812,7 +8002,8 @@
           "schedule"
         ],
         "vocabCardIds": [
-          "c038"
+          "c038",
+          "c0404"
         ],
         "scene": {
           "background": "office",
@@ -7845,7 +8036,9 @@
           "problem with the server"
         ],
         "vocabCardIds": [
-          "c1410"
+          "c1410",
+          "c0404",
+          "c062"
         ],
         "scene": {
           "background": "office",
@@ -7886,7 +8079,8 @@
           "customer support"
         ],
         "vocabCardIds": [
-          "c048"
+          "c048",
+          "c078"
         ],
         "scene": {
           "background": "office",
@@ -7918,7 +8112,8 @@
           "the monthly report"
         ],
         "vocabCardIds": [
-          "c046"
+          "c046",
+          "c078"
         ],
         "scene": {
           "background": "office",
@@ -7950,7 +8145,9 @@
           "testing the new app"
         ],
         "vocabCardIds": [
-          "c0381"
+          "c0381",
+          "c078",
+          "c0458"
         ],
         "scene": {
           "background": "office",
@@ -7982,7 +8179,8 @@
           "our team's budget"
         ],
         "vocabCardIds": [
-          "c0686"
+          "c0686",
+          "c078"
         ],
         "scene": {
           "background": "meeting-room",
@@ -8014,7 +8212,9 @@
           "training new staff"
         ],
         "vocabCardIds": [
-          "c1170"
+          "c1170",
+          "c078",
+          "c0458"
         ],
         "scene": {
           "background": "meeting-room",
@@ -8048,7 +8248,9 @@
           "the company website"
         ],
         "vocabCardIds": [
-          "c0382"
+          "c0382",
+          "c078",
+          "c0394"
         ],
         "scene": {
           "background": "office",
@@ -8088,7 +8290,8 @@
           "left early today"
         ],
         "vocabCardIds": [
-          "c0328"
+          "c0328",
+          "c0336"
         ],
         "scene": {
           "background": "office",
@@ -8248,7 +8451,8 @@
           "took a short break"
         ],
         "vocabCardIds": [
-          "c0401"
+          "c0401",
+          "c0463"
         ],
         "scene": {
           "background": "office",
@@ -8522,7 +8726,8 @@
           "new laptop"
         ],
         "vocabCardIds": [
-          "c0372"
+          "c0372",
+          "c0458"
         ],
         "scene": {
           "background": "office",
@@ -8549,7 +8754,8 @@
           "email account"
         ],
         "vocabCardIds": [
-          "c0846"
+          "c0846",
+          "c0377"
         ],
         "scene": {
           "background": "office",
@@ -8581,7 +8787,8 @@
           "credit card"
         ],
         "vocabCardIds": [
-          "c1773"
+          "c1773",
+          "c0222"
         ],
         "scene": {
           "background": "shop",
@@ -8693,7 +8900,8 @@
           "extend the deadline"
         ],
         "vocabCardIds": [
-          "c044"
+          "c044",
+          "c2873"
         ],
         "scene": {
           "background": "office",
@@ -8726,7 +8934,9 @@
           "work from home tomorrow"
         ],
         "vocabCardIds": [
-          "c2070"
+          "c2070",
+          "c2873",
+          "c0329"
         ],
         "scene": {
           "background": "home",
@@ -8758,7 +8968,8 @@
           "get a refund"
         ],
         "vocabCardIds": [
-          "c0688"
+          "c0688",
+          "c2873"
         ],
         "scene": {
           "background": "shop",
@@ -8791,7 +9002,9 @@
           "rebook my flight"
         ],
         "vocabCardIds": [
-          "c1828"
+          "c1828",
+          "c2873",
+          "c0353"
         ],
         "scene": {
           "background": "airport",
@@ -8829,7 +9042,8 @@
           "check in early"
         ],
         "vocabCardIds": [
-          "c0336"
+          "c0336",
+          "c2873"
         ],
         "scene": {
           "background": "hotel",
@@ -8868,7 +9082,9 @@
           "pay in cash"
         ],
         "vocabCardIds": [
-          "c0221"
+          "c0221",
+          "c2873",
+          "c0297"
         ],
         "scene": {
           "background": "shop",
@@ -8914,7 +9130,8 @@
           "help me with this task"
         ],
         "vocabCardIds": [
-          "c1817"
+          "c1817",
+          "c2872"
         ],
         "scene": {
           "background": "office",
@@ -8947,7 +9164,10 @@
           "send me the file again"
         ],
         "vocabCardIds": [
-          "c1140"
+          "c1140",
+          "c2872",
+          "c0293",
+          "c0413"
         ],
         "scene": {
           "background": "office",
@@ -8979,7 +9199,8 @@
           "give me a hint"
         ],
         "vocabCardIds": [
-          "c1783"
+          "c1783",
+          "c2872"
         ],
         "scene": {
           "background": "cafe",
@@ -9007,7 +9228,9 @@
           "recommend a good restaurant"
         ],
         "vocabCardIds": [
-          "c1795"
+          "c1795",
+          "c2872",
+          "c0190"
         ],
         "scene": {
           "background": "street",
@@ -9045,7 +9268,8 @@
           "show me the dashboard"
         ],
         "vocabCardIds": [
-          "c1696"
+          "c1696",
+          "c2872"
         ],
         "scene": {
           "background": "office",
@@ -9083,7 +9307,8 @@
           "give me a discount"
         ],
         "vocabCardIds": [
-          "c0219"
+          "c0219",
+          "c2872"
         ],
         "scene": {
           "background": "shop",
@@ -9124,7 +9349,8 @@
           "the printer is broken"
         ],
         "vocabCardIds": [
-          "c0386"
+          "c0386",
+          "c062"
         ],
         "scene": {
           "background": "office",
@@ -9156,7 +9382,8 @@
           "we don't have enough time"
         ],
         "vocabCardIds": [
-          "c0521"
+          "c0521",
+          "c062"
         ],
         "scene": {
           "background": "meeting-room",
@@ -9189,7 +9416,8 @@
           "the flight was cancelled"
         ],
         "vocabCardIds": [
-          "c0353"
+          "c0353",
+          "c062"
         ],
         "scene": {
           "background": "airport",
@@ -9227,7 +9455,8 @@
           "my password has expired"
         ],
         "vocabCardIds": [
-          "c0378"
+          "c0378",
+          "c062"
         ],
         "scene": {
           "background": "office",
@@ -9254,7 +9483,9 @@
           "the customer changed the requirements"
         ],
         "vocabCardIds": [
-          "c1031"
+          "c1031",
+          "c062",
+          "c048"
         ],
         "scene": {
           "background": "meeting-room",
@@ -9287,7 +9518,9 @@
           "the price is too high"
         ],
         "vocabCardIds": [
-          "c0216"
+          "c0216",
+          "c062",
+          "c0464"
         ],
         "scene": {
           "background": "shop",
@@ -9328,7 +9561,9 @@
           "on Monday morning"
         ],
         "vocabCardIds": [
-          "c005"
+          "c005",
+          "c2889",
+          "c040"
         ],
         "scene": {
           "background": "office",
@@ -9362,7 +9597,9 @@
           "on campus"
         ],
         "vocabCardIds": [
-          "c2054"
+          "c2054",
+          "c2889",
+          "c040"
         ],
         "scene": {
           "background": "street",
@@ -9395,7 +9632,10 @@
           "in the conference room"
         ],
         "vocabCardIds": [
-          "c1041"
+          "c1041",
+          "c2889",
+          "c040",
+          "c0103"
         ],
         "scene": {
           "background": "meeting-room",
@@ -9428,7 +9668,9 @@
           "after lunch"
         ],
         "vocabCardIds": [
-          "c008"
+          "c008",
+          "c2889",
+          "c040"
         ],
         "scene": {
           "background": "cafe",
@@ -9467,7 +9709,10 @@
           "at the train station"
         ],
         "vocabCardIds": [
-          "c0352"
+          "c0352",
+          "c2889",
+          "c040",
+          "c0350"
         ],
         "scene": {
           "background": "street",
@@ -9500,7 +9745,9 @@
           "next weekend"
         ],
         "vocabCardIds": [
-          "c004"
+          "c004",
+          "c2889",
+          "c040"
         ],
         "scene": {
           "background": "home",
@@ -9583,7 +9830,8 @@
           "the end of the month"
         ],
         "vocabCardIds": [
-          "c0332"
+          "c0332",
+          "c0331"
         ],
         "scene": {
           "background": "office",
@@ -9657,7 +9905,9 @@
           "the start of the new term"
         ],
         "vocabCardIds": [
-          "c2045"
+          "c2045",
+          "c0287",
+          "c0458"
         ],
         "scene": {
           "background": "home",
@@ -9690,7 +9940,8 @@
           "New Year"
         ],
         "vocabCardIds": [
-          "c1101"
+          "c1101",
+          "c1100"
         ],
         "scene": {
           "background": "home",
@@ -9723,7 +9974,9 @@
           "the weekend"
         ],
         "vocabCardIds": [
-          "c0329"
+          "c0329",
+          "c005",
+          "c004"
         ],
         "scene": {
           "background": "office",
@@ -9764,7 +10017,9 @@
           "customer satisfaction"
         ],
         "vocabCardIds": [
-          "c048"
+          "c048",
+          "c0304",
+          "c2449"
         ],
         "scene": {
           "background": "meeting-room",
@@ -9797,7 +10052,9 @@
           "the outcome"
         ],
         "vocabCardIds": [
-          "c1321"
+          "c1321",
+          "c0304",
+          "c2449"
         ],
         "scene": {
           "background": "meeting-room",
@@ -9830,7 +10087,10 @@
           "software quality"
         ],
         "vocabCardIds": [
-          "c1131"
+          "c1131",
+          "c0304",
+          "c2449",
+          "c1028"
         ],
         "scene": {
           "background": "office",
@@ -9863,7 +10123,9 @@
           "a faster turnaround"
         ],
         "vocabCardIds": [
-          "c1323"
+          "c1323",
+          "c0304",
+          "c2449"
         ],
         "scene": {
           "background": "meeting-room",
@@ -9896,7 +10158,9 @@
           "better collaboration"
         ],
         "vocabCardIds": [
-          "c2009"
+          "c2009",
+          "c0304",
+          "c2449"
         ],
         "scene": {
           "background": "office",
@@ -9930,7 +10194,9 @@
           "our marketing plan"
         ],
         "vocabCardIds": [
-          "c0308"
+          "c0308",
+          "c0304",
+          "c2449"
         ],
         "scene": {
           "background": "meeting-room",
@@ -10099,7 +10365,8 @@
           "your thoughtful feedback"
         ],
         "vocabCardIds": [
-          "c2235"
+          "c2235",
+          "c0828"
         ],
         "scene": {
           "background": "office",
@@ -10173,7 +10440,8 @@
           "weather"
         ],
         "vocabCardIds": [
-          "c003"
+          "c003",
+          "c0798"
         ],
         "scene": {
           "background": "street",
@@ -10206,7 +10474,8 @@
           "price"
         ],
         "vocabCardIds": [
-          "c0216"
+          "c0216",
+          "c0798"
         ],
         "scene": {
           "background": "shop",
@@ -10239,7 +10508,8 @@
           "traffic"
         ],
         "vocabCardIds": [
-          "c0420"
+          "c0420",
+          "c0798"
         ],
         "scene": {
           "background": "street",
@@ -10271,7 +10541,9 @@
           "size of the project"
         ],
         "vocabCardIds": [
-          "c045"
+          "c045",
+          "c0798",
+          "c1150"
         ],
         "scene": {
           "background": "meeting-room",
@@ -10304,7 +10576,8 @@
           "season"
         ],
         "vocabCardIds": [
-          "c0324"
+          "c0324",
+          "c0798"
         ],
         "scene": {
           "background": "home",
@@ -10337,7 +10610,8 @@
           "exchange rate"
         ],
         "vocabCardIds": [
-          "c0648"
+          "c0648",
+          "c0798"
         ],
         "scene": {
           "background": "shop",
@@ -10383,7 +10657,8 @@
           "moving to a rural area"
         ],
         "vocabCardIds": [
-          "c1951"
+          "c1951",
+          "c0333"
         ],
         "scene": {
           "background": "home",
@@ -10415,7 +10690,8 @@
           "studying abroad"
         ],
         "vocabCardIds": [
-          "c0366"
+          "c0366",
+          "c0333"
         ],
         "scene": {
           "background": "airport",
@@ -10447,7 +10723,8 @@
           "buying a car"
         ],
         "vocabCardIds": [
-          "c0414"
+          "c0414",
+          "c0333"
         ],
         "scene": {
           "background": "street",
@@ -10485,7 +10762,8 @@
           "changing my career path"
         ],
         "vocabCardIds": [
-          "c1496"
+          "c1496",
+          "c0333"
         ],
         "scene": {
           "background": "office",
@@ -10517,7 +10795,8 @@
           "applying for a scholarship"
         ],
         "vocabCardIds": [
-          "u008"
+          "u008",
+          "c0333"
         ],
         "scene": {
           "background": "cafe",
@@ -10549,7 +10828,9 @@
           "starting a small business"
         ],
         "vocabCardIds": [
-          "c0393"
+          "c0393",
+          "c0457",
+          "c0333"
         ],
         "scene": {
           "background": "shop",
@@ -10589,7 +10870,8 @@
           "an entrepreneur"
         ],
         "vocabCardIds": [
-          "c1902"
+          "c1902",
+          "c0462"
         ],
         "scene": {
           "background": "shop",
@@ -10622,7 +10904,8 @@
           "living in this district"
         ],
         "vocabCardIds": [
-          "c1969"
+          "c1969",
+          "c0462"
         ],
         "scene": {
           "background": "street",
@@ -10655,7 +10938,8 @@
           "practicing meditation"
         ],
         "vocabCardIds": [
-          "c1360"
+          "c1360",
+          "c0462"
         ],
         "scene": {
           "background": "home",
@@ -10683,7 +10967,8 @@
           "waiting at the bus stop"
         ],
         "vocabCardIds": [
-          "c0551"
+          "c0551",
+          "c0462"
         ],
         "scene": {
           "background": "street",
@@ -10721,7 +11006,8 @@
           "playing the guitar"
         ],
         "vocabCardIds": [
-          "c0755"
+          "c0755",
+          "c0462"
         ],
         "scene": {
           "background": "home",
@@ -10749,7 +11035,8 @@
           "using this software"
         ],
         "vocabCardIds": [
-          "c1131"
+          "c1131",
+          "c0462"
         ],
         "scene": {
           "background": "office",
@@ -11110,7 +11397,8 @@
           "customer complaint"
         ],
         "vocabCardIds": [
-          "c1024"
+          "c1024",
+          "c048"
         ],
         "scene": {
           "background": "office",
@@ -11143,7 +11431,8 @@
           "database backup"
         ],
         "vocabCardIds": [
-          "c1409"
+          "c1409",
+          "c0628"
         ],
         "scene": {
           "background": "office",
@@ -11417,7 +11706,8 @@
           "contract"
         ],
         "vocabCardIds": [
-          "c050"
+          "c050",
+          "c0293"
         ],
         "scene": {
           "background": "office",
@@ -11450,7 +11740,8 @@
           "receipt"
         ],
         "vocabCardIds": [
-          "c0220"
+          "c0220",
+          "c0293"
         ],
         "scene": {
           "background": "shop",
@@ -11488,7 +11779,8 @@
           "rental agreement"
         ],
         "vocabCardIds": [
-          "c1347"
+          "c1347",
+          "c0293"
         ],
         "scene": {
           "background": "home",
@@ -11526,7 +11818,9 @@
           "meeting agenda"
         ],
         "vocabCardIds": [
-          "c040"
+          "c040",
+          "c0293",
+          "c0821"
         ],
         "scene": {
           "background": "meeting-room",
@@ -11559,7 +11853,8 @@
           "tax return"
         ],
         "vocabCardIds": [
-          "c1343"
+          "c1343",
+          "c0293"
         ],
         "scene": {
           "background": "office",
@@ -11597,7 +11892,8 @@
           "cover letter"
         ],
         "vocabCardIds": [
-          "c1508"
+          "c1508",
+          "c0293"
         ],
         "scene": {
           "background": "office",
@@ -11637,7 +11933,9 @@
           "review your report"
         ],
         "vocabCardIds": [
-          "c046"
+          "c046",
+          "u014",
+          "c0587"
         ],
         "scene": {
           "background": "office",
@@ -11675,7 +11973,8 @@
           "check my email"
         ],
         "vocabCardIds": [
-          "c0377"
+          "c0377",
+          "u014"
         ],
         "scene": {
           "background": "office",
@@ -11702,7 +12001,9 @@
           "update the roadmap"
         ],
         "vocabCardIds": [
-          "c1811"
+          "c1811",
+          "u014",
+          "c0588"
         ],
         "scene": {
           "background": "meeting-room",
@@ -11735,7 +12036,8 @@
           "test the plugin"
         ],
         "vocabCardIds": [
-          "c1708"
+          "c1708",
+          "u014"
         ],
         "scene": {
           "background": "office",
@@ -11767,7 +12069,8 @@
           "call the landlord"
         ],
         "vocabCardIds": [
-          "c0653"
+          "c0653",
+          "u014"
         ],
         "scene": {
           "background": "home",
@@ -11805,7 +12108,8 @@
           "unpack my suitcase"
         ],
         "vocabCardIds": [
-          "c0344"
+          "c0344",
+          "u014"
         ],
         "scene": {
           "background": "home",
@@ -11845,7 +12149,8 @@
           "very busy"
         ],
         "vocabCardIds": [
-          "c036"
+          "c036",
+          "c0331"
         ],
         "scene": {
           "background": "office",
@@ -11877,7 +12182,8 @@
           "really hectic"
         ],
         "vocabCardIds": [
-          "c2210"
+          "c2210",
+          "c0331"
         ],
         "scene": {
           "background": "office",
@@ -11909,7 +12215,8 @@
           "really chaotic"
         ],
         "vocabCardIds": [
-          "c2211"
+          "c2211",
+          "c0331"
         ],
         "scene": {
           "background": "office",
@@ -11941,7 +12248,8 @@
           "surprisingly quiet"
         ],
         "vocabCardIds": [
-          "c0474"
+          "c0474",
+          "c0331"
         ],
         "scene": {
           "background": "office",
@@ -11968,7 +12276,8 @@
           "very exciting"
         ],
         "vocabCardIds": [
-          "c028"
+          "c028",
+          "c0331"
         ],
         "scene": {
           "background": "meeting-room",
@@ -11995,7 +12304,8 @@
           "truly memorable"
         ],
         "vocabCardIds": [
-          "u056"
+          "u056",
+          "c0331"
         ],
         "scene": {
           "background": "home",
@@ -12036,7 +12346,8 @@
           "standup meeting"
         ],
         "vocabCardIds": [
-          "c2064"
+          "c2064",
+          "c038"
         ],
         "scene": {
           "background": "office",
@@ -12075,7 +12386,8 @@
           "phone call"
         ],
         "vocabCardIds": [
-          "c0373"
+          "c0373",
+          "c038"
         ],
         "scene": {
           "background": "office",
@@ -12108,7 +12420,8 @@
           "performance review"
         ],
         "vocabCardIds": [
-          "c1498"
+          "c1498",
+          "c038"
         ],
         "scene": {
           "background": "meeting-room",
@@ -12147,7 +12460,8 @@
           "training session"
         ],
         "vocabCardIds": [
-          "c1170"
+          "c1170",
+          "c038"
         ],
         "scene": {
           "background": "meeting-room",
@@ -12186,7 +12500,8 @@
           "team lunch"
         ],
         "vocabCardIds": [
-          "c008"
+          "c008",
+          "c038"
         ],
         "scene": {
           "background": "restaurant",
@@ -12225,7 +12540,8 @@
           "video conference"
         ],
         "vocabCardIds": [
-          "c1041"
+          "c1041",
+          "c038"
         ],
         "scene": {
           "background": "home",
@@ -12271,7 +12587,9 @@
           "credit card"
         ],
         "vocabCardIds": [
-          "c1773"
+          "c1773",
+          "c0297",
+          "c0222"
         ],
         "scene": {
           "background": "shop",
@@ -12304,7 +12622,9 @@
           "bank transfer"
         ],
         "vocabCardIds": [
-          "c0849"
+          "c0849",
+          "c0297",
+          "c0536"
         ],
         "scene": {
           "background": "shop",
@@ -12342,7 +12662,8 @@
           "bank card"
         ],
         "vocabCardIds": [
-          "c0536"
+          "c0536",
+          "c0297"
         ],
         "scene": {
           "background": "cafe",
@@ -12380,7 +12701,8 @@
           "cash"
         ],
         "vocabCardIds": [
-          "c0221"
+          "c0221",
+          "c0297"
         ],
         "scene": {
           "background": "shop",
@@ -12413,7 +12735,8 @@
           "scanning a barcode"
         ],
         "vocabCardIds": [
-          "c1845"
+          "c1845",
+          "c0297"
         ],
         "scene": {
           "background": "restaurant",
@@ -12451,7 +12774,8 @@
           "the end of the month"
         ],
         "vocabCardIds": [
-          "c0332"
+          "c0332",
+          "c0297"
         ],
         "scene": {
           "background": "office",
@@ -12535,7 +12859,8 @@
           "new passport"
         ],
         "vocabCardIds": [
-          "c0342"
+          "c0342",
+          "c0458"
         ],
         "scene": {
           "background": "office",
@@ -12568,7 +12893,8 @@
           "student visa"
         ],
         "vocabCardIds": [
-          "c0510"
+          "c0510",
+          "c0368"
         ],
         "scene": {
           "background": "office",
@@ -12606,7 +12932,8 @@
           "part-time job"
         ],
         "vocabCardIds": [
-          "c0399"
+          "c0399",
+          "c0392"
         ],
         "scene": {
           "background": "cafe",
@@ -12723,7 +13050,8 @@
           "the following morning"
         ],
         "vocabCardIds": [
-          "c005"
+          "c005",
+          "c040"
         ],
         "scene": {
           "background": "office",
@@ -12756,7 +13084,9 @@
           "early next month"
         ],
         "vocabCardIds": [
-          "c0332"
+          "c0332",
+          "c040",
+          "c0336"
         ],
         "scene": {
           "background": "office",
@@ -12789,7 +13119,9 @@
           "the small room"
         ],
         "vocabCardIds": [
-          "c0457"
+          "c0457",
+          "c040",
+          "c0103"
         ],
         "scene": {
           "background": "office",
@@ -12822,7 +13154,9 @@
           "tomorrow morning"
         ],
         "vocabCardIds": [
-          "c0329"
+          "c0329",
+          "c040",
+          "c005"
         ],
         "scene": {
           "background": "office",
@@ -12861,7 +13195,8 @@
           "the second floor"
         ],
         "vocabCardIds": [
-          "c0108"
+          "c0108",
+          "c040"
         ],
         "scene": {
           "background": "office",
@@ -12900,7 +13235,9 @@
           "a virtual meeting room"
         ],
         "vocabCardIds": [
-          "c2066"
+          "c2066",
+          "c040",
+          "c0103"
         ],
         "scene": {
           "background": "home",
@@ -13011,7 +13348,8 @@
           "carry your luggage"
         ],
         "vocabCardIds": [
-          "c0345"
+          "c0345",
+          "c0291"
         ],
         "scene": {
           "background": "hotel",
@@ -13156,7 +13494,9 @@
           "use this software"
         ],
         "vocabCardIds": [
-          "c1131"
+          "c1131",
+          "c0532",
+          "c0303"
         ],
         "scene": {
           "background": "office",
@@ -13188,7 +13528,8 @@
           "explain this in English"
         ],
         "vocabCardIds": [
-          "c0313"
+          "c0313",
+          "c0532"
         ],
         "scene": {
           "background": "cafe",
@@ -13221,7 +13562,9 @@
           "fix the bug"
         ],
         "vocabCardIds": [
-          "c1406"
+          "c1406",
+          "c0532",
+          "c0573"
         ],
         "scene": {
           "background": "office",
@@ -13254,7 +13597,8 @@
           "cook this dish"
         ],
         "vocabCardIds": [
-          "c0277"
+          "c0277",
+          "c0532"
         ],
         "scene": {
           "background": "home",
@@ -13287,7 +13631,9 @@
           "use this shortcut"
         ],
         "vocabCardIds": [
-          "c1698"
+          "c1698",
+          "c0532",
+          "c0303"
         ],
         "scene": {
           "background": "office",
@@ -13325,7 +13671,8 @@
           "get to the airport"
         ],
         "vocabCardIds": [
-          "c0341"
+          "c0341",
+          "c0532"
         ],
         "scene": {
           "background": "street",
@@ -13371,7 +13718,10 @@
           "save your file"
         ],
         "vocabCardIds": [
-          "c1140"
+          "c1140",
+          "c0310",
+          "c0618",
+          "c0284"
         ],
         "scene": {
           "background": "office",
@@ -13404,7 +13754,9 @@
           "turn off the lights"
         ],
         "vocabCardIds": [
-          "c0272"
+          "c0272",
+          "c0310",
+          "c0284"
         ],
         "scene": {
           "background": "office",
@@ -13437,7 +13789,10 @@
           "lock the door"
         ],
         "vocabCardIds": [
-          "c0105"
+          "c0105",
+          "c0310",
+          "c0140",
+          "c0284"
         ],
         "scene": {
           "background": "home",
@@ -13475,7 +13830,9 @@
           "charge your phone"
         ],
         "vocabCardIds": [
-          "c0373"
+          "c0373",
+          "c0310",
+          "c0284"
         ],
         "scene": {
           "background": "home",
@@ -13508,7 +13865,10 @@
           "sign the document"
         ],
         "vocabCardIds": [
-          "c1142"
+          "c1142",
+          "c0310",
+          "c0601",
+          "c0284"
         ],
         "scene": {
           "background": "office",
@@ -13541,7 +13901,10 @@
           "return the key"
         ],
         "vocabCardIds": [
-          "c0286"
+          "c0286",
+          "c0310",
+          "c0139",
+          "c0284"
         ],
         "scene": {
           "background": "hotel",
@@ -13778,7 +14141,8 @@
           "train station"
         ],
         "vocabCardIds": [
-          "c0352"
+          "c0352",
+          "c0350"
         ],
         "scene": {
           "background": "street",
@@ -13887,7 +14251,8 @@
           "meeting room"
         ],
         "vocabCardIds": [
-          "c040"
+          "c040",
+          "c0103"
         ],
         "scene": {
           "background": "office",
@@ -13994,7 +14359,10 @@
           "buy a new car"
         ],
         "vocabCardIds": [
-          "c0295"
+          "c0295",
+          "c0687",
+          "c0458",
+          "c0414"
         ],
         "scene": {
           "background": "street",
@@ -14032,7 +14400,8 @@
           "travel abroad"
         ],
         "vocabCardIds": [
-          "c0366"
+          "c0366",
+          "c0687"
         ],
         "scene": {
           "background": "home",
@@ -14064,7 +14433,8 @@
           "miss this opportunity"
         ],
         "vocabCardIds": [
-          "c065"
+          "c065",
+          "c0687"
         ],
         "scene": {
           "background": "office",
@@ -14097,7 +14467,9 @@
           "take a long holiday"
         ],
         "vocabCardIds": [
-          "c0402"
+          "c0402",
+          "c0687",
+          "c0462"
         ],
         "scene": {
           "background": "office",
@@ -14135,7 +14507,8 @@
           "move to a bigger house"
         ],
         "vocabCardIds": [
-          "c0101"
+          "c0101",
+          "c0687"
         ],
         "scene": {
           "background": "home",
@@ -14167,7 +14540,8 @@
           "make another mistake"
         ],
         "vocabCardIds": [
-          "c061"
+          "c061",
+          "c0687"
         ],
         "scene": {
           "background": "office",
@@ -14208,7 +14582,8 @@
           "museum"
         ],
         "vocabCardIds": [
-          "c0547"
+          "c0547",
+          "c0273"
         ],
         "scene": {
           "background": "street",
@@ -14246,7 +14621,8 @@
           "pharmacy"
         ],
         "vocabCardIds": [
-          "c0552"
+          "c0552",
+          "c0273"
         ],
         "scene": {
           "background": "street",
@@ -14284,7 +14660,8 @@
           "bank"
         ],
         "vocabCardIds": [
-          "c0536"
+          "c0536",
+          "c0273"
         ],
         "scene": {
           "background": "street",
@@ -14322,7 +14699,8 @@
           "library"
         ],
         "vocabCardIds": [
-          "c0541"
+          "c0541",
+          "c0273"
         ],
         "scene": {
           "background": "street",
@@ -14360,7 +14738,8 @@
           "supermarket"
         ],
         "vocabCardIds": [
-          "c0214"
+          "c0214",
+          "c0273"
         ],
         "scene": {
           "background": "street",
@@ -14398,7 +14777,8 @@
           "swimming pool"
         ],
         "vocabCardIds": [
-          "c0550"
+          "c0550",
+          "c0273"
         ],
         "scene": {
           "background": "hotel",
@@ -14440,7 +14820,8 @@
           "offline"
         ],
         "vocabCardIds": [
-          "c1410"
+          "c1410",
+          "c0797"
         ],
         "scene": {
           "background": "office",
@@ -14474,7 +14855,9 @@
           "under review"
         ],
         "vocabCardIds": [
-          "c050"
+          "c050",
+          "c0797",
+          "c0587"
         ],
         "scene": {
           "background": "office",
@@ -14508,7 +14891,9 @@
           "available"
         ],
         "vocabCardIds": [
-          "c076"
+          "c076",
+          "c0797",
+          "c0392"
         ],
         "scene": {
           "background": "office",
@@ -14542,7 +14927,8 @@
           "closed"
         ],
         "vocabCardIds": [
-          "c0547"
+          "c0547",
+          "c0797"
         ],
         "scene": {
           "background": "street",
@@ -14576,7 +14962,9 @@
           "on schedule"
         ],
         "vocabCardIds": [
-          "c038"
+          "c038",
+          "c0797",
+          "c045"
         ],
         "scene": {
           "background": "meeting-room",
@@ -14610,7 +14998,8 @@
           "delayed"
         ],
         "vocabCardIds": [
-          "c0353"
+          "c0353",
+          "c0797"
         ],
         "scene": {
           "background": "airport",
@@ -14727,7 +15116,8 @@
           "fresh milk"
         ],
         "vocabCardIds": [
-          "c0721"
+          "c0721",
+          "c0177"
         ],
         "scene": {
           "background": "cafe",
@@ -15078,7 +15468,8 @@
           "job advertisement"
         ],
         "vocabCardIds": [
-          "c1019"
+          "c1019",
+          "c0392"
         ],
         "scene": {
           "background": "home",
@@ -15110,7 +15501,8 @@
           "apartment for rent"
         ],
         "vocabCardIds": [
-          "c0657"
+          "c0657",
+          "c0102"
         ],
         "scene": {
           "background": "street",
@@ -15142,7 +15534,8 @@
           "delivery problem"
         ],
         "vocabCardIds": [
-          "c1009"
+          "c1009",
+          "c062"
         ],
         "scene": {
           "background": "home",
@@ -15206,7 +15599,8 @@
           "doctor's appointment"
         ],
         "vocabCardIds": [
-          "c039"
+          "c039",
+          "c017"
         ],
         "scene": {
           "background": "home",
@@ -15279,7 +15673,8 @@
           "hire more staff"
         ],
         "vocabCardIds": [
-          "c047"
+          "c047",
+          "c1291"
         ],
         "scene": {
           "background": "office",
@@ -15347,7 +15742,9 @@
           "stay or leave"
         ],
         "vocabCardIds": [
-          "c0284"
+          "c0284",
+          "c0813",
+          "c0285"
         ],
         "scene": {
           "background": "restaurant",
@@ -15381,7 +15778,8 @@
           "go hiking"
         ],
         "vocabCardIds": [
-          "c0901"
+          "c0901",
+          "c003"
         ],
         "scene": {
           "background": "street",
@@ -15454,7 +15852,8 @@
           "adopt a dog"
         ],
         "vocabCardIds": [
-          "c2126"
+          "c2126",
+          "c0141"
         ],
         "scene": {
           "background": "home",
@@ -15490,7 +15889,8 @@
           "tramping"
         ],
         "vocabCardIds": [
-          "c1584"
+          "c1584",
+          "c0302"
         ],
         "scene": {
           "background": "street",
@@ -15528,7 +15928,8 @@
           "yoga"
         ],
         "vocabCardIds": [
-          "c0498"
+          "c0498",
+          "c0302"
         ],
         "scene": {
           "background": "home",
@@ -15556,7 +15957,9 @@
           "camping by the river"
         ],
         "vocabCardIds": [
-          "c0505"
+          "c0505",
+          "c0302",
+          "c0363"
         ],
         "scene": {
           "background": "street",
@@ -15594,7 +15997,8 @@
           "cooking at home"
         ],
         "vocabCardIds": [
-          "c0507"
+          "c0507",
+          "c0302"
         ],
         "scene": {
           "background": "home",
@@ -15632,7 +16036,8 @@
           "meditation"
         ],
         "vocabCardIds": [
-          "c1360"
+          "c1360",
+          "c0302"
         ],
         "scene": {
           "background": "home",
@@ -15660,7 +16065,8 @@
           "cycling to work"
         ],
         "vocabCardIds": [
-          "c0497"
+          "c0497",
+          "c0302"
         ],
         "scene": {
           "background": "street",
@@ -15701,7 +16107,8 @@
           "delay"
         ],
         "vocabCardIds": [
-          "c0592"
+          "c0592",
+          "c0256"
         ],
         "scene": {
           "background": "office",
@@ -15734,7 +16141,8 @@
           "inconvenience"
         ],
         "vocabCardIds": [
-          "c2001"
+          "c2001",
+          "c0256"
         ],
         "scene": {
           "background": "shop",
@@ -15762,7 +16170,8 @@
           "misunderstanding"
         ],
         "vocabCardIds": [
-          "c1629"
+          "c1629",
+          "c0256"
         ],
         "scene": {
           "background": "office",
@@ -15790,7 +16199,9 @@
           "late reply"
         ],
         "vocabCardIds": [
-          "c0596"
+          "c0596",
+          "c0256",
+          "c0337"
         ],
         "scene": {
           "background": "office",
@@ -15822,7 +16233,9 @@
           "mistake in the report"
         ],
         "vocabCardIds": [
-          "c061"
+          "c061",
+          "c0256",
+          "c046"
         ],
         "scene": {
           "background": "office",
@@ -15855,7 +16268,9 @@
           "inconsiderate comment"
         ],
         "vocabCardIds": [
-          "c2237"
+          "c2237",
+          "c0256",
+          "c0884"
         ],
         "scene": {
           "background": "home",
@@ -15924,7 +16339,8 @@
           "manage stress"
         ],
         "vocabCardIds": [
-          "c0607"
+          "c0607",
+          "c1351"
         ],
         "scene": {
           "background": "office",
@@ -15957,7 +16373,8 @@
           "increase my income"
         ],
         "vocabCardIds": [
-          "c1556"
+          "c1556",
+          "c0694"
         ],
         "scene": {
           "background": "home",
@@ -15990,7 +16407,8 @@
           "memorize new words"
         ],
         "vocabCardIds": [
-          "c1973"
+          "c1973",
+          "c0458"
         ],
         "scene": {
           "background": "home",
@@ -16023,7 +16441,8 @@
           "prepare for an interview"
         ],
         "vocabCardIds": [
-          "c041"
+          "c041",
+          "c0584"
         ],
         "scene": {
           "background": "office",
@@ -16102,7 +16521,8 @@
           "help with your luggage"
         ],
         "vocabCardIds": [
-          "c0345"
+          "c0345",
+          "c0240"
         ],
         "scene": {
           "background": "hotel",
@@ -16135,7 +16555,8 @@
           "join your project"
         ],
         "vocabCardIds": [
-          "c045"
+          "c045",
+          "c0240"
         ],
         "scene": {
           "background": "office",
@@ -16163,7 +16584,8 @@
           "answer any questions"
         ],
         "vocabCardIds": [
-          "c0315"
+          "c0315",
+          "c0240"
         ],
         "scene": {
           "background": "meeting-room",
@@ -16196,7 +16618,8 @@
           "show you around the campus"
         ],
         "vocabCardIds": [
-          "c2054"
+          "c2054",
+          "c0240"
         ],
         "scene": {
           "background": "street",
@@ -16229,7 +16652,9 @@
           "share my experience"
         ],
         "vocabCardIds": [
-          "c066"
+          "c066",
+          "c0240",
+          "c0619"
         ],
         "scene": {
           "background": "meeting-room",
@@ -16263,7 +16688,8 @@
           "give you a ride"
         ],
         "vocabCardIds": [
-          "c0418"
+          "c0418",
+          "c0240"
         ],
         "scene": {
           "background": "street",
@@ -16337,7 +16763,8 @@
           "late for the meeting"
         ],
         "vocabCardIds": [
-          "c040"
+          "c040",
+          "c0337"
         ],
         "scene": {
           "background": "street",
@@ -16436,7 +16863,8 @@
           "low on energy"
         ],
         "vocabCardIds": [
-          "c1884"
+          "c1884",
+          "c0465"
         ],
         "scene": {
           "background": "office",
@@ -16469,7 +16897,8 @@
           "low on fuel"
         ],
         "vocabCardIds": [
-          "c0868"
+          "c0868",
+          "c0465"
         ],
         "scene": {
           "background": "street",
@@ -16510,7 +16939,8 @@
           "wallet"
         ],
         "vocabCardIds": [
-          "c0207"
+          "c0207",
+          "c0309"
         ],
         "scene": {
           "background": "home",
@@ -16537,7 +16967,8 @@
           "glasses"
         ],
         "vocabCardIds": [
-          "c0209"
+          "c0209",
+          "c0309"
         ],
         "scene": {
           "background": "home",
@@ -16569,7 +17000,9 @@
           "car keys"
         ],
         "vocabCardIds": [
-          "c0139"
+          "c0139",
+          "c0309",
+          "c0414"
         ],
         "scene": {
           "background": "home",
@@ -16601,7 +17034,8 @@
           "passport"
         ],
         "vocabCardIds": [
-          "c0342"
+          "c0342",
+          "c0309"
         ],
         "scene": {
           "background": "home",
@@ -16633,7 +17067,9 @@
           "phone charger"
         ],
         "vocabCardIds": [
-          "c0385"
+          "c0385",
+          "c0309",
+          "c0373"
         ],
         "scene": {
           "background": "office",
@@ -16665,7 +17101,8 @@
           "umbrella"
         ],
         "vocabCardIds": [
-          "c0208"
+          "c0208",
+          "c0309"
         ],
         "scene": {
           "background": "cafe",
@@ -16707,7 +17144,9 @@
           "wages"
         ],
         "vocabCardIds": [
-          "c042"
+          "c042",
+          "c0313",
+          "c0436"
         ],
         "scene": {
           "background": "office",
@@ -16741,7 +17180,10 @@
           "a credit card"
         ],
         "vocabCardIds": [
-          "c1773"
+          "c1773",
+          "c0313",
+          "c0436",
+          "c0222"
         ],
         "scene": {
           "background": "shop",
@@ -16775,7 +17217,10 @@
           "empathy"
         ],
         "vocabCardIds": [
-          "c1522"
+          "c1522",
+          "c0313",
+          "c0436",
+          "c1521"
         ],
         "scene": {
           "background": "cafe",
@@ -16809,7 +17254,10 @@
           "the backend"
         ],
         "vocabCardIds": [
-          "c2085"
+          "c2085",
+          "c0313",
+          "c0436",
+          "c2084"
         ],
         "scene": {
           "background": "office",
@@ -16843,7 +17291,10 @@
           "malware"
         ],
         "vocabCardIds": [
-          "c1393"
+          "c1393",
+          "c0313",
+          "c0436",
+          "c1394"
         ],
         "scene": {
           "background": "office",
@@ -16877,7 +17328,10 @@
           "sick leave"
         ],
         "vocabCardIds": [
-          "c1515"
+          "c1515",
+          "c0313",
+          "c0436",
+          "c1516"
         ],
         "scene": {
           "background": "office",
@@ -16918,7 +17372,8 @@
           "seen snow"
         ],
         "vocabCardIds": [
-          "c0910"
+          "c0910",
+          "c0340"
         ],
         "scene": {
           "background": "street",
@@ -16946,7 +17401,8 @@
           "been on a cruise"
         ],
         "vocabCardIds": [
-          "c1719"
+          "c1719",
+          "c0340"
         ],
         "scene": {
           "background": "airport",
@@ -16984,7 +17440,8 @@
           "tried backpacking"
         ],
         "vocabCardIds": [
-          "c1717"
+          "c1717",
+          "c0340"
         ],
         "scene": {
           "background": "street",
@@ -17022,7 +17479,8 @@
           "led a meeting"
         ],
         "vocabCardIds": [
-          "c040"
+          "c040",
+          "c0340"
         ],
         "scene": {
           "background": "meeting-room",
@@ -17055,7 +17513,8 @@
           "seen a volcano"
         ],
         "vocabCardIds": [
-          "c2108"
+          "c2108",
+          "c0340"
         ],
         "scene": {
           "background": "street",
@@ -17083,7 +17542,8 @@
           "eaten such spicy food"
         ],
         "vocabCardIds": [
-          "c0183"
+          "c0183",
+          "c0340"
         ],
         "scene": {
           "background": "restaurant",
@@ -17124,7 +17584,8 @@
           "questions about the task"
         ],
         "vocabCardIds": [
-          "c1817"
+          "c1817",
+          "c1070"
         ],
         "scene": {
           "background": "meeting-room",
@@ -17158,7 +17619,8 @@
           "concerns about the schedule"
         ],
         "vocabCardIds": [
-          "c038"
+          "c038",
+          "c1070"
         ],
         "scene": {
           "background": "office",
@@ -17191,7 +17653,8 @@
           "suggestions"
         ],
         "vocabCardIds": [
-          "c056"
+          "c056",
+          "c1070"
         ],
         "scene": {
           "background": "meeting-room",
@@ -17224,7 +17687,8 @@
           "side effects"
         ],
         "vocabCardIds": [
-          "c1620"
+          "c1620",
+          "c1070"
         ],
         "scene": {
           "background": "office",
@@ -17257,7 +17721,8 @@
           "special requirements"
         ],
         "vocabCardIds": [
-          "c1031"
+          "c1031",
+          "c1070"
         ],
         "scene": {
           "background": "hotel",
@@ -17290,7 +17755,8 @@
           "technical problems"
         ],
         "vocabCardIds": [
-          "c062"
+          "c062",
+          "c1070"
         ],
         "scene": {
           "background": "office",
@@ -17364,7 +17830,9 @@
           "ATM near the bank"
         ],
         "vocabCardIds": [
-          "c0433"
+          "c0433",
+          "c0537",
+          "c0536"
         ],
         "scene": {
           "background": "street",
@@ -17501,7 +17969,8 @@
           "shower in my room"
         ],
         "vocabCardIds": [
-          "c0127"
+          "c0127",
+          "c0103"
         ],
         "scene": {
           "background": "hotel",
@@ -17542,7 +18011,8 @@
           "a new phone"
         ],
         "vocabCardIds": [
-          "c0373"
+          "c0373",
+          "c0458"
         ],
         "scene": {
           "background": "home",
@@ -17638,7 +18108,8 @@
           "a new laptop"
         ],
         "vocabCardIds": [
-          "c0372"
+          "c0372",
+          "c0458"
         ],
         "scene": {
           "background": "home",
@@ -17879,7 +18350,8 @@
           "share a taxi"
         ],
         "vocabCardIds": [
-          "c0619"
+          "c0619",
+          "c0348"
         ],
         "scene": {
           "background": "street",
@@ -17953,7 +18425,8 @@
           "finish this task"
         ],
         "vocabCardIds": [
-          "c1817"
+          "c1817",
+          "c0288"
         ],
         "scene": {
           "background": "office",
@@ -17992,7 +18465,8 @@
           "submit my assignment"
         ],
         "vocabCardIds": [
-          "c2058"
+          "c2058",
+          "c0604"
         ],
         "scene": {
           "background": "home",
@@ -18030,7 +18504,9 @@
           "pay the electricity bill"
         ],
         "vocabCardIds": [
-          "c1004"
+          "c1004",
+          "c0297",
+          "c0193"
         ],
         "scene": {
           "background": "home",
@@ -18107,7 +18583,9 @@
           "deploy the new version"
         ],
         "vocabCardIds": [
-          "c0832"
+          "c0832",
+          "c2079",
+          "c0458"
         ],
         "scene": {
           "background": "office",
@@ -18145,7 +18623,9 @@
           "return these library books"
         ],
         "vocabCardIds": [
-          "c0541"
+          "c0541",
+          "c0286",
+          "c0502"
         ],
         "scene": {
           "background": "home",
@@ -18397,7 +18877,8 @@
           "Maori culture"
         ],
         "vocabCardIds": [
-          "c0961"
+          "c0961",
+          "c1579"
         ],
         "scene": {
           "background": "cafe",
@@ -18675,7 +19156,8 @@
           "flexibility"
         ],
         "vocabCardIds": [
-          "c2004"
+          "c2004",
+          "c0392"
         ],
         "scene": {
           "background": "home",
@@ -18776,7 +19258,8 @@
           "breakfast"
         ],
         "vocabCardIds": [
-          "c007"
+          "c007",
+          "c0347"
         ],
         "scene": {
           "background": "hotel",
@@ -18817,7 +19300,8 @@
           "a few minutes"
         ],
         "vocabCardIds": [
-          "c0335"
+          "c0335",
+          "c0518"
         ],
         "scene": {
           "background": "street",
@@ -18849,7 +19333,8 @@
           "half an hour"
         ],
         "vocabCardIds": [
-          "c0334"
+          "c0334",
+          "c0524"
         ],
         "scene": {
           "background": "street",
@@ -19018,7 +19503,8 @@
           "restaurant"
         ],
         "vocabCardIds": [
-          "c0190"
+          "c0190",
+          "c1795"
         ],
         "scene": {
           "background": "street",
@@ -19056,7 +19542,8 @@
           "dentist"
         ],
         "vocabCardIds": [
-          "c0714"
+          "c0714",
+          "c1795"
         ],
         "scene": {
           "background": "office",
@@ -19084,7 +19571,8 @@
           "book for beginners"
         ],
         "vocabCardIds": [
-          "c0502"
+          "c0502",
+          "c1795"
         ],
         "scene": {
           "background": "shop",
@@ -19117,7 +19605,10 @@
           "hotel near the station"
         ],
         "vocabCardIds": [
-          "c0352"
+          "c0352",
+          "c1795",
+          "c0347",
+          "c0433"
         ],
         "scene": {
           "background": "street",
@@ -19155,7 +19646,9 @@
           "movie for the weekend"
         ],
         "vocabCardIds": [
-          "c004"
+          "c004",
+          "c1795",
+          "c0501"
         ],
         "scene": {
           "background": "home",
@@ -19188,7 +19681,8 @@
           "language app"
         ],
         "vocabCardIds": [
-          "c0381"
+          "c0381",
+          "c1795"
         ],
         "scene": {
           "background": "cafe",
@@ -19230,7 +19724,8 @@
           "difficult"
         ],
         "vocabCardIds": [
-          "c0469"
+          "c0469",
+          "c0514"
         ],
         "scene": {
           "background": "office",
@@ -19264,7 +19759,8 @@
           "expensive"
         ],
         "vocabCardIds": [
-          "c0218"
+          "c0218",
+          "c0343"
         ],
         "scene": {
           "background": "airport",
@@ -19371,7 +19867,8 @@
           "cold"
         ],
         "vocabCardIds": [
-          "c0176"
+          "c0176",
+          "c0320"
         ],
         "scene": {
           "background": "street",
@@ -19441,7 +19938,8 @@
           "visit our grandparents"
         ],
         "vocabCardIds": [
-          "c0557"
+          "c0557",
+          "c0332"
         ],
         "scene": {
           "background": "home",
@@ -19474,7 +19972,8 @@
           "launch the new product"
         ],
         "vocabCardIds": [
-          "c0458"
+          "c0458",
+          "c0332"
         ],
         "scene": {
           "background": "meeting-room",
@@ -19507,7 +20006,9 @@
           "renovate the kitchen"
         ],
         "vocabCardIds": [
-          "c1234"
+          "c1234",
+          "c010",
+          "c0332"
         ],
         "scene": {
           "background": "home",
@@ -19545,7 +20046,8 @@
           "take a road trip"
         ],
         "vocabCardIds": [
-          "c1718"
+          "c1718",
+          "c0332"
         ],
         "scene": {
           "background": "street",
@@ -19583,7 +20085,9 @@
           "buy a house"
         ],
         "vocabCardIds": [
-          "c0101"
+          "c0101",
+          "c0295",
+          "c0332"
         ],
         "scene": {
           "background": "home",
@@ -19621,7 +20125,8 @@
           "hold a workshop"
         ],
         "vocabCardIds": [
-          "c1043"
+          "c1043",
+          "c0332"
         ],
         "scene": {
           "background": "meeting-room",
@@ -19868,7 +20373,8 @@
           "my daughter"
         ],
         "vocabCardIds": [
-          "c0152"
+          "c0152",
+          "c0248"
         ],
         "scene": {
           "background": "home",
@@ -19901,7 +20407,8 @@
           "our company culture"
         ],
         "vocabCardIds": [
-          "c2074"
+          "c2074",
+          "c0248"
         ],
         "scene": {
           "background": "meeting-room",
@@ -19934,7 +20441,8 @@
           "your progress"
         ],
         "vocabCardIds": [
-          "c0839"
+          "c0839",
+          "c0248"
         ],
         "scene": {
           "background": "office",
@@ -19967,7 +20475,8 @@
           "your determination"
         ],
         "vocabCardIds": [
-          "c2014"
+          "c2014",
+          "c0248"
         ],
         "scene": {
           "background": "office",
@@ -20000,7 +20509,8 @@
           "your ambition"
         ],
         "vocabCardIds": [
-          "c2015"
+          "c2015",
+          "c0248"
         ],
         "scene": {
           "background": "home",
@@ -20028,7 +20538,8 @@
           "my little brother"
         ],
         "vocabCardIds": [
-          "c0145"
+          "c0145",
+          "c0248"
         ],
         "scene": {
           "background": "home",
@@ -20069,7 +20580,8 @@
           "bring in the laundry"
         ],
         "vocabCardIds": [
-          "c0555"
+          "c0555",
+          "c0292"
         ],
         "scene": {
           "background": "home",
@@ -20102,7 +20614,8 @@
           "buy an umbrella"
         ],
         "vocabCardIds": [
-          "c0208"
+          "c0208",
+          "c0295"
         ],
         "scene": {
           "background": "shop",
@@ -20168,7 +20681,8 @@
           "close all the windows"
         ],
         "vocabCardIds": [
-          "c0106"
+          "c0106",
+          "c0274"
         ],
         "scene": {
           "background": "home",
@@ -20344,7 +20858,8 @@
           "keynote speech"
         ],
         "vocabCardIds": [
-          "c1041"
+          "c1041",
+          "c1045"
         ],
         "scene": {
           "background": "meeting-room",
@@ -20378,7 +20893,8 @@
           "view from the mountain"
         ],
         "vocabCardIds": [
-          "c0361"
+          "c0361",
+          "c0356"
         ],
         "scene": {
           "background": "street",
@@ -20487,7 +21003,8 @@
           "the cold weather"
         ],
         "vocabCardIds": [
-          "c003"
+          "c003",
+          "c0320"
         ],
         "scene": {
           "background": "street",
@@ -20547,7 +21064,8 @@
           "the new time zone"
         ],
         "vocabCardIds": [
-          "c2062"
+          "c2062",
+          "c0458"
         ],
         "scene": {
           "background": "home",
@@ -20884,7 +21402,8 @@
           "postpone the launch"
         ],
         "vocabCardIds": [
-          "u048"
+          "u048",
+          "c0314"
         ],
         "scene": {
           "background": "meeting-room",
@@ -20917,7 +21436,8 @@
           "narrow down the options"
         ],
         "vocabCardIds": [
-          "c2152"
+          "c2152",
+          "c0314"
         ],
         "scene": {
           "background": "meeting-room",
@@ -20950,7 +21470,9 @@
           "ask for professional advice"
         ],
         "vocabCardIds": [
-          "c0770"
+          "c0770",
+          "c0314",
+          "c055"
         ],
         "scene": {
           "background": "office",
@@ -20983,7 +21505,9 @@
           "try a different approach"
         ],
         "vocabCardIds": [
-          "c0470"
+          "c0470",
+          "c0314",
+          "c0302"
         ],
         "scene": {
           "background": "office",
@@ -21016,7 +21540,8 @@
           "call it a day"
         ],
         "vocabCardIds": [
-          "c2165"
+          "c2165",
+          "c0314"
         ],
         "scene": {
           "background": "office",
@@ -21055,7 +21580,9 @@
           "book the tickets early"
         ],
         "vocabCardIds": [
-          "c0343"
+          "c0343",
+          "c0314",
+          "c0336"
         ],
         "scene": {
           "background": "home",

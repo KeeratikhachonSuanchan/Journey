@@ -5,6 +5,7 @@ import { validatePatterns, type Pattern } from "./content";
 const cards = [
   { id: "c1", word: "Room" },
   { id: "c2", word: "Table" },
+  { id: "c3", word: "Book" },
 ];
 
 function fixture(): Pattern {
@@ -38,6 +39,12 @@ function errorsFor(mutate: (p: Pattern) => void): string {
   return validatePatterns([p], cards).join("\n");
 }
 
+/** Puts `word` in the first slot of the first sentence. */
+const swap = (word: string) => (p: Pattern) => {
+  p.sentences[0].slots = [word, "two nights"];
+  p.sentences[0].en = `Can I book ${word} for two nights?`;
+};
+
 test("a valid pattern has no errors", () => {
   assert.deepEqual(validatePatterns([fixture()], cards), []);
 });
@@ -58,13 +65,17 @@ test("vocabulary ids must exist", () => {
   assert.match(errorsFor((p) => (p.sentences[0].vocabCardIds = ["nope"])), /p001-s1.*nope/);
 });
 
-test("the vocabulary word must appear as a whole word in a slot", () => {
-  const swap = (word: string) => (p: Pattern) => {
-    p.sentences[0].slots = [word, "two nights"];
-    p.sentences[0].en = `Can I book ${word} for two nights?`;
-  };
-  assert.match(errorsFor(swap("a mushroom")), /p001-s1.*Room/);
+test("a tagged word must appear as a whole word in the sentence", () => {
+  assert.match(errorsFor(swap("a mushroom")), /p001-s1.*Room.*sentence/);
   assert.equal(errorsFor(swap("two Rooms")), "");
+});
+
+test("a tagged word may sit in the frame when another tagged word is in a slot", () => {
+  assert.equal(errorsFor((p) => (p.sentences[0].vocabCardIds = ["c1", "c3"])), "");
+});
+
+test("at least one tagged word must be in a slot", () => {
+  assert.match(errorsFor((p) => (p.sentences[0].vocabCardIds = ["c3"])), /p001-s1: no tagged word is in a slot/);
 });
 
 test("a pattern needs six sentences", () => {
