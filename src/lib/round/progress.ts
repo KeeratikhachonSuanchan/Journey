@@ -154,3 +154,14 @@ export function nextPositionAfterRound(builds: readonly { position: number; corr
 export function isRoundDayOpen(roundDay: string, today: string): boolean {
   return roundDay === today || roundDay === formatDate(subDays(parseISO(today), 1));
 }
+
+/**
+ * Whether saving an answer may call revalidatePath. In Next 16.2.9 any
+ * revalidatePath in a server action re-renders the page the action came from,
+ * and the round page creates today's round when there is none. Past midnight
+ * that would build the new day's round while the previous one is still updating
+ * the schedule, so answers to an earlier day's round never revalidate.
+ */
+export function answerMayRevalidate(roundDay: string, today: string): boolean {
+  return roundDay === today;
+}

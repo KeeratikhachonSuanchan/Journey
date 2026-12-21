@@ -24,6 +24,7 @@ import { streakSummary } from "@/lib/round/days";
 import { assemblePlan, candidateWordIds, type PlanCard, type PlanPattern, type PlanSentence } from "@/lib/round/plan";
 import {
   acceptAttempt,
+  answerMayRevalidate,
   isRoundDayOpen,
   nextPositionAfterRound,
   patternBuildResults,
@@ -318,8 +319,10 @@ export async function answerRoundItem(input: AnswerInput): Promise<AnswerResult>
     return { status: "saved", finished };
   });
 
-  if (outcome.status === "saved") revalidatePath("/english");
-  // Not revalidating /english/review: that would refetch the round mid-play.
+  // revalidatePath also re-renders this page (Next 16.2.9 does not match the
+  // path), which reloads today's round; RoundSession keeps the round it mounted
+  // with, so the player sees no change. See answerMayRevalidate for past midnight.
+  if (outcome.status === "saved" && answerMayRevalidate(answer.day, todayStr)) revalidatePath("/english");
   if (!outcome.finished) return outcome;
   const { streak, total } = streakSummary(await loadCountedDays(userId), today());
   return { ...outcome, streak, total };

@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   acceptAttempt,
+  answerMayRevalidate,
   isRoundDayOpen,
   nextPositionAfterRound,
   nextStep,
@@ -169,6 +170,12 @@ test("a round stays open until the end of the next day", () => {
   assert.equal(isRoundDayOpen("2026-12-20", "2026-12-21"), true);
   assert.equal(isRoundDayOpen("2026-12-20", "2026-12-22"), false);
   assert.equal(isRoundDayOpen("2026-12-31", "2027-01-01"), true);
+});
+
+test("only an answer to today's round revalidates, so play past midnight cannot create the next round early", () => {
+  assert.equal(answerMayRevalidate("2026-12-20", "2026-12-20"), true);
+  assert.equal(answerMayRevalidate("2026-12-20", "2026-12-21"), false);
+  assert.equal(answerMayRevalidate("2026-12-31", "2027-01-01"), false);
 });
 
 test("progress counts items whose latest attempt is right", () => {
