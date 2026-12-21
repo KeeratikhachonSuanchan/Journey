@@ -7,46 +7,27 @@ import {
   vocabReviewLogs,
   englishPracticeLogs,
   sentencePatterns,
-  patternSentences,
   patternReviewStates,
-  patternReviewLogs,
   vocabTestResults,
   type VocabLevel,
   type VocabSource,
-  type ReviewResult,
   type EnglishPhase,
 } from "@/db/schema";
 import { getCurrentUserId } from "@/lib/currentUser";
-import { eq, and, isNull, lte, asc, inArray, ilike, count, sql } from "drizzle-orm";
+import { eq, and, isNull, asc, inArray, ilike, count, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { today, formatDate } from "@/lib/dates";
 import { subDays } from "date-fns";
 import { visibleCards } from "@/lib/srs/queries";
-import { newStateFields, applyReview } from "@/lib/srs/adapter";
-import { SESSION_LIMIT, MASTERED_BOX, BROWSE_PAGE_SIZE } from "@/lib/srs/config";
+import { MASTERED_BOX, BROWSE_PAGE_SIZE } from "@/lib/srs/config";
 import { computeStreak } from "@/lib/streak";
 import { monthGrid, monthParam, parseMonthParam, streakSummary } from "@/lib/round/days";
 import { loadCountedDays, loadRoundStatus } from "@/lib/round/queries";
 import { parseWordStatus, wordStatus, type TestSummary, type WordStatus } from "@/lib/vocab-test/logic";
 import { loadTestSummary } from "@/lib/vocab-test/queries";
-import { newPatternLimit, nextPosition } from "@/lib/patterns/session";
-import { sceneSchema, type Scene } from "@/lib/patterns/scene";
 import { roadmapPhases } from "./roadmap-data";
 
 // ---- types (erased at compile time — a "use server" file may export types) ----
-
-export type PatternCard = {
-  patternId: string;
-  sentenceId: string;
-  frame: string;
-  en: string;
-  th: string;
-  slots: string[];
-  vocab: { word: string; meaning: string }[];
-  scene: Scene;
-  audioSrc: string;
-  isIntro: boolean;
-};
 
 export type ProgressSummary = {
   total: number;
@@ -168,107 +149,6 @@ export async function getEnglishOverview(month?: string): Promise<{
   return { progress, streak, totalDays, todayStatus, calendar, vocabTest, phaseStreaks, checkedToday };
 }
 
-export async function getPatternQueue(): Promise<{
-  cards: PatternCard[];
-  dueTotal: number;
-  patternTotal: number;
-}> {
-  const userId = getCurrentUserId();
-  const todayStr = formatDate(today());
-  const dueFilter = and(eq(patternReviewStates.userId, userId), lte(patternReviewStates.dueDate, todayStr));
-
-  const [[patternTotalRow], [dueTotalRow], [introducedRow], dueRows] = await Promise.all([
-    db.select({ n: count() }).from(sentencePatterns),
-    db.select({ n: count() }).from(patternReviewStates).where(dueFilter),
-    db
-      .select({ n: count() })
-      .from(patternReviewStates)
-      .where(and(eq(patternReviewStates.userId, userId), eq(patternReviewStates.introducedOn, todayStr))),
-    db
-      .select({
-        patternId: sentencePatterns.id,
-        frame: sentencePatterns.frame,
-        position: patternReviewStates.nextPosition,
-      })
-      .from(patternReviewStates)
-      .innerJoin(sentencePatterns, eq(patternReviewStates.patternId, sentencePatterns.id))
-      .where(dueFilter)
-      .orderBy(asc(patternReviewStates.dueDate), asc(patternReviewStates.box))
-      .limit(SESSION_LIMIT),
-  ]);
-
-  const newLimit = newPatternLimit(dueRows.length, introducedRow.n, SESSION_LIMIT);
-  const newRows =
-    newLimit > 0
-      ? await db
-          .select({ patternId: sentencePatterns.id, frame: sentencePatterns.frame })
-          .from(sentencePatterns)
-          .leftJoin(
-            patternReviewStates,
-            and(
-              eq(patternReviewStates.patternId, sentencePatterns.id),
-              eq(patternReviewStates.userId, userId)
-            )
-          )
-          .where(isNull(patternReviewStates.id))
-          .orderBy(asc(sentencePatterns.sortOrder))
-          .limit(newLimit)
-      : [];
-
-  const queue = [
-    ...dueRows.map((r) => ({ ...r, isIntro: false })),
-    ...newRows.map((r) => ({ ...r, position: 1, isIntro: true })),
-  ];
-  const totals = { dueTotal: dueTotalRow.n, patternTotal: patternTotalRow.n };
-  if (queue.length === 0) return { cards: [], ...totals };
-
-  const sentences = await db
-    .select()
-    .from(patternSentences)
-    .where(
-      inArray(
-        patternSentences.patternId,
-        queue.map((q) => q.patternId)
-      )
-    );
-  const picked = queue.flatMap((q) => {
-    const sentence = sentences.find((s) => s.patternId === q.patternId && s.position === q.position);
-    return sentence ? [{ ...q, sentence }] : [];
-  });
-
-  // A word may have been deleted since the content was written; it is skipped.
-  const wordIds = [...new Set(picked.flatMap((p) => p.sentence.vocabCardIds))];
-  const words =
-    wordIds.length > 0
-      ? await db
-          .select({ id: vocabCards.id, word: vocabCards.word, meaning: vocabCards.meaning })
-          .from(vocabCards)
-          .where(and(visibleCards(userId), inArray(vocabCards.id, wordIds)))
-      : [];
-  const wordById = new Map(words.map((w) => [w.id, w]));
-
-  const cards = picked.map(({ patternId, frame, isIntro, sentence }): PatternCard => {
-    const scene = sceneSchema.safeParse(sentence.scene);
-    return {
-      patternId,
-      sentenceId: sentence.id,
-      frame,
-      en: sentence.en,
-      th: sentence.th,
-      slots: sentence.slots,
-      vocab: sentence.vocabCardIds.flatMap((id) => {
-        const w = wordById.get(id);
-        return w ? [{ word: w.word, meaning: w.meaning }] : [];
-      }),
-      scene: scene.success ? scene.data : { background: "office", items: [] },
-      audioSrc: `/audio/patterns/${sentence.id}.mp3`,
-      isIntro,
-    };
-  });
-
-  return { cards, ...totals };
-}
-
 export async function getVocabList(
   filters: BrowseFilters
 ): Promise<{ rows: BrowseRow[]; total: number; page: number; pageSize: number }> {
@@ -324,46 +204,6 @@ export async function getVocabList(
 }
 
 // ---- mutations ----
-
-export async function submitPatternReview(
-  patternId: string,
-  sentenceId: string,
-  result: ReviewResult
-): Promise<void> {
-  const userId = getCurrentUserId();
-
-  const [existing] = await db
-    .select()
-    .from(patternReviewStates)
-    .where(and(eq(patternReviewStates.userId, userId), eq(patternReviewStates.patternId, patternId)))
-    .limit(1);
-
-  const base = existing ?? { ...newStateFields(patternId), nextPosition: 1 };
-  // The adapter speaks in cards; a pattern is scheduled exactly like one.
-  const applied = applyReview({ ...base, cardId: patternId }, result);
-  const next = { ...applied, nextPosition: nextPosition(base.nextPosition, result, !existing) };
-
-  await db
-    .insert(patternReviewStates)
-    .values({ userId, patternId, introducedOn: base.introducedOn, ...next })
-    .onConflictDoUpdate({
-      target: [patternReviewStates.userId, patternReviewStates.patternId],
-      set: next,
-    });
-
-  await db.insert(patternReviewLogs).values({
-    userId,
-    patternId,
-    sentenceId,
-    result,
-    boxAfter: next.box,
-    occurredOn: formatDate(today()),
-  });
-
-  revalidatePath("/english");
-  // Deliberately NOT revalidating /english/review — that would refetch the
-  // queue mid-session and shift cards out from under the user's thumb.
-}
 
 export async function togglePracticeItem(
   phase: EnglishPhase,

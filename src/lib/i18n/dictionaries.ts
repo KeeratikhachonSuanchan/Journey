@@ -227,35 +227,16 @@ export interface Dictionary {
     tabOverview: string;
     tabReview: string;
     tabVocab: string;
-    tabAdd: string;
-    heroDueSub: string;
-    startReview: string;
-    allCaughtUp: string;
-    allCaughtUpSub: string;
     progress: string;
     totalPatterns: string;
     mastered: string;
     learning: string;
     notStarted: string;
-    streakDays: (n: number) => string;
-    sayItFirst: string;
-    showPattern: string;
     replayAudio: string;
     newPattern: string;
     noPatterns: string;
-    again: string;
-    hard: string;
-    good: string;
-    easy: string;
-    remaining: (n: number) => string;
-    sessionDone: string;
-    sessionSummary: (reviewed: number) => string;
-    reviewMore: string;
     backToOverview: string;
     saveFailed: string;
-    noCardsDue: string;
-    noCardsDueSub: string;
-    search: string;
     searchPlaceholder: string;
     allLevels: string;
     allSources: string;
@@ -279,7 +260,6 @@ export interface Dictionary {
     roadmap: string;
     roadmapSub: string;
     phaseStreak: (n: number) => string;
-    todayChecklist: string;
     roundWordHeading: (n: number, total: number) => string;
     roundNewWord: string;
     roundContinue: string;
@@ -569,35 +549,16 @@ export const en: Dictionary = {
     tabOverview: "Overview",
     tabReview: "Review",
     tabVocab: "Vocabulary",
-    tabAdd: "Add word",
-    heroDueSub: "sentences due today",
-    startReview: "Start review",
-    allCaughtUp: "All caught up",
-    allCaughtUpSub: "Nothing left to review today",
     progress: "Progress",
     totalPatterns: "Total patterns",
     mastered: "Mastered",
     learning: "Learning",
     notStarted: "Not started",
-    streakDays: (n: number) => `${n} day streak`,
-    sayItFirst: "Say it in English, then tap to check",
-    showPattern: "Show pattern",
     replayAudio: "Play again",
     newPattern: "New pattern",
     noPatterns: "No sentence patterns yet",
-    again: "Again",
-    hard: "Hard",
-    good: "Good",
-    easy: "Easy",
-    remaining: (n: number) => `${n} remaining`,
-    sessionDone: "Session done",
-    sessionSummary: (reviewed: number) => `You reviewed ${reviewed} sentence${reviewed === 1 ? "" : "s"}`,
-    reviewMore: "Review more",
     backToOverview: "Back to overview",
     saveFailed: "Couldn't save that answer, please try again.",
-    noCardsDue: "Nothing to review",
-    noCardsDueSub: "You're all caught up — come back tomorrow for more.",
-    search: "Search",
     searchPlaceholder: "Search words...",
     allLevels: "All levels",
     allSources: "All sources",
@@ -621,7 +582,6 @@ export const en: Dictionary = {
     roadmap: "Learning Roadmap",
     roadmapSub: "Six phases to build real communication skills",
     phaseStreak: (n: number) => `${n} day streak`,
-    todayChecklist: "Today's checklist",
     roundWordHeading: (n: number, total: number) => `Word ${n}/${total}`,
     roundNewWord: "New word",
     roundContinue: "Continue",
@@ -913,35 +873,16 @@ export const th: Dictionary = {
     tabOverview: "ภาพรวม",
     tabReview: "ทบทวน",
     tabVocab: "คลังคำศัพท์",
-    tabAdd: "เพิ่มคำศัพท์",
-    heroDueSub: "ประโยครอทบทวนวันนี้",
-    startReview: "เริ่มทบทวน",
-    allCaughtUp: "ทบทวนครบแล้ว",
-    allCaughtUpSub: "วันนี้ไม่มีอะไรต้องทบทวนแล้ว",
     progress: "ความคืบหน้า",
     totalPatterns: "โครงทั้งหมด",
     mastered: "จำได้แล้ว",
     learning: "กำลังเรียนรู้",
     notStarted: "ยังไม่เริ่ม",
-    streakDays: (n: number) => `ทำต่อเนื่อง ${n} วัน`,
-    sayItFirst: "พูดเป็นภาษาอังกฤษก่อน แล้วแตะเพื่อเฉลย",
-    showPattern: "ดูโครง",
     replayAudio: "ฟังอีกครั้ง",
     newPattern: "โครงใหม่",
     noPatterns: "ยังไม่มีโครงประโยค",
-    again: "จำไม่ได้",
-    hard: "ยาก",
-    good: "ทำได้",
-    easy: "ง่าย",
-    remaining: (n: number) => `เหลืออีก ${n} ประโยค`,
-    sessionDone: "ทบทวนเสร็จแล้ว",
-    sessionSummary: (reviewed: number) => `คุณทบทวนไป ${reviewed} ประโยค`,
-    reviewMore: "ทบทวนต่อ",
     backToOverview: "กลับไปหน้าภาพรวม",
     saveFailed: "บันทึกคำตอบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
-    noCardsDue: "ไม่มีประโยคที่ต้องทบทวน",
-    noCardsDueSub: "วันนี้ทบทวนครบแล้ว พรุ่งนี้ค่อยกลับมาใหม่นะ",
-    search: "ค้นหา",
     searchPlaceholder: "ค้นหาคำศัพท์...",
     allLevels: "ทุกระดับ",
     allSources: "ทุกแหล่งที่มา",
@@ -965,7 +906,6 @@ export const th: Dictionary = {
     roadmap: "แผนการฝึกภาษาอังกฤษ",
     roadmapSub: "6 เฟส เพื่อสร้างทักษะการสื่อสารที่ใช้ได้จริง",
     phaseStreak: (n: number) => `ทำต่อเนื่อง ${n} วัน`,
-    todayChecklist: "เช็คลิสต์วันนี้",
     roundWordHeading: (n: number, total: number) => `คำศัพท์ ${n}/${total}`,
     roundNewWord: "คำใหม่",
     roundContinue: "ไปต่อ",
