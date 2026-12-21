@@ -17,7 +17,8 @@
     "patterns:generate": "tsx scripts/patterns/generate.ts",
     "patterns:audio": "tsx scripts/patterns/audio.ts",
     "patterns:check": "tsx scripts/patterns/check.ts",
-    "patterns:retag": "tsx scripts/patterns/retag.ts"
+    "patterns:retag": "tsx scripts/patterns/retag.ts",
+    "vocab:audio": "tsx scripts/vocab/audio.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.112.1",

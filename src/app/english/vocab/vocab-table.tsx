@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
+import { Volume2 } from "lucide-react";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import { deleteUserWord, type BrowseRow } from "../actions";
 import { useT } from "@/lib/i18n/context";
 import { cn } from "@/lib/utils";
 import type { WordStatus } from "@/lib/vocab-test/logic";
+import { useAudio } from "../use-audio";
 
 const STATUS_STYLE: Record<WordStatus, string> = {
   known: "border-success/40 bg-success/10 text-success",
@@ -21,6 +23,7 @@ export function VocabTable({ rows }: { rows: BrowseRow[] }) {
   const sourceLabels = dict.enums.vocabSource;
   const statusLabels = dict.enums.wordStatus;
   const [, startTransition] = useTransition();
+  const { playWord } = useAudio();
 
   function handleDelete(row: BrowseRow) {
     if (!window.confirm(t.deleteWordConfirm(row.word))) return;
@@ -48,7 +51,18 @@ export function VocabTable({ rows }: { rows: BrowseRow[] }) {
         {rows.map((row) => (
           <TableRow key={row.id}>
             <TableCell className="font-medium">
-              <div>{row.word}</div>
+              <div className="flex items-center gap-1">
+                <span>{row.word}</span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="-my-2 size-11 shrink-0 text-muted-foreground"
+                  aria-label={t.playWord}
+                  onClick={() => playWord(row.id, row.word)}
+                >
+                  <Volume2 />
+                </Button>
+              </div>
               <Badge variant="outline" className={cn("mt-1 font-normal", STATUS_STYLE[row.testStatus])}>
                 {statusLabels[row.testStatus]}
               </Badge>

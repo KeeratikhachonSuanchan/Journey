@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n/context";
 import type { WordItem } from "@/lib/round/progress";
 import { QuizOptions } from "../quiz-options";
+import { WordHeading } from "../word-heading";
 
 const AUTO_ADVANCE_MS = 800;
 
@@ -20,6 +21,7 @@ export function WordStep({
   retry,
   firstTime,
   guard,
+  onSpeak,
   onAnswer,
   onDone,
 }: {
@@ -30,6 +32,8 @@ export function WordStep({
   firstTime: boolean;
   /** False when the press came too soon after the previous one. */
   guard: () => boolean;
+  /** Reads the word aloud. */
+  onSpeak: () => void;
   onAnswer: (correct: boolean) => void;
   onDone: () => void;
 }) {
@@ -48,10 +52,7 @@ export function WordStep({
     return (
       <div className="flex flex-col items-center gap-4 py-2 text-center">
         <Badge>{t.roundNewWord}</Badge>
-        <div>
-          <div className="text-3xl font-semibold tracking-tight">{item.word}</div>
-          {item.pos && <div className="text-sm text-muted-foreground">{item.pos}</div>}
-        </div>
+        <WordHeading word={item.word} pos={item.pos} onSpeak={onSpeak} />
         <div className="text-xl">{item.meaning}</div>
         {item.example && <div className="text-sm italic text-muted-foreground">{item.example}</div>}
         <Button className="h-11 w-full max-w-xs" onClick={() => guard() && setIntroDone(true)}>
@@ -73,10 +74,7 @@ export function WordStep({
         <span>{heading}</span>
         {retry && <Badge variant="secondary">{t.roundRetryBadge}</Badge>}
       </div>
-      <div>
-        <div className="text-3xl font-semibold tracking-tight">{item.word}</div>
-        {item.pos && <div className="text-sm text-muted-foreground">{item.pos}</div>}
-      </div>
+      <WordHeading word={item.word} pos={item.pos} onSpeak={onSpeak} />
       <QuizOptions
         options={item.options}
         answerId={item.cardId}

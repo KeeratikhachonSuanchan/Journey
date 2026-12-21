@@ -20,7 +20,7 @@ import { usePressGuard } from "../use-press-guard";
 import { BuildStep } from "./build-step";
 import { DoneToday, RoundEnd, type SaveState } from "./round-end";
 import { SentenceView } from "./sentence-view";
-import { useAudio } from "./use-audio";
+import { useAudio } from "../use-audio";
 import { WordStep } from "./word-step";
 
 /**
@@ -53,7 +53,7 @@ export function RoundSession({
   const queueRef = useRef<AnswerInput[]>([]);
   const drainingRef = useRef(false);
   const failedRef = useRef(false);
-  const { play, stop } = useAudio();
+  const { play, playWord, stop } = useAudio();
   const guard = usePressGuard();
 
   const drain = useCallback(async () => {
@@ -109,11 +109,12 @@ export function RoundSession({
     setView((v) => ({ step: nextStep(plan, attemptsRef.current), seq: v.seq + 1 }));
   }, [plan, stop]);
 
-  // A model sentence plays as it appears.
+  // A model sentence or a word plays as it appears.
   useEffect(() => {
     const item = view.step?.item;
     if (item?.kind === "model") play(item.sentence.audioSrc);
-  }, [view, play]);
+    if (item?.kind === "word") playWord(item.cardId, item.word);
+  }, [view, play, playWord]);
 
   if (round.finished) return <DoneToday streak={round.streakBefore} total={round.totalBefore} />;
 
@@ -170,6 +171,7 @@ export function RoundSession({
               retry={step.retry}
               firstTime={attemptCount(attempts, item.id) === 0}
               guard={guard}
+              onSpeak={() => playWord(item.cardId, item.word)}
               onAnswer={(correct) => answer(item.id, correct)}
               onDone={advance}
             />

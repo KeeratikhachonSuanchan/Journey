@@ -233,6 +233,7 @@ export interface Dictionary {
     learning: string;
     notStarted: string;
     replayAudio: string;
+    playWord: string;
     newPattern: string;
     noPatterns: string;
     backToOverview: string;
@@ -557,6 +558,7 @@ export const en: Dictionary = {
     learning: "Learning",
     notStarted: "Not started",
     replayAudio: "Play again",
+    playWord: "Hear the word",
     newPattern: "New pattern",
     noPatterns: "No sentence patterns yet",
     backToOverview: "Back to overview",
@@ -886,6 +888,7 @@ export const th: Dictionary = {
     learning: "กำลังเรียนรู้",
     notStarted: "ยังไม่เริ่ม",
     replayAudio: "ฟังอีกครั้ง",
+    playWord: "ฟังเสียงคำนี้",
     newPattern: "โครงใหม่",
     noPatterns: "ยังไม่มีโครงประโยค",
     backToOverview: "กลับไปหน้าภาพรวม",

@@ -14,7 +14,9 @@ import {
   type TestSummary,
 } from "@/lib/vocab-test/logic";
 import { QuizOptions } from "../quiz-options";
+import { useAudio } from "../use-audio";
 import { usePressGuard } from "../use-press-guard";
+import { WordHeading } from "../word-heading";
 
 const FEEDBACK_MS = 1000;
 
@@ -49,6 +51,8 @@ export function TestSession({
   const drainingRef = useRef(false);
   const failedRef = useRef(false);
   const guard = usePressGuard();
+  // Only on a tap: the test measures reading, so nothing plays by itself.
+  const { playWord } = useAudio();
 
   const done = index >= questions.length;
   const question = questions[index];
@@ -190,10 +194,11 @@ export function TestSession({
       <Card>
         <CardContent className="flex flex-col items-center gap-4 py-5 text-center">
           <div className="text-xs text-muted-foreground">{t.testQuestion(index + 1, questions.length)}</div>
-          <div>
-            <div className="text-3xl font-semibold tracking-tight">{question.word}</div>
-            {question.pos && <div className="text-sm text-muted-foreground">{question.pos}</div>}
-          </div>
+          <WordHeading
+            word={question.word}
+            pos={question.pos}
+            onSpeak={() => playWord(question.cardId, question.word)}
+          />
           <QuizOptions
             options={question.options}
             answerId={question.cardId}
