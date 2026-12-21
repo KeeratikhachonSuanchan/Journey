@@ -18,6 +18,7 @@ const EXCLUSIONS: TagExclusion[] = [
   { word: "Book", when: /\bbook (a|an|the|two)\b/i }, // หนังสือ, not จอง
   { word: "Change", when: /\bchange (my|our|the|your)\b/i }, // เงินทอน
   { word: "Close", when: /so close/i }, // ปิด
+  { word: "Cloth", when: /\bclothes\b/i }, // ผ้า, not เสื้อผ้า
   { word: "Forward", when: /looking forward/i }, // ส่งต่อ (อีเมล)
   { word: "Hold", when: /\bhold a\b/i }, // ถือ: "hold a workshop"
   { word: "Leave", when: /on leave/i }, // ออกจาก, not ลางาน
