@@ -21,8 +21,9 @@ import { subDays } from "date-fns";
 import { visibleCards } from "@/lib/srs/queries";
 import { MASTERED_BOX, BROWSE_PAGE_SIZE } from "@/lib/srs/config";
 import { computeStreak } from "@/lib/streak";
-import { monthGrid, monthParam, parseMonthParam, streakSummary } from "@/lib/round/days";
-import { loadCountedDays, loadRoundStatus } from "@/lib/round/queries";
+import type { DayActivity } from "@/lib/round/day-activity";
+import { monthGrid, monthParam, parseDayParam, parseMonthParam, streakSummary } from "@/lib/round/days";
+import { loadActiveDays, loadCountedDays, loadDayActivity, loadRoundStatus } from "@/lib/round/queries";
 import { parseWordStatus, wordStatus, type TestSummary, type WordStatus } from "@/lib/vocab-test/logic";
 import { loadTestSummary } from "@/lib/vocab-test/queries";
 import { roadmapPhases } from "./roadmap-data";
@@ -63,16 +64,24 @@ export type OverviewCalendar = {
   weeks: (string | null)[][];
   /** Counted days inside the shown month. */
   studied: string[];
+  /** Days in the shown month with some practice that doesn't count (an unfinished round, a test only). */
+  active: string[];
+  /** The day shown under the calendar. */
+  selected: string;
   todayStr: string;
   isCurrentMonth: boolean;
 };
 
-export async function getEnglishOverview(month?: string): Promise<{
+export async function getEnglishOverview(
+  month?: string,
+  dayParam?: string
+): Promise<{
   progress: ProgressSummary;
   streak: number;
   totalDays: number;
   todayStatus: "none" | "started" | "finished";
   calendar: OverviewCalendar;
+  day: DayActivity;
   vocabTest: TestSummary;
   phaseStreaks: Record<string, number>;
   checkedToday: string[];
@@ -82,8 +91,18 @@ export async function getEnglishOverview(month?: string): Promise<{
   const todayStr = formatDate(now);
   const historyFloor = formatDate(subDays(now, 400));
 
+  // A server action is reachable by direct POST, so the params may not be strings.
+  const selected = parseDayParam(typeof dayParam === "string" ? dayParam : undefined, todayStr);
+  // With a day but no month, show the day's month.
+  const { year, monthIndex } =
+    typeof month === "string"
+      ? parseMonthParam(month, now)
+      : { year: Number(selected.slice(0, 4)), monthIndex: Number(selected.slice(5, 7)) - 1 };
+  const monthPrefix = `${monthParam(year, monthIndex)}-`;
+  const monthEnd = formatDate(new Date(year, monthIndex + 1, 0));
+
   // Progress is counted in sentence patterns, the thing the daily round practises.
-  const [[totalRow], stateCounts, days, todayStatus, vocabTest] = await Promise.all([
+  const [[totalRow], stateCounts, days, todayStatus, vocabTest, day, activeDays] = await Promise.all([
     db.select({ n: count() }).from(sentencePatterns),
     db
       .select({ box: patternReviewStates.box, n: count() })
@@ -93,6 +112,8 @@ export async function getEnglishOverview(month?: string): Promise<{
     loadCountedDays(userId),
     loadRoundStatus(userId, todayStr),
     loadTestSummary(userId, todayStr),
+    loadDayActivity(userId, selected),
+    loadActiveDays(userId, `${monthPrefix}01`, monthEnd),
   ]);
 
   let started = 0;
@@ -110,14 +131,13 @@ export async function getEnglishOverview(month?: string): Promise<{
 
   const { streak, total: totalDays } = streakSummary(days, now);
 
-  // A server action is reachable by direct POST, so `month` may not be a string.
-  const { year, monthIndex } = parseMonthParam(typeof month === "string" ? month : undefined, now);
-  const monthPrefix = `${monthParam(year, monthIndex)}-`;
   const calendar: OverviewCalendar = {
     year,
     monthIndex,
     weeks: monthGrid(year, monthIndex),
     studied: [...days].filter((d) => d.startsWith(monthPrefix)).sort(),
+    active: [...activeDays].filter((d) => !days.has(d)).sort(),
+    selected,
     todayStr,
     isCurrentMonth: year === now.getFullYear() && monthIndex === now.getMonth(),
   };
@@ -146,7 +166,7 @@ export async function getEnglishOverview(month?: string): Promise<{
     .where(and(eq(englishPracticeLogs.userId, userId), eq(englishPracticeLogs.occurredOn, todayStr)));
   const checkedToday = checkedRows.map((r) => `${r.phase}.${r.itemKey}`);
 
-  return { progress, streak, totalDays, todayStatus, calendar, vocabTest, phaseStreaks, checkedToday };
+  return { progress, streak, totalDays, todayStatus, calendar, day, vocabTest, phaseStreaks, checkedToday };
 }
 
 export async function getVocabList(

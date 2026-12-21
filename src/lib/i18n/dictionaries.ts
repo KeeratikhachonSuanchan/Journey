@@ -288,6 +288,22 @@ export interface Dictionary {
     calendarPrev: string;
     calendarNext: string;
     calendarStudied: string;
+    calendarActive: string;
+    calendarShowDay: (date: string) => string;
+    dayToday: string;
+    dayOn: (date: string) => string;
+    dayRoundFinished: string;
+    dayRoundStarted: string;
+    dayEmpty: string;
+    dayEmptyToday: string;
+    dayWords: (n: number) => string;
+    daySentences: (n: number) => string;
+    dayTest: string;
+    dayTestLine: (tested: number, known: number) => string;
+    dayTestUnknown: (n: number) => string;
+    dayRoadmap: string;
+    dayMissed: string;
+    playSentence: string;
     /** Monday first. */
     weekdaysShort: string[];
     vocabTestKnown: (known: number, total: number) => string;
@@ -613,6 +629,22 @@ export const en: Dictionary = {
     calendarPrev: "Previous month",
     calendarNext: "Next month",
     calendarStudied: "completed",
+    calendarActive: "practised, round not finished",
+    calendarShowDay: (date) => `Show practice on ${date}`,
+    dayToday: "Today's practice",
+    dayOn: (date) => `Practice on ${date}`,
+    dayRoundFinished: "Daily round finished",
+    dayRoundStarted: "Daily round not finished yet",
+    dayEmpty: "No practice on this day.",
+    dayEmptyToday: "Nothing practised yet today.",
+    dayWords: (n) => `Words (${n})`,
+    daySentences: (n) => `Sentences (${n})`,
+    dayTest: "Vocabulary test",
+    dayTestLine: (tested, known) => `Tested ${tested} words · knew ${known}`,
+    dayTestUnknown: (n) => `Words to learn (${n})`,
+    dayRoadmap: "Roadmap",
+    dayMissed: "Missed",
+    playSentence: "Hear the sentence",
     weekdaysShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     vocabTestKnown: (known: number, total: number) =>
       `About ${known.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} Oxford words known`,
@@ -943,6 +975,22 @@ export const th: Dictionary = {
     calendarPrev: "เดือนก่อน",
     calendarNext: "เดือนถัดไป",
     calendarStudied: "เรียนจบ",
+    calendarActive: "มีการฝึก แต่รอบยังไม่จบ",
+    calendarShowDay: (date) => `ดูสิ่งที่ฝึกวันที่ ${date}`,
+    dayToday: "วันนี้ฝึกอะไรไปบ้าง",
+    dayOn: (date) => `สิ่งที่ฝึกเมื่อ${date}`,
+    dayRoundFinished: "เล่นรอบรายวันจบแล้ว",
+    dayRoundStarted: "รอบรายวันยังไม่จบ",
+    dayEmpty: "วันนี้ไม่มีการฝึก",
+    dayEmptyToday: "วันนี้ยังไม่ได้ฝึก",
+    dayWords: (n) => `คำศัพท์ (${n})`,
+    daySentences: (n) => `ประโยค (${n})`,
+    dayTest: "แบบทดสอบคำศัพท์",
+    dayTestLine: (tested, known) => `ทดสอบ ${tested} คำ · รู้ ${known} คำ`,
+    dayTestUnknown: (n) => `คำที่ยังไม่รู้ (${n})`,
+    dayRoadmap: "Roadmap",
+    dayMissed: "ตอบผิด",
+    playSentence: "ฟังประโยคนี้",
     weekdaysShort: ["จ", "อ", "พ", "พฤ", "ศ", "ส", "อา"],
     vocabTestKnown: (known: number, total: number) =>
       `รู้คำ Oxford แล้วประมาณ ${known.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} คำ`,

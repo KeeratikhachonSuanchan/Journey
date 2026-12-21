@@ -1,6 +1,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { countedDays, monthGrid, monthParam, parseMonthParam, shiftMonth, streakSummary } from "./days";
+import { countedDays, monthGrid, monthParam, parseDayParam, parseMonthParam, shiftMonth, streakSummary } from "./days";
+
+test("a day from the URL is kept when it is a real day up to today", () => {
+  assert.equal(parseDayParam("2026-12-14", "2026-12-21"), "2026-12-14");
+  assert.equal(parseDayParam("2026-12-21", "2026-12-21"), "2026-12-21");
+});
+
+test("a missing, malformed, impossible or future day means today", () => {
+  for (const param of [undefined, "", "abc", "2026-13-01", "2026-02-30", "2026-12-22", "2026-1-5"]) {
+    assert.equal(parseDayParam(param, "2026-12-21"), "2026-12-21", String(param));
+  }
+});
 
 test("old activity counts only before the first round, finished rounds always count", () => {
   const days = countedDays({

@@ -5,6 +5,7 @@ import { ChevronRight } from "lucide-react";
 import { getEnglishOverview } from "./actions";
 import { SectionNav } from "./section-nav";
 import { StudyCalendar } from "./study-calendar";
+import { DayActivityCard } from "./day-activity-card";
 import { RoadmapSection } from "./roadmap-section";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -14,14 +15,31 @@ import { getDictionary } from "@/lib/i18n";
 export default async function EnglishPage({
   searchParams,
 }: {
-  searchParams: Promise<{ month?: string | string[] }>;
+  searchParams: Promise<{ month?: string | string[]; day?: string | string[] }>;
 }) {
   const locale = await getLocale();
   const dict = getDictionary(locale);
   const t = dict.english;
-  const { month } = await searchParams;
-  const { progress, streak, totalDays, todayStatus, calendar, vocabTest, phaseStreaks, checkedToday } =
-    await getEnglishOverview(typeof month === "string" ? month : undefined);
+  const { month, day: dayParam } = await searchParams;
+  const { progress, streak, totalDays, todayStatus, calendar, day, vocabTest, phaseStreaks, checkedToday } =
+    await getEnglishOverview(
+      typeof month === "string" ? month : undefined,
+      typeof dayParam === "string" ? dayParam : undefined
+    );
+
+  // Formatted here, not in the client card, so server and browser never disagree.
+  const isToday = day.day === calendar.todayStr;
+  const [y, m, d] = day.day.split("-").map(Number);
+  const dayTitle = isToday
+    ? t.dayToday
+    : t.dayOn(
+        new Intl.DateTimeFormat(locale === "th" ? "th-TH-u-ca-gregory" : "en-US", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        }).format(new Date(y, m - 1, d))
+      );
 
   const statPct = (n: number) => (progress.total > 0 ? Math.round((n / progress.total) * 100) : 0);
   const stats = [
@@ -55,6 +73,7 @@ export default async function EnglishPage({
       </Card>
 
       <StudyCalendar calendar={calendar} locale={locale} t={t} />
+      <DayActivityCard day={day} title={dayTitle} isToday={isToday} />
 
       {/* How many Oxford 3000 words are known, from the vocabulary test */}
       <Link

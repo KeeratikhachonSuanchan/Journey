@@ -6,6 +6,11 @@ import { buildOptions, type QuizCard } from "../quiz/distractors";
 import { buildTiles } from "./tiles";
 import type { PatternRole, RoundItem, RoundPlan, SentenceView } from "./progress";
 
+/** Where a sentence's recording is served from (`npm run patterns:audio`). */
+export function sentenceAudioSrc(sentenceId: string): string {
+  return `/audio/patterns/${sentenceId}.mp3`;
+}
+
 export type PlanPattern = { patternId: string; frame: string; role: PatternRole; nextPosition: number };
 export type PlanSentence = {
   id: string;
@@ -80,7 +85,7 @@ export function assemblePlan(input: {
       th: s.th,
       slots: s.slots,
       scene: s.scene,
-      audioSrc: `/audio/patterns/${s.id}.mp3`,
+      audioSrc: sentenceAudioSrc(s.id),
     });
     const base = { patternId: pattern.patternId, role: pattern.role };
     if (model) items.push({ id: `m:${model.id}`, kind: "model", ...base, sentence: view(model) });

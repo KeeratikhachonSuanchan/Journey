@@ -10,8 +10,10 @@ import type { OverviewCalendar } from "./actions";
 const NAV = "inline-flex size-11 items-center justify-center rounded-lg hover:bg-muted";
 
 /**
- * One month, Monday first: a full dot under each completed day, a ring around
- * today. Server-rendered; months change through `?month=YYYY-MM`.
+ * One month, Monday first: a full dot under each completed day, a hollow one
+ * under a day with some practice that doesn't count, a ring around today.
+ * Tapping a day shows its practice below (`?day=YYYY-MM-DD`). Server-rendered;
+ * months change through `?month=YYYY-MM`.
  */
 export function StudyCalendar({
   calendar,
@@ -22,14 +24,16 @@ export function StudyCalendar({
   locale: Locale;
   t: Dictionary["english"];
 }) {
-  const { year, monthIndex, weeks, studied, todayStr, isCurrentMonth } = calendar;
+  const { year, monthIndex, weeks, studied, active, selected, todayStr, isCurrentMonth } = calendar;
   const completed = new Set(studied);
+  const practised = new Set(active);
   // Gregorian calendar in Thai too, so the year reads 2026 rather than 2569.
-  const title = new Intl.DateTimeFormat(locale === "th" ? "th-TH-u-ca-gregory" : "en-US", {
-    month: "long",
-    year: "numeric",
-  }).format(new Date(year, monthIndex, 1));
-  const href = (m: { year: number; monthIndex: number }) => `/english?month=${monthParam(m.year, m.monthIndex)}`;
+  const intlLocale = locale === "th" ? "th-TH-u-ca-gregory" : "en-US";
+  const title = new Intl.DateTimeFormat(intlLocale, { month: "long", year: "numeric" }).format(new Date(year, monthIndex, 1));
+  const dayName = new Intl.DateTimeFormat(intlLocale, { day: "numeric", month: "long" });
+  // The shown day stays shown while months change.
+  const href = (m: { year: number; monthIndex: number }, day = selected) =>
+    `/english?month=${monthParam(m.year, m.monthIndex)}&day=${day}`;
 
   return (
     <Card>
@@ -57,14 +61,18 @@ export function StudyCalendar({
           {weeks.flat().map((day, i) => {
             if (day === null) return <div key={`pad-${i}`} />;
             const isDone = completed.has(day);
+            const isPractised = !isDone && practised.has(day);
             const isToday = day === todayStr;
             const isFuture = day > todayStr;
-            return (
-              <div key={day} className="flex flex-col items-center gap-1 py-1">
+            const isSelected = day === selected;
+            const cell = (
+              <>
                 <span
                   className={cn(
                     "flex size-8 items-center justify-center rounded-full text-sm tabular-nums",
                     isToday && "ring-2 ring-primary",
+                    isSelected && "bg-primary text-primary-foreground",
+                    isSelected && isToday && "ring-offset-2 ring-offset-card",
                     isFuture && "text-muted-foreground/50"
                   )}
                 >
@@ -73,11 +81,32 @@ export function StudyCalendar({
                 <span
                   className={cn(
                     "size-2 rounded-full",
-                    isDone ? "bg-primary" : !isFuture && "border border-muted-foreground/40"
+                    isDone && "bg-primary",
+                    isPractised && "border-2 border-primary",
+                    !isDone && !isPractised && !isFuture && "border border-muted-foreground/40"
                   )}
                 />
-                {isDone && <span className="sr-only">{t.calendarStudied}</span>}
-              </div>
+              </>
+            );
+            const status = isDone ? `, ${t.calendarStudied}` : isPractised ? `, ${t.calendarActive}` : "";
+            if (isFuture) {
+              return (
+                <div key={day} className="flex flex-col items-center gap-1 py-1">
+                  {cell}
+                </div>
+              );
+            }
+            return (
+              <Link
+                key={day}
+                href={href({ year, monthIndex }, day)}
+                scroll={false}
+                aria-label={t.calendarShowDay(dayName.format(new Date(year, monthIndex, Number(day.slice(8))))) + status}
+                aria-current={isSelected ? "true" : undefined}
+                className="flex flex-col items-center gap-1 rounded-lg py-1 hover:bg-muted"
+              >
+                {cell}
+              </Link>
             );
           })}
         </div>

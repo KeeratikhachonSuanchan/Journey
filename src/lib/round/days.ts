@@ -49,6 +49,16 @@ export function parseMonthParam(param: string | undefined, today: Date): { year:
   return { year, monthIndex };
 }
 
+/** "YYYY-MM-DD" from the URL; anything malformed, impossible or after today means today. */
+export function parseDayParam(param: string | undefined, todayStr: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(param ?? "");
+  if (!match) return todayStr;
+  const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
+  const date = new Date(year, month - 1, day);
+  const real = date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+  return real && param! <= todayStr ? param! : todayStr;
+}
+
 export function shiftMonth(year: number, monthIndex: number, delta: number): { year: number; monthIndex: number } {
   const total = year * 12 + monthIndex + delta;
   return { year: Math.floor(total / 12), monthIndex: ((total % 12) + 12) % 12 };
