@@ -115,6 +115,7 @@ async function composePlan(userId: string, day: string): Promise<RoundPlan | nul
         pos: vocabCards.pos,
         example: vocabCards.example,
         source: vocabCards.source,
+        oxford: vocabCards.oxford,
       })
       .from(vocabCards)
       .where(visibleCards(userId)),
@@ -142,7 +143,9 @@ async function composePlan(userId: string, day: string): Promise<RoundPlan | nul
     };
   });
   const cards = new Map<string, PlanCard>(cardRows.map((c) => [c.id, c]));
-  const wordInfo = new Map<string, WordInfo>(cardRows.map((c) => [c.id, { id: c.id, level: c.level, source: c.source }]));
+  const wordInfo = new Map<string, WordInfo>(
+    cardRows.map((c) => [c.id, { id: c.id, level: c.level, source: c.source, oxford: c.oxford }])
+  );
   const tests = new Map<string, TestStatus>(
     testRows.map((r) => [r.cardId, r.lastResult === "correct" ? "known" : "unknown"])
   );

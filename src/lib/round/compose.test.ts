@@ -3,11 +3,12 @@ import assert from "node:assert/strict";
 import { newPatternCount, pickRoundWords, planPatterns, wordTier, type WordInfo } from "./compose";
 
 const T = "2026-12-20";
-const info = (id: string, level: WordInfo["level"] = "A1", source: WordInfo["source"] = "common"): WordInfo => ({
-  id,
-  level,
-  source,
-});
+const info = (
+  id: string,
+  level: WordInfo["level"] = "A1",
+  source: WordInfo["source"] = "common",
+  oxford = false
+): WordInfo => ({ id, level, source, oxford });
 const cardsOf = (...items: WordInfo[]) => new Map(items.map((c) => [c.id, c]));
 const pick = (input: Partial<Parameters<typeof pickRoundWords>[0]>) =>
   pickRoundWords({
@@ -69,6 +70,26 @@ test("user and A2–B1 words come first within a tier", () => {
   const cards = cardsOf(info("a1", "A1"), info("b1", "B1"), info("mine", "A1", "user"), info("b2", "B2"));
   assert.deepEqual(pick({ candidateIds: ["a1", "b1"], cards }), ["b1", "a1"]);
   assert.deepEqual(pick({ candidateIds: ["b2", "a1", "mine"], cards }), ["mine", "b2", "a1"]);
+});
+
+test("Oxford words come before other words within a tier, whatever their level", () => {
+  const cards = cardsOf(info("deadline", "B1"), info("before", "A1", "common", true));
+  assert.deepEqual(pick({ candidateIds: ["deadline", "before"], cards }), ["before", "deadline"]);
+});
+
+test("Oxford words and the user's own words rank together, then A2–B1 decides", () => {
+  const cards = cardsOf(info("mine", "A1", "user"), info("other", "A2"), info("ox", "B1", "common", true));
+  assert.deepEqual(pick({ candidateIds: ["mine", "other", "ox"], cards }), ["ox", "mine", "other"]);
+});
+
+test("within the same group B2 comes before A1", () => {
+  const cards = cardsOf(info("easy", "A1", "common", true), info("hard", "B2", "common", true));
+  assert.deepEqual(pick({ candidateIds: ["easy", "hard"], cards }), ["hard", "easy"]);
+});
+
+test("a due word still beats an untested Oxford word", () => {
+  const cards = cardsOf(info("ox", "B1", "common", true), info("due", "B2"));
+  assert.deepEqual(pick({ candidateIds: ["ox", "due"], cards, dueDates: new Map([["due", T]]) }), ["due", "ox"]);
 });
 
 test("deleted words are skipped and the round fills with other due words", () => {

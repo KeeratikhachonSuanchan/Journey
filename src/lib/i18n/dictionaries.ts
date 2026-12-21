@@ -297,6 +297,8 @@ export interface Dictionary {
     testEstimate: (known: number, margin: number) => string;
     testEstimateOf: (known: number, margin: number, total: number) => string;
     testInvite: string;
+    /** The words outside the Oxford 3000, under the headline numbers. */
+    testOthers: (tested: number, total: number, estimate: { known: number; margin: number } | null) => string;
     testFirstSet: string;
     testNextSet: string;
     testRetest: (n: number) => string;
@@ -611,17 +613,22 @@ export const en: Dictionary = {
     calendarStudied: "completed",
     weekdaysShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     vocabTestKnown: (known: number, total: number) =>
-      `About ${known.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} words known`,
+      `About ${known.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} Oxford words known`,
     vocabTestContinue: "Keep testing",
     vocabTestStart: "Test how many words you know",
     testTitle: "Vocabulary test",
     testTested: (tested: number, total: number) =>
-      `Tested ${tested.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} words`,
+      `Tested ${tested.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} Oxford words`,
     testEstimate: (known: number, margin: number) =>
       `About ${known.toLocaleString("en-US")} ± ${margin.toLocaleString("en-US")} words known`,
     testEstimateOf: (known: number, margin: number, total: number) =>
-      `About ${known.toLocaleString("en-US")} ± ${margin.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} words known`,
-    testInvite: "Test at least 50 words to see roughly how many you know.",
+      `About ${known.toLocaleString("en-US")} ± ${margin.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} Oxford words known`,
+    testInvite: "Test at least 50 Oxford words to see roughly how many you know.",
+    testOthers: (tested: number, total: number, estimate: { known: number; margin: number } | null) =>
+      `Other words: tested ${tested.toLocaleString("en-US")} / ${total.toLocaleString("en-US")}` +
+      (estimate
+        ? ` · about ${estimate.known.toLocaleString("en-US")} ± ${estimate.margin.toLocaleString("en-US")} known`
+        : ""),
     testFirstSet: "Start the first set",
     testNextSet: "Next set",
     testRetest: (n: number) => `Retest words you didn't know · ${n}`,
@@ -935,17 +942,22 @@ export const th: Dictionary = {
     calendarStudied: "เรียนจบ",
     weekdaysShort: ["จ", "อ", "พ", "พฤ", "ศ", "ส", "อา"],
     vocabTestKnown: (known: number, total: number) =>
-      `รู้แล้วประมาณ ${known.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} คำ`,
+      `รู้คำ Oxford แล้วประมาณ ${known.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} คำ`,
     vocabTestContinue: "ทดสอบต่อ",
     vocabTestStart: "ทดสอบว่ารู้กี่คำ",
     testTitle: "ทดสอบคลังคำ",
     testTested: (tested: number, total: number) =>
-      `ทดสอบแล้ว ${tested.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} คำ`,
+      `ทดสอบคำ Oxford แล้ว ${tested.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} คำ`,
     testEstimate: (known: number, margin: number) =>
       `รู้แล้วประมาณ ${known.toLocaleString("en-US")} ± ${margin.toLocaleString("en-US")} คำ`,
     testEstimateOf: (known: number, margin: number, total: number) =>
-      `รู้แล้วประมาณ ${known.toLocaleString("en-US")} ± ${margin.toLocaleString("en-US")} จาก ${total.toLocaleString("en-US")} คำ`,
-    testInvite: "ทดสอบอย่างน้อย 50 คำ แล้วจะเห็นว่ารู้ประมาณกี่คำ",
+      `รู้คำ Oxford แล้วประมาณ ${known.toLocaleString("en-US")} ± ${margin.toLocaleString("en-US")} จาก ${total.toLocaleString("en-US")} คำ`,
+    testInvite: "ทดสอบคำ Oxford อย่างน้อย 50 คำ แล้วจะเห็นว่ารู้ประมาณกี่คำ",
+    testOthers: (tested: number, total: number, estimate: { known: number; margin: number } | null) =>
+      `คำอื่นนอก Oxford: ทดสอบแล้ว ${tested.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} คำ` +
+      (estimate
+        ? ` · รู้ประมาณ ${estimate.known.toLocaleString("en-US")} ± ${estimate.margin.toLocaleString("en-US")} คำ`
+        : ""),
     testFirstSet: "เริ่มชุดแรก",
     testNextSet: "ทำชุดต่อไป",
     testRetest: (n: number) => `ทดสอบซ้ำคำที่ยังไม่รู้ · ${n} คำ`,

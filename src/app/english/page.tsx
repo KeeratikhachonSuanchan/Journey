@@ -56,14 +56,18 @@ export default async function EnglishPage({
 
       <StudyCalendar calendar={calendar} locale={locale} t={t} />
 
-      {/* How many list words are known, from the vocabulary test */}
+      {/* How many Oxford 3000 words are known, from the vocabulary test */}
       <Link
         href="/english/test"
         className="flex min-h-11 items-center justify-between gap-3 rounded-xl border px-4 py-2 text-sm hover:bg-muted"
       >
-        <span>{vocabTest.estimate ? t.vocabTestKnown(vocabTest.estimate.known, vocabTest.total) : t.vocabTestStart}</span>
+        <span>
+          {vocabTest.oxford.estimate
+            ? t.vocabTestKnown(vocabTest.oxford.estimate.known, vocabTest.oxford.total)
+            : t.vocabTestStart}
+        </span>
         <span className="flex shrink-0 items-center gap-1 text-primary">
-          {vocabTest.estimate && t.vocabTestContinue}
+          {vocabTest.oxford.estimate && t.vocabTestContinue}
           <ChevronRight className="size-4" />
         </span>
       </Link>

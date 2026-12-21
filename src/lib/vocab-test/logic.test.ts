@@ -7,6 +7,7 @@ import {
   parseWordStatus,
   pickTestSet,
   retestEligible,
+  summarizeTest,
   wordStatus,
   type TestOutcome,
   type TestResultRow,
@@ -80,6 +81,32 @@ test("a test set has at most fifty distinct words from the given ids", () => {
   assert.equal(new Set(set).size, 50);
   assert.ok(set.every((id) => ids.includes(id)));
   assert.equal(pickTestSet(ids.slice(0, 30), seededRng("set")).length, 30);
+});
+
+test("Oxford words fill a test set before any other word", () => {
+  const others = Array.from({ length: 60 }, (_, i) => `o${i}`);
+  const oxford = Array.from({ length: 10 }, (_, i) => `x${i}`);
+  const isOxford = (id: string) => id.startsWith("x");
+  const mixed = pickTestSet([...others, ...oxford], seededRng("mix"), 50, isOxford);
+  assert.equal(mixed.length, 50);
+  assert.equal(new Set(mixed).size, 50);
+  assert.deepEqual(mixed.filter(isOxford).sort(), [...oxford].sort());
+
+  const plenty = Array.from({ length: 70 }, (_, i) => `x${i}`);
+  assert.ok(pickTestSet([...others, ...plenty], seededRng("mix"), 50, isOxford).every(isOxford));
+});
+
+test("the summary counts Oxford words apart from the rest", () => {
+  const ox = rows(60, "correct").map((r) => ({ ...r, oxford: true }));
+  const rest = rows(10, "wrong", "wrong", "2026-12-01").map((r) => ({ ...r, oxford: false }));
+  const summary = summarizeTest({ oxford: 1000, others: 500 }, [...ox, ...rest], "2026-12-20");
+  assert.equal(summary.oxford.total, 1000);
+  assert.equal(summary.oxford.tested, 60);
+  assert.deepEqual(summary.oxford.estimate, estimateKnown(1000, ox));
+  assert.deepEqual(summary.others, { total: 500, tested: 10, estimate: null });
+  assert.equal(summary.untested, 1430);
+  assert.equal(summary.retestable, 10);
+  assert.equal(summary.nextRetestOn, null);
 });
 
 test("outcome and status", () => {

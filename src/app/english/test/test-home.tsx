@@ -75,20 +75,26 @@ export function TestHome({
     );
   }
 
+  const { oxford, others } = summary;
   const nothingToDo = summary.untested === 0 && summary.retestable === 0;
   return (
     <Card>
       <CardContent className="flex flex-col items-center gap-4 py-6 text-center">
         <div className="space-y-1">
-          <div className="text-lg font-semibold">{t.testTested(summary.tested, summary.total)}</div>
+          <div className="text-lg font-semibold">{t.testTested(oxford.tested, oxford.total)}</div>
           <div className="text-sm text-muted-foreground">
-            {summary.estimate ? t.testEstimate(summary.estimate.known, summary.estimate.margin) : t.testInvite}
+            {oxford.estimate ? t.testEstimate(oxford.estimate.known, oxford.estimate.margin) : t.testInvite}
           </div>
+          {others.total > 0 && (
+            <div className="text-xs text-muted-foreground">
+              {t.testOthers(others.tested, others.total, others.estimate)}
+            </div>
+          )}
         </div>
         <div className="flex w-full flex-col items-center gap-2">
           {summary.untested > 0 && (
             <Button className="h-11 w-full max-w-xs" disabled={starting} onClick={() => begin("new")}>
-              {summary.tested === 0 ? t.testFirstSet : t.testNextSet}
+              {oxford.tested + others.tested === 0 ? t.testFirstSet : t.testNextSet}
             </Button>
           )}
           {summary.retestable > 0 && (

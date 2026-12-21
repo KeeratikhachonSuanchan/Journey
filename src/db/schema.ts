@@ -208,6 +208,8 @@ export const vocabCards = pgTable(
     example: text("example").notNull(),
     source: vocabSourceEnum("source").notNull(),
     pos: text("pos"),
+    // An Oxford 3000 headword: rounds and the vocabulary test put these first.
+    oxford: boolean("oxford").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (table) => [

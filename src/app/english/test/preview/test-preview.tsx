@@ -12,19 +12,20 @@ import {
 import { TestHome } from "../test-home";
 
 const DELAY_MS = 300;
-const TOTAL = 3041;
-const BEFORE = { tested: 150, known: 2100, margin: 220, retestable: 12 };
+const OXFORD_TOTAL = 2975;
+const OTHERS_TOTAL = 2040;
+const BEFORE = { tested: 150, known: 2100, margin: 220, othersTested: 20, retestable: 12 };
 
 const wait = () => new Promise((resolve) => setTimeout(resolve, DELAY_MS));
 
+/** New sets draw Oxford words first, so every answer here counts as an Oxford word. */
 function summarize(outcomes: readonly TestOutcome[]): TestSummary {
   const tested = BEFORE.tested + outcomes.length;
   const known = BEFORE.known + outcomes.filter((o) => o === "correct").length;
   return {
-    total: TOTAL,
-    tested,
-    estimate: { known, margin: BEFORE.margin },
-    untested: TOTAL - tested,
+    oxford: { total: OXFORD_TOTAL, tested, estimate: { known, margin: BEFORE.margin } },
+    others: { total: OTHERS_TOTAL, tested: BEFORE.othersTested, estimate: null },
+    untested: OXFORD_TOTAL + OTHERS_TOTAL - tested - BEFORE.othersTested,
     retestable: BEFORE.retestable,
     nextRetestOn: null,
   };

@@ -13,6 +13,7 @@ import {
   outcomeOf,
   pickTestSet,
   retestEligible,
+  TEST_SET_SIZE,
   type TestAnswerInput,
   type TestAnswerResult,
   type TestQuestion,
@@ -26,8 +27,9 @@ export async function getTestSummary(): Promise<TestSummary> {
 
 /**
  * Up to 50 questions: "new" draws from words never tested, "retest" from words
- * not known at their latest answer, tested at least seven days ago. Levels mix
- * at random; the distractors come from the whole visible list.
+ * not known at their latest answer, tested at least seven days ago. Oxford 3000
+ * words come first and other words fill the rest; levels mix at random. The
+ * distractors come from the whole visible list.
  */
 export async function startTestSet(mode: "new" | "retest"): Promise<TestQuestion[]> {
   if (mode !== "new" && mode !== "retest") return [];
@@ -41,6 +43,7 @@ export async function startTestSet(mode: "new" | "retest"): Promise<TestQuestion
         example: vocabCards.example,
         level: vocabCards.level,
         pos: vocabCards.pos,
+        oxford: vocabCards.oxford,
       })
       .from(vocabCards)
       .where(visibleCards(userId)),
@@ -56,7 +59,7 @@ export async function startTestSet(mode: "new" | "retest"): Promise<TestQuestion
   }
 
   const byId = new Map(cards.map((c) => [c.id, c]));
-  return pickTestSet(ids, Math.random).flatMap((id) => {
+  return pickTestSet(ids, Math.random, TEST_SET_SIZE, (id) => byId.get(id)?.oxford === true).flatMap((id) => {
     const card = byId.get(id);
     if (!card) return [];
     return [

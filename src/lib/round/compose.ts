@@ -32,7 +32,7 @@ export function planPatterns(input: {
   return { due, fresh, practice };
 }
 
-export type WordInfo = { id: string; level: VocabLevel; source: VocabSource };
+export type WordInfo = { id: string; level: VocabLevel; source: VocabSource; oxford: boolean };
 /** A word's vocabulary-test result; a word with no entry is untested. */
 export type TestStatus = "known" | "unknown";
 
@@ -44,14 +44,22 @@ export function wordTier(input: { dueDate?: string; test?: TestStatus; today: st
   return 4;
 }
 
-function preferred(card: WordInfo): boolean {
-  return card.source === "user" || card.level === "A2" || card.level === "B1";
+/** The user's own words and Oxford 3000 words come before the rest. */
+function inFocus(card: WordInfo): boolean {
+  return card.source === "user" || card.oxford;
+}
+
+/** A2–B1 first, then B2; A1 last, since an A2 learner knows most of it. */
+function levelRank(card: WordInfo): number {
+  if (card.level === "A2" || card.level === "B1") return 0;
+  return card.level === "B2" ? 1 : 2;
 }
 
 /**
  * The day's words, chosen from the words in the day's sentences: lowest tier
- * first, then the user's own words and A2–B1, then order of appearance. A short
- * list is topped up with other due words, oldest first.
+ * first, then the user's own words and Oxford 3000 words, then A2–B1, B2, A1,
+ * then order of appearance. A short list is topped up with other due words,
+ * oldest first.
  */
 export function pickRoundWords(input: {
   candidateIds: string[];
@@ -69,9 +77,10 @@ export function pickRoundWords(input: {
       id,
       order,
       tier: wordTier({ dueDate: input.dueDates.get(id), test: input.tests.get(id), today: input.today }),
-      preferred: preferred(input.cards.get(id)!),
+      focus: inFocus(input.cards.get(id)!),
+      level: levelRank(input.cards.get(id)!),
     }))
-    .sort((a, b) => a.tier - b.tier || Number(b.preferred) - Number(a.preferred) || a.order - b.order);
+    .sort((a, b) => a.tier - b.tier || Number(b.focus) - Number(a.focus) || a.level - b.level || a.order - b.order);
 
   const chosen = ranked.slice(0, size).map((w) => w.id);
   for (const id of input.otherDueIds) {

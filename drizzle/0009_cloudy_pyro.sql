@@ -1,0 +1,1 @@
+ALTER TABLE "vocab_cards" ADD COLUMN "oxford" boolean DEFAULT false NOT NULL;

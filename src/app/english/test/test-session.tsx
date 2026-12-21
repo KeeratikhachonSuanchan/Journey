@@ -146,11 +146,15 @@ export function TestSession({
               ) : (
                 <>
                   <div>
-                    {summary.estimate
-                      ? t.testEstimateOf(summary.estimate.known, summary.estimate.margin, summary.total)
+                    {summary.oxford.estimate
+                      ? t.testEstimateOf(
+                          summary.oxford.estimate.known,
+                          summary.oxford.estimate.margin,
+                          summary.oxford.total
+                        )
                       : t.testInvite}
                   </div>
-                  <div>{t.testTested(summary.tested, summary.total)}</div>
+                  <div>{t.testTested(summary.oxford.tested, summary.oxford.total)}</div>
                 </>
               )}
             </div>

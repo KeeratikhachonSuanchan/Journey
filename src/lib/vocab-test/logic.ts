@@ -23,10 +23,13 @@ export type TestQuestion = {
 };
 export type TestAnswerInput = { cardId: string; choice: string | null };
 export type TestAnswerResult = { ok: true; outcome: TestOutcome } | { ok: false };
+export type TestGroupSummary = { total: number; tested: number; estimate: { known: number; margin: number } | null };
 export type TestSummary = {
-  total: number;
-  tested: number;
-  estimate: { known: number; margin: number } | null;
+  /** Oxford 3000 words: the headline numbers. */
+  oxford: TestGroupSummary;
+  /** The rest of the list. */
+  others: TestGroupSummary;
+  /** Untested words of both kinds: new sets go on past the Oxford words. */
   untested: number;
   retestable: number;
   nextRetestOn: string | null;
@@ -87,6 +90,35 @@ export function nextRetestOn(rows: readonly TestResultRow[], today: string): str
   return formatDate(addDays(parseISO(earliest), RETEST_AFTER_DAYS));
 }
 
-export function pickTestSet(ids: readonly string[], rng: () => number, size = TEST_SET_SIZE): string[] {
-  return shuffle([...new Set(ids)], rng).slice(0, size);
+/** Each kind of word estimated on its own; the counts of what can be done next cover both. */
+export function summarizeTest(
+  totals: { oxford: number; others: number },
+  rows: readonly (TestResultRow & { oxford: boolean })[],
+  today: string
+): TestSummary {
+  const group = (total: number, own: readonly TestResultRow[]): TestGroupSummary => ({
+    total,
+    tested: own.length,
+    estimate: estimateKnown(total, own),
+  });
+  return {
+    oxford: group(totals.oxford, rows.filter((r) => r.oxford)),
+    others: group(totals.others, rows.filter((r) => !r.oxford)),
+    untested: Math.max(0, totals.oxford + totals.others - rows.length),
+    retestable: retestEligible(rows, today).length,
+    nextRetestOn: nextRetestOn(rows, today),
+  };
+}
+
+/** Up to `size` distinct ids at random, the preferred ones (Oxford words) first. */
+export function pickTestSet(
+  ids: readonly string[],
+  rng: () => number,
+  size = TEST_SET_SIZE,
+  preferred: (id: string) => boolean = () => false
+): string[] {
+  const unique = [...new Set(ids)];
+  const first = shuffle(unique.filter(preferred), rng);
+  const rest = shuffle(unique.filter((id) => !preferred(id)), rng);
+  return [...first, ...rest].slice(0, size);
 }

@@ -26,6 +26,8 @@ const VocabCardSchema = z.object({
   example: z.string().min(1),
   source: z.enum(["user", "common"]),
   pos: z.string().optional(),
+  // An Oxford 3000 headword; leave it out for any other word.
+  oxford: z.boolean().optional(),
 });
 
 type ParsedCard = z.infer<typeof VocabCardSchema>;
@@ -121,10 +123,10 @@ async function main() {
     const chunk = cards.slice(i, i + CHUNK);
     const commonRows = chunk
       .filter((c) => c.source === "common")
-      .map((c) => ({ ...c, userId: null }));
+      .map((c) => ({ ...c, oxford: c.oxford ?? false, userId: null }));
     const userRows = chunk
       .filter((c) => c.source === "user")
-      .map((c) => ({ ...c, userId: SEED_USER_ID }));
+      .map((c) => ({ ...c, oxford: c.oxford ?? false, userId: SEED_USER_ID }));
 
     if (commonRows.length > 0) {
       // Batch files are the source of truth for catalog content — a corrected
@@ -143,6 +145,7 @@ async function main() {
             level: sql`excluded.level`,
             example: sql`excluded.example`,
             pos: sql`excluded.pos`,
+            oxford: sql`excluded.oxford`,
           },
         });
       commonCount += commonRows.length;
@@ -150,7 +153,11 @@ async function main() {
 
     if (userRows.length > 0) {
       // The 61 supplied user words are verified; never overwrite user edits.
-      await db.insert(vocabCards).values(userRows).onConflictDoNothing();
+      // Only the Oxford mark, which the user never edits, follows the file.
+      await db
+        .insert(vocabCards)
+        .values(userRows)
+        .onConflictDoUpdate({ target: vocabCards.id, set: { oxford: sql`excluded.oxford` } });
       userCount += userRows.length;
     }
 
