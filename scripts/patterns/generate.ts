@@ -8,6 +8,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { connect, readCards, readPatterns, PATTERNS_FILE } from "./load";
 import { validatePatterns, type Pattern } from "../../src/lib/patterns/content";
+import { vocabularyList } from "../../src/lib/patterns/word-list";
 import { BACKGROUNDS, OBJECTS, POSES, PERSON_COLORS, BADGES } from "../../src/lib/patterns/scene";
 
 const BATCH = 5;
@@ -47,7 +48,7 @@ Rules:
 - The frame is something a person really says, and works with all six fillings.
 - "en" is exactly the frame with each ___ replaced, in order, by the entries of "slots". Check spelling, spacing and punctuation character by character.
 - "th" is natural spoken Thai, the way a Thai person would actually say it. The learner is a man: every "th" ends with ครับ (never ค่ะ or คะ), and "I" is ผม, never ฉัน.
-- Every sentence uses at least one word from the vocabulary list inside a slot (the word itself or its plural, not another form). List the ids of those words in "vocabCardIds". Prefer the ids starting with "u" (the learner's own words) whenever they fit naturally.
+- Every sentence uses at least one word from the vocabulary list inside a slot (the word itself or its plural, not another form). List the ids of those words in "vocabCardIds". Use the preferred words (the learner's own and Oxford 3000) whenever they fit naturally, and the other words only where none of them fits.
 - The first sentence is the model the learner sees first: the clearest, most typical one.
 - The six sentences differ in meaning, not just in a number.
 - Spread the topics across work, travel and smalltalk.
@@ -75,11 +76,7 @@ async function main() {
 
   const { client, db } = connect();
   const cards = await readCards(db).finally(() => client.end());
-  const wordList = cards
-    .filter((c) => c.source === "user" || c.level === "A2" || c.level === "B1")
-    .sort((a, b) => Number(b.source === "user") - Number(a.source === "user") || a.id.localeCompare(b.id))
-    .map((c) => `${c.id} ${c.word}`)
-    .join("\n");
+  const wordList = vocabularyList(cards);
 
   const anthropic = new Anthropic();
   let emptyBatches = 0;

@@ -31,6 +31,7 @@ export async function readCards(db: ReturnType<typeof connect>["db"]) {
       meaning: vocabCards.meaning,
       level: vocabCards.level,
       source: vocabCards.source,
+      oxford: vocabCards.oxford,
     })
     .from(vocabCards)
     .where(or(eq(vocabCards.userId, SEED_USER_ID), inArray(vocabCards.source, ["common"])));
