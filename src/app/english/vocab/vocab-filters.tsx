@@ -6,15 +6,17 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useT } from "@/lib/i18n/context";
 import type { VocabLevel, VocabSource } from "@/db/schema";
+import type { WordStatus } from "@/lib/vocab-test/logic";
 
 export function VocabFilters({
   initial,
 }: {
-  initial: { level?: VocabLevel; source?: VocabSource; q?: string };
+  initial: { level?: VocabLevel; source?: VocabSource; test?: WordStatus; q?: string };
 }) {
   const dict = useT();
   const t = dict.english;
   const sourceLabels = dict.enums.vocabSource;
+  const statusLabels = dict.enums.wordStatus;
   const router = useRouter();
   const pathname = usePathname();
   const [q, setQ] = useState(initial.q ?? "");
@@ -41,6 +43,12 @@ export function VocabFilters({
 
   const levelItems = { all: t.allLevels, A1: "A1", A2: "A2", B1: "B1", B2: "B2" };
   const sourceItems = { all: t.allSources, user: sourceLabels.user, common: sourceLabels.common };
+  const testItems = {
+    all: t.allTestResults,
+    known: statusLabels.known,
+    unknown: statusLabels.unknown,
+    untested: statusLabels.untested,
+  };
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Input
@@ -75,6 +83,22 @@ export function VocabFilters({
         </SelectTrigger>
         <SelectContent>
           {Object.entries(sourceItems).map(([value, label]) => (
+            <SelectItem key={value} value={value}>
+              {label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <Select
+        items={testItems}
+        value={initial.test ?? "all"}
+        onValueChange={(v) => updateParams({ test: v === "all" ? undefined : (v as string) })}
+      >
+        <SelectTrigger size="sm">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {Object.entries(testItems).map(([value, label]) => (
             <SelectItem key={value} value={value}>
               {label}
             </SelectItem>

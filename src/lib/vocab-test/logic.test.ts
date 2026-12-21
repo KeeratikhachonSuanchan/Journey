@@ -4,6 +4,7 @@ import {
   estimateKnown,
   nextRetestOn,
   outcomeOf,
+  parseWordStatus,
   pickTestSet,
   retestEligible,
   wordStatus,
@@ -89,4 +90,14 @@ test("outcome and status", () => {
   assert.equal(wordStatus("wrong"), "unknown");
   assert.equal(wordStatus("dont_know"), "unknown");
   assert.equal(wordStatus(undefined), "untested");
+});
+
+test("only a real status name in ?test= becomes a filter", () => {
+  assert.equal(parseWordStatus("known"), "known");
+  assert.equal(parseWordStatus("unknown"), "unknown");
+  assert.equal(parseWordStatus("untested"), "untested");
+  assert.equal(parseWordStatus("all"), undefined);
+  assert.equal(parseWordStatus("Known"), undefined);
+  assert.equal(parseWordStatus(["known", "unknown"]), undefined);
+  assert.equal(parseWordStatus(undefined), undefined);
 });

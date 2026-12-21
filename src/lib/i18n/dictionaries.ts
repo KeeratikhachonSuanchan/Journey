@@ -216,6 +216,11 @@ export interface Dictionary {
       user: string;
       common: string;
     };
+    wordStatus: {
+      known: string;
+      unknown: string;
+      untested: string;
+    };
   };
   english: {
     title: string;
@@ -254,6 +259,7 @@ export interface Dictionary {
     searchPlaceholder: string;
     allLevels: string;
     allSources: string;
+    allTestResults: string;
     resultCount: (n: number) => string;
     noResults: string;
     prev: string;
@@ -552,6 +558,11 @@ export const en: Dictionary = {
       user: "My words",
       common: "Common",
     },
+    wordStatus: {
+      known: "Known",
+      unknown: "Not known yet",
+      untested: "Not tested",
+    },
   },
   english: {
     title: "English",
@@ -590,7 +601,8 @@ export const en: Dictionary = {
     searchPlaceholder: "Search words...",
     allLevels: "All levels",
     allSources: "All sources",
-    resultCount: (n: number) => `${n} words`,
+    allTestResults: "All test results",
+    resultCount: (n: number) => `${n.toLocaleString("en-US")} words`,
     noResults: "No words match these filters.",
     prev: "Previous",
     next: "Next",
@@ -890,6 +902,11 @@ export const th: Dictionary = {
       user: "คำของฉัน",
       common: "คำทั่วไป",
     },
+    wordStatus: {
+      known: "รู้แล้ว",
+      unknown: "ยังไม่รู้",
+      untested: "ยังไม่ได้ทดสอบ",
+    },
   },
   english: {
     title: "ภาษาอังกฤษ",
@@ -928,7 +945,8 @@ export const th: Dictionary = {
     searchPlaceholder: "ค้นหาคำศัพท์...",
     allLevels: "ทุกระดับ",
     allSources: "ทุกแหล่งที่มา",
-    resultCount: (n: number) => `${n} คำ`,
+    allTestResults: "ทุกผลทดสอบ",
+    resultCount: (n: number) => `${n.toLocaleString("en-US")} คำ`,
     noResults: "ไม่พบคำศัพท์ที่ตรงกับตัวกรองนี้",
     prev: "ก่อนหน้า",
     next: "ถัดไป",

@@ -27,7 +27,7 @@ import { SESSION_LIMIT, MASTERED_BOX, BROWSE_PAGE_SIZE } from "@/lib/srs/config"
 import { computeStreak } from "@/lib/streak";
 import { monthGrid, monthParam, parseMonthParam, streakSummary } from "@/lib/round/days";
 import { loadCountedDays, loadRoundStatus } from "@/lib/round/queries";
-import type { TestSummary } from "@/lib/vocab-test/logic";
+import { parseWordStatus, wordStatus, type TestSummary, type WordStatus } from "@/lib/vocab-test/logic";
 import { loadTestSummary } from "@/lib/vocab-test/queries";
 import { newPatternLimit, nextPosition } from "@/lib/patterns/session";
 import { sceneSchema, type Scene } from "@/lib/patterns/scene";
@@ -63,11 +63,13 @@ export type BrowseRow = {
   level: VocabLevel;
   pos: string | null;
   source: VocabSource;
+  testStatus: WordStatus;
 };
 
 export type BrowseFilters = {
   level?: VocabLevel;
   source?: VocabSource;
+  test?: WordStatus;
   q?: string;
   page?: number;
 };
@@ -274,10 +276,19 @@ export async function getVocabList(
   const page = Math.max(1, filters.page ?? 1);
   const pageSize = BROWSE_PAGE_SIZE;
 
+  // Callable by a direct POST, so the status is checked again here.
+  const test = parseWordStatus(filters.test);
+
   const conditions = [visibleCards(userId)];
   if (filters.level) conditions.push(eq(vocabCards.level, filters.level));
   if (filters.source) conditions.push(eq(vocabCards.source, filters.source));
   if (filters.q) conditions.push(ilike(vocabCards.word, `%${filters.q}%`));
+  if (test === "known") conditions.push(eq(vocabTestResults.lastResult, "correct"));
+  if (test === "unknown") conditions.push(inArray(vocabTestResults.lastResult, ["wrong", "dont_know"]));
+  if (test === "untested") conditions.push(isNull(vocabTestResults.id));
+
+  // This user's latest test answer for the card, if any (at most one row per user and card).
+  const testResult = and(eq(vocabTestResults.cardId, vocabCards.id), eq(vocabTestResults.userId, userId));
 
   const [rows, [matchRow]] = await Promise.all([
     db
@@ -289,8 +300,10 @@ export async function getVocabList(
         level: vocabCards.level,
         pos: vocabCards.pos,
         source: vocabCards.source,
+        lastResult: vocabTestResults.lastResult,
       })
       .from(vocabCards)
+      .leftJoin(vocabTestResults, testResult)
       .where(and(...conditions))
       .orderBy(asc(vocabCards.level), asc(vocabCards.word))
       .limit(pageSize)
@@ -298,10 +311,16 @@ export async function getVocabList(
     db
       .select({ n: count() })
       .from(vocabCards)
+      .leftJoin(vocabTestResults, testResult)
       .where(and(...conditions)),
   ]);
 
-  return { rows, total: matchRow.n, page, pageSize };
+  return {
+    rows: rows.map(({ lastResult, ...row }) => ({ ...row, testStatus: wordStatus(lastResult ?? undefined) })),
+    total: matchRow.n,
+    page,
+    pageSize,
+  };
 }
 
 // ---- mutations ----

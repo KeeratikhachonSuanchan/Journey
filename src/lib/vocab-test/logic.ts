@@ -43,6 +43,11 @@ export function wordStatus(lastResult: TestOutcome | undefined): WordStatus {
   return lastResult === "correct" ? "known" : "unknown";
 }
 
+/** A `?test=` value (or any untrusted input) as a status filter; anything else means no filter. */
+export function parseWordStatus(value: unknown): WordStatus | undefined {
+  return value === "known" || value === "unknown" || value === "untested" ? value : undefined;
+}
+
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 /**
