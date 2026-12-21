@@ -5,6 +5,18 @@ import { shuffle } from "../quiz/distractors";
 const LEADING = /^["“‘(]+/;
 const TRAILING = /[.,!?;:"”’)…]+$/;
 
+/**
+ * Words the Thai sentence rarely tells apart (a/the, my/your, this/that,
+ * some/any). As the extra tile one could make an equally good sentence that is
+ * marked wrong, so they are never borrowed.
+ */
+const SWAPPABLE = new Set([
+  "a", "an", "the",
+  "my", "your", "his", "her", "its", "our", "their",
+  "this", "that", "these", "those",
+  "some", "any",
+]);
+
 /** Words split on spaces; contractions ("I'm") and hyphenated words stay whole. */
 export function tokenize(sentence: string): string[] {
   return sentence
@@ -24,7 +36,7 @@ export function buildTiles(
   const others: string[] = [];
   for (const word of otherSentences.flatMap(tokenize)) {
     const key = word.toLowerCase();
-    if (inAnswer.has(key) || seen.has(key)) continue;
+    if (inAnswer.has(key) || seen.has(key) || SWAPPABLE.has(key)) continue;
     seen.add(key);
     others.push(word);
   }

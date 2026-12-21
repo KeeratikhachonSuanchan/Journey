@@ -27,6 +27,14 @@ test("tiles hold the answer plus one word from another sentence", () => {
 test("no distractor when every other word is already in the answer", () =>
   assert.equal(buildTiles("Can I book a room?", ["can I book a ROOM"], seededRng("t")).tiles.length, 5));
 
+test("the extra tile is never a word the Thai prompt cannot tell apart, like the for a", () => {
+  // "Can I book the room?" fits the same Thai sentence, so it must not be markable wrong.
+  const swappable = "The an my your his her its our their this that these those some any";
+  assert.equal(buildTiles("Can I book a room?", [swappable], seededRng("t")).tiles.length, 5);
+  const { tiles } = buildTiles("Can I book a room?", ["Can I book the table?"], () => 0);
+  assert.ok(tiles.includes("table") && !tiles.includes("the"), tiles.join(" "));
+});
+
 test("checking ignores case but not order", () => {
   assert.equal(checkTiles(["The", "cat", "saw", "the", "dog"], ["the", "cat", "saw", "The", "dog"]), true);
   assert.equal(checkTiles(["a", "b"], ["b", "a"]), false);
