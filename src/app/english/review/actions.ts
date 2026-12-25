@@ -20,7 +20,7 @@ import { formatDate, today } from "@/lib/dates";
 import { sceneSchema } from "@/lib/patterns/scene";
 import { seededRng } from "@/lib/quiz/distractors";
 import { pickRoundWords, planPatterns, type TestStatus, type WordInfo } from "@/lib/round/compose";
-import { streakSummary } from "@/lib/round/days";
+import { streakSummary, weekOf } from "@/lib/round/days";
 import { assemblePlan, candidateWordIds, type PlanCard, type PlanPattern, type PlanSentence } from "@/lib/round/plan";
 import {
   acceptAttempt,
@@ -193,7 +193,8 @@ export async function getTodayRound(): Promise<TodayRound | null> {
     if (!row) return null;
   }
 
-  const { streak, total } = streakSummary(await loadCountedDays(userId), today());
+  const days = await loadCountedDays(userId);
+  const { streak, total } = streakSummary(days, today());
   return {
     day: row.day,
     plan: row.plan,
@@ -201,6 +202,7 @@ export async function getTodayRound(): Promise<TodayRound | null> {
     finished: row.finishedAt !== null,
     streakBefore: streak,
     totalBefore: total,
+    week: weekOf(row.day, days),
   };
 }
 

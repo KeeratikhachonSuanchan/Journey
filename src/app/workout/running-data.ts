@@ -23,15 +23,11 @@ export type RunPhase = {
 export const runHeroSub =
   "แผนซ้อม 16 สัปดาห์สำหรับ John — เริ่มหลังกลับจากทะเล สิงหาคม 2026 มุ่งสู่เส้นชัย 21.1 กม. ปลายเดือนพฤศจิกายน โดยไม่ทิ้งเตะบอลวันพฤหัสและเข่าซ้ายที่ผ่าน ACL";
 
-export const runHeroStats: { value: string; label: string; className?: string }[] = [
+export const runHeroStats: { value: string; label: string }[] = [
   { value: "16 สัปดาห์", label: "Total Weeks" },
   { value: "3 ครั้ง", label: "Runs / Week" },
   { value: "10K @ 7'/km", label: "Base Fitness" },
-  {
-    value: "21.1 กม. — พ.ย. 2026",
-    label: "Race Goal",
-    className: "text-primary",
-  },
+  { value: "21.1 กม. — พ.ย. 2026", label: "Race Goal" },
 ];
 
 export const runPhases: RunPhase[] = [

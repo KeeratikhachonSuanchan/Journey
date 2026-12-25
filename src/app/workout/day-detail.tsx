@@ -1,56 +1,57 @@
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { cn } from "@/lib/utils";
-import type { DualModeDay, SingleModeDay } from "./data";
-import { dayColorClasses } from "./colors";
-import { ExerciseTable } from "./exercise-table";
-import { SessionTable } from "./session-table";
+import type { DualModeDay, Exercise, SingleModeDay } from "./data";
+import { PlanList, type PlanRow } from "./plan-list";
 
-export function DayDetail({ day }: { day: DualModeDay | SingleModeDay }) {
-  const colors = dayColorClasses[day.color];
+export type Place = "home" | "gym";
 
+const exerciseRows = (exercises: Exercise[]): PlanRow[] =>
+  exercises.map(({ name, sets, ...rest }) => ({ title: name, amount: sets, ...rest }));
+
+/** One day's workout. Where it is done is kept by the caller, so it stays when the day changes. */
+export function DayDetail({
+  day,
+  place,
+  onPlaceChange,
+}: {
+  day: DualModeDay | SingleModeDay;
+  place: Place;
+  onPlaceChange: (place: Place) => void;
+}) {
   return (
-    <Card className={cn("border", colors.border)}>
-      <CardHeader className="flex-row items-center gap-3 border-b pb-4">
-        <span className={cn("size-2.5 shrink-0 rounded-full", colors.dot)} />
+    <Card>
+      <CardContent className="space-y-4">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="text-base font-semibold tracking-tight text-foreground">
-              {day.title}
-            </span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <h2 className="text-lg font-semibold">{day.title}</h2>
+            <Badge variant="outline">{day.badge}</Badge>
             {day.kind === "dual" && day.aclAware && (
-              <Badge variant="outline" className="border-warning/40 text-warning">
+              <Badge variant="outline" className="border-warning/50 text-warning">
                 ACL Aware
               </Badge>
             )}
           </div>
-          <p className="text-xs text-muted-foreground">{day.subtitle}</p>
+          <p className="text-muted-foreground">{day.subtitle}</p>
         </div>
-      </CardHeader>
-      <CardContent className="pt-4">
         {day.kind === "dual" ? (
-          <Tabs defaultValue="home">
-            <TabsList>
-              <TabsTrigger value="home">🏠 ที่ห้อง</TabsTrigger>
-              <TabsTrigger value="gym">🏢 ฟิตเนสคอนโด</TabsTrigger>
+          <Tabs value={place} onValueChange={onPlaceChange} className="gap-4">
+            <TabsList className="w-full sm:w-fit">
+              <TabsTrigger value="home">ที่ห้อง</TabsTrigger>
+              <TabsTrigger value="gym">ฟิตเนสคอนโด</TabsTrigger>
             </TabsList>
-            <TabsContent value="gym" className="mt-4">
-              <ExerciseTable exercises={day.gym} />
+            <TabsContent value="home">
+              <PlanList rows={exerciseRows(day.home)} />
             </TabsContent>
-            <TabsContent value="home" className="mt-4">
-              <ExerciseTable exercises={day.home} />
+            <TabsContent value="gym">
+              <PlanList rows={exerciseRows(day.gym)} />
             </TabsContent>
           </Tabs>
         ) : (
-          <div className="space-y-4">
-            <SessionTable columns={day.columns} rows={day.rows} />
-            {day.tip && (
-              <div className="rounded-md border border-emerald-500/25 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-400">
-                {day.tip}
-              </div>
-            )}
-          </div>
+          <>
+            <PlanList rows={day.rows.map(({ label, duration, note }) => ({ title: label, amount: duration, note }))} />
+            {day.tip && <p className="border-t pt-3.5">{day.tip}</p>}
+          </>
         )}
       </CardContent>
     </Card>

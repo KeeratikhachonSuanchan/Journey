@@ -2,65 +2,54 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
-import { ThemeToggle } from "./theme-toggle";
-import { LocaleToggle } from "./locale-toggle";
-import { LiveClock } from "./live-clock";
-import { MobileNav } from "./mobile-nav";
 import { useT } from "@/lib/i18n/context";
+import { cn } from "@/lib/utils";
+import { LiveClock } from "./live-clock";
+import { LocaleToggle } from "./locale-toggle";
+import { SECTIONS, sectionOf } from "./sections";
+import { ThemeToggle } from "./theme-toggle";
 
+/**
+ * The top bar. `data-section` is what gives the whole page its line colour
+ * (globals.css). On a phone the links live in BottomNav instead.
+ */
 export function Nav() {
-  const pathname = usePathname();
-  const t = useT();
-
-  const links = [
-    { href: "/dashboard", label: t.nav.dashboard },
-    { href: "/finance", label: t.nav.finance },
-    { href: "/today", label: t.nav.today },
-    { href: "/goals", label: t.nav.goals },
-    { href: "/workout", label: t.nav.workout },
-    { href: "/english", label: t.nav.english },
-  ];
+  const t = useT().nav;
+  const section = sectionOf(usePathname());
 
   return (
-    <header className="border-b border-border/60 bg-background/80 backdrop-blur-md sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 flex items-center h-14 gap-6">
-        <Link
-          href="/dashboard"
-          className="font-bold text-lg tracking-tight text-primary"
-        >
+    <header
+      data-chrome
+      data-section={section}
+      className="sticky top-0 z-40 bg-background pt-[env(safe-area-inset-top)] md:border-b"
+    >
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 md:h-16 md:px-6">
+        <Link href="/dashboard" className="flex h-11 items-center text-lg font-bold">
           Journey
         </Link>
-        <nav className="hidden flex-1 gap-1 md:flex">
-          {links.map((link) => {
-            const active =
-              pathname === link.href || pathname.startsWith(link.href + "/");
+        <nav aria-label={t.main} className="hidden flex-1 md:flex">
+          {SECTIONS.map(({ key, href }) => {
+            const active = key === section;
             return (
               <Link
-                key={link.href}
-                href={link.href}
+                key={key}
+                href={href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative px-3 py-1.5 text-sm font-medium transition-colors",
-                  active
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+                  "flex h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold whitespace-nowrap transition-colors",
+                  active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                 )}
               >
-                {link.label}
-                {active && (
-                  <span className="absolute inset-x-1 -bottom-[calc(0.5rem+1px)] h-0.5 rounded-full bg-primary" />
-                )}
+                {active && <span aria-hidden className="size-3.5 rounded-full border-[3.5px] border-primary" />}
+                {t[key]}
               </Link>
             );
           })}
         </nav>
-        <div className="hidden items-center gap-1 md:flex">
-          <LiveClock />
+        <div className="ml-auto flex items-center">
+          <LiveClock className="mr-2 hidden lg:flex" />
           <LocaleToggle />
           <ThemeToggle />
-        </div>
-        <div className="flex flex-1 justify-end md:hidden">
-          <MobileNav links={links} />
         </div>
       </div>
     </header>

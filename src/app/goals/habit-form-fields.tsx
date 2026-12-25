@@ -1,22 +1,18 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Chips } from "@/components/ui/chips";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { useT } from "@/lib/i18n/context";
 import type { Goal, Habit } from "@/db/schema";
+import { useT } from "@/lib/i18n/context";
+import { cn } from "@/lib/utils";
+import { GoalSelect } from "./goal-select";
 
 // Displayed Monday-first (matches the app's Monday-based week), stored as
 // 0=Sunday..6=Saturday to match Date.getDay() (see habits.daysOfWeek).
-const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
+const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0] as const;
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
 const WEEKDAYS = [1, 2, 3, 4, 5];
 const WEEKENDS = [0, 6];
@@ -40,6 +36,11 @@ export function HabitFormFields({
   const [selectedDays, setSelectedDays] = useState<number[]>(
     defaultValues?.daysOfWeek?.length ? defaultValues.daysOfWeek : ALL_DAYS
   );
+  const presets = [
+    { label: t.goals.everyDay, days: ALL_DAYS },
+    { label: t.goals.weekdays, days: WEEKDAYS },
+    { label: t.goals.weekends, days: WEEKENDS },
+  ];
 
   function toggleDay(day: number) {
     setSelectedDays((prev) => {
@@ -52,8 +53,8 @@ export function HabitFormFields({
 
   return (
     <>
-      <div>
-        <Label htmlFor={`${id}-title`}>{t.goals.goalTitle}</Label>
+      <div className="space-y-1.5">
+        <Label htmlFor={`${id}-title`}>{t.goals.habitTitle}</Label>
         <Input
           id={`${id}-title`}
           name="title"
@@ -62,112 +63,74 @@ export function HabitFormFields({
           required
         />
       </div>
-      <div>
-        <Label htmlFor="cadence">{t.goals.cadence}</Label>
-        <Select
-          name="cadence"
-          required
-          defaultValue={defaultValues?.cadence ?? "daily"}
-          items={{
-            daily: t.enums.cadence.daily,
-            weekly: t.enums.cadence.weekly,
-            monthly: t.enums.cadence.monthly,
-            quarterly: t.enums.cadence.quarterly,
-          }}
-        >
-          <SelectTrigger>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="daily">{t.enums.cadence.daily}</SelectItem>
-            <SelectItem value="weekly">{t.enums.cadence.weekly}</SelectItem>
-            <SelectItem value="monthly">{t.enums.cadence.monthly}</SelectItem>
-            <SelectItem value="quarterly">{t.enums.cadence.quarterly}</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-      <div>
-        <Label htmlFor={`${id}-durationMinutes`}>
-          {t.goals.duration} <span className="text-muted-foreground">({t.common.optional})</span>
-        </Label>
-        <Input
-          id={`${id}-durationMinutes`}
-          name="durationMinutes"
-          type="number"
-          min={1}
-          placeholder={t.goals.durationPlaceholder}
-          defaultValue={defaultValues?.durationMinutes ?? undefined}
-        />
-      </div>
-      <div>
-        <Label>{t.goals.daysOfWeek}</Label>
-        <div className="flex flex-wrap gap-2 mt-1">
-          <Button
-            type="button"
-            size="sm"
-            variant={sameDays(selectedDays, ALL_DAYS) ? "default" : "outline"}
-            onClick={() => setSelectedDays(ALL_DAYS)}
-          >
-            {t.goals.everyDay}
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            variant={sameDays(selectedDays, WEEKDAYS) ? "default" : "outline"}
-            onClick={() => setSelectedDays(WEEKDAYS)}
-          >
-            {t.goals.weekdays}
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            variant={sameDays(selectedDays, WEEKENDS) ? "default" : "outline"}
-            onClick={() => setSelectedDays(WEEKENDS)}
-          >
-            {t.goals.weekends}
-          </Button>
+      <Chips<Habit["cadence"]>
+        name="cadence"
+        label={t.goals.cadence}
+        options={(["daily", "weekly", "monthly", "quarterly"] as const).map((value) => ({
+          value,
+          label: t.enums.cadence[value],
+        }))}
+        defaultValue={defaultValues?.cadence ?? "daily"}
+        required
+      />
+      <fieldset className="min-w-0">
+        <legend className="mb-1.5 text-sm font-medium">{t.goals.daysOfWeek}</legend>
+        {/* The week as seven stops: the filled ones are the days it comes up on. */}
+        <div className="grid grid-cols-7">
+          {DAY_ORDER.map((day) => {
+            const on = selectedDays.includes(day);
+            return (
+              <button
+                key={day}
+                type="button"
+                aria-pressed={on}
+                onClick={() => toggleDay(day)}
+                className={cn(
+                  "mx-auto grid aspect-square w-full max-w-11 cursor-pointer place-items-center rounded-full border-[1.5px] text-sm font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  on ? "border-primary bg-primary text-primary-foreground" : "border-input hover:bg-foreground/6"
+                )}
+              >
+                {t.enums.dayOfWeek[day]}
+              </button>
+            );
+          })}
         </div>
-        <div className="flex flex-wrap gap-1 mt-2">
-          {DAY_ORDER.map((day) => (
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {presets.map(({ label, days }) => (
             <Button
-              key={day}
+              key={label}
               type="button"
               size="sm"
-              variant={selectedDays.includes(day) ? "default" : "outline"}
-              onClick={() => toggleDay(day)}
+              variant="outline"
+              aria-pressed={sameDays(selectedDays, days)}
+              className="aria-pressed:border-primary aria-pressed:text-primary"
+              onClick={() => setSelectedDays(days)}
             >
-              {t.enums.dayOfWeek[day as keyof typeof t.enums.dayOfWeek]}
+              {label}
             </Button>
           ))}
         </div>
         {selectedDays.map((day) => (
           <input key={day} type="hidden" name="daysOfWeek" value={day} />
         ))}
+      </fieldset>
+      <div className="space-y-1.5">
+        <Label htmlFor={`${id}-durationMinutes`}>
+          {t.goals.duration}{" "}
+          <span className="font-normal text-muted-foreground">({t.common.optional})</span>
+        </Label>
+        <Input
+          id={`${id}-durationMinutes`}
+          name="durationMinutes"
+          type="number"
+          inputMode="numeric"
+          min={1}
+          placeholder={t.goals.durationPlaceholder}
+          defaultValue={defaultValues?.durationMinutes ?? undefined}
+        />
       </div>
       {linkableGoals.length > 0 && (
-        <div>
-          <Label htmlFor="goalId">{t.goals.linkToGoal}</Label>
-          <Select
-            name="goalId"
-            defaultValue={defaultValues?.goalId ?? "none"}
-            items={{
-              none: t.goals.none,
-              ...Object.fromEntries(linkableGoals.map((g) => [g.id, g.title])),
-            }}
-          >
-            <SelectTrigger className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="none">{t.goals.none}</SelectItem>
-              {linkableGoals.map((g) => (
-                <SelectItem key={g.id} value={g.id}>
-                  {g.title}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+        <GoalSelect name="goalId" goals={linkableGoals} defaultValue={defaultValues?.goalId} />
       )}
     </>
   );

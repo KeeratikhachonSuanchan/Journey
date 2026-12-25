@@ -1,16 +1,21 @@
-import { SkeletonPage, SkeletonHeader, SkeletonRows } from "@/components/page-skeletons";
+import { SkeletonHeader, SkeletonPage, SkeletonTabs } from "@/components/page-skeletons";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Loading() {
   return (
-    <SkeletonPage>
+    <SkeletonPage className="space-y-5">
       <SkeletonHeader />
-      <div className="flex items-center justify-between gap-2">
-        <Skeleton className="h-9 w-72 max-w-full" />
-        <Skeleton className="h-8 w-28" />
+      <SkeletonTabs />
+      <Skeleton className="h-11 w-full rounded-lg sm:w-72" />
+      <Skeleton className="h-11 w-80 max-w-full rounded-full" />
+      <div className="divide-y border-t">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <div key={i} className="space-y-2 py-4">
+            <Skeleton className="h-5 w-32" />
+            <Skeleton className="h-4 w-1/2" />
+          </div>
+        ))}
       </div>
-      <Skeleton className="h-4 w-24" />
-      <SkeletonRows rows={8} />
     </SkeletonPage>
   );
 }

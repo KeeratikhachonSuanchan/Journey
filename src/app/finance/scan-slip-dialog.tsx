@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { SaveError } from "@/components/save-error";
 import { ScanIcon } from "lucide-react";
 import { extractSlipData, type SlipExtraction } from "./actions";
 import { useT } from "@/lib/i18n/context";
@@ -65,14 +66,18 @@ export function ScanSlipDialog({
     setLoading(true);
     setFailed(false);
 
-    const resized = await resizeImage(file);
-    const formData = new FormData();
-    formData.append("slipImage", resized, "slip.jpg");
-
-    const result = await extractSlipData(formData);
+    let result: SlipExtraction | null = null;
+    try {
+      const resized = await resizeImage(file);
+      const formData = new FormData();
+      formData.append("slipImage", resized, "slip.jpg");
+      result = await extractSlipData(formData);
+    } catch {
+      // Not a picture the browser can open, or no connection: same advice as an unreadable slip.
+    }
     setLoading(false);
 
-    if (!result.amount && !result.occurredOn && !result.note) {
+    if (!result || (!result.amount && !result.occurredOn && !result.note)) {
       setFailed(true);
       return;
     }
@@ -98,7 +103,7 @@ export function ScanSlipDialog({
         <DialogHeader>
           <DialogTitle>{t.finance.scanSlipDialogTitle}</DialogTitle>
         </DialogHeader>
-        <div>
+        <div className="space-y-1.5">
           <Label htmlFor="slip-upload">{t.finance.scanSlipUploadLabel}</Label>
           <Input
             id="slip-upload"
@@ -111,9 +116,7 @@ export function ScanSlipDialog({
             }}
           />
         </div>
-        {failed && (
-          <p className="text-sm text-destructive">{t.finance.scanSlipFailed}</p>
-        )}
+        {failed && <SaveError>{t.finance.scanSlipFailed}</SaveError>}
         <DialogFooter>
           <DialogClose render={<Button variant="outline" />}>
             {t.common.cancel}

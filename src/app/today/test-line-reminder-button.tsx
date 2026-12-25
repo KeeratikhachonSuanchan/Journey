@@ -18,24 +18,20 @@ export function TestLineReminderButton() {
         setResult(
           sent ? t.today.testReminderSent(pending) : t.today.testReminderNothingPending
         );
-      } catch (err) {
-        setResult(err instanceof Error ? err.message : t.today.testReminderFailed);
+      } catch {
+        setResult(t.today.testReminderFailed);
       }
     });
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        onClick={handleClick}
-        disabled={isPending}
-      >
+    <div className="flex flex-wrap items-center gap-2">
+      <Button type="button" variant="outline" onClick={handleClick} disabled={isPending}>
         {isPending ? t.today.testReminderSending : t.today.testReminderButton}
       </Button>
-      {result && <span className="text-xs text-muted-foreground">{result}</span>}
+      <span role="status" className="text-sm text-muted-foreground">
+        {result}
+      </span>
     </div>
   );
 }

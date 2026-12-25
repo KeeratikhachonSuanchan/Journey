@@ -6,4 +6,4 @@
 // BOX_INTERVALS_DAYS in ./srs-logic.
 export const MASTERED_BOX = 6;
 
-export const BROWSE_PAGE_SIZE = 50;
+export const BROWSE_PAGE_SIZE = 30;

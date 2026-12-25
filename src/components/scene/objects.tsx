@@ -5,10 +5,10 @@ const wood = "var(--scene-wood)";
 const paper = "var(--scene-paper)";
 const ink = "var(--scene-ink)";
 const skin = "var(--scene-skin)";
-const primary = "var(--primary)";
-const teal = "var(--chart-2)";
+const accent = "var(--scene-accent)";
+const orange = "var(--chart-2)";
 const red = "var(--chart-3)";
-const purple = "var(--chart-4)";
+const green = "var(--chart-4)";
 const blue = "var(--chart-5)";
 const gray = "var(--muted-foreground)";
 
@@ -31,7 +31,7 @@ export const OBJECT_ART: Record<ObjectId, ReactNode> = {
     </g>
   ),
   key: (
-    <g fill="none" stroke={primary} strokeWidth="8" strokeLinecap="round">
+    <g fill="none" stroke={accent} strokeWidth="8" strokeLinecap="round">
       <circle cx="-20" cy="-36" r="14" />
       <path d="M-6 -36h40M22 -36v14M34 -36v10" />
     </g>
@@ -62,7 +62,7 @@ export const OBJECT_ART: Record<ObjectId, ReactNode> = {
   ),
   food: (
     <g>
-      <path d="M-30 -18a30 26 0 0 1 60 0z" fill={primary} />
+      <path d="M-30 -18a30 26 0 0 1 60 0z" fill={accent} />
       <rect x="-36" y="-18" width="72" height="8" rx="4" fill={paper} />
       <path className="scene-steam" d="M-10 -50q-8-9 0-18M10 -50q8-9 0-18" stroke={gray} strokeWidth="3" fill="none" />
     </g>
@@ -84,7 +84,7 @@ export const OBJECT_ART: Record<ObjectId, ReactNode> = {
   phone: (
     <g>
       <rect x="-19" y="-70" width="38" height="68" rx="8" fill={ink} />
-      <rect x="-15" y="-62" width="30" height="50" rx="2" fill={teal} />
+      <rect x="-15" y="-62" width="30" height="50" rx="2" fill={orange} />
       <circle cy="-7" r="3" fill={gray} />
     </g>
   ),
@@ -98,12 +98,12 @@ export const OBJECT_ART: Record<ObjectId, ReactNode> = {
           <rect x={x} y="-28" width="9" height="9" rx="2" />
         </g>
       ))}
-      <rect x="-4" y="-28" width="9" height="9" rx="2" fill={primary} />
+      <rect x="-4" y="-28" width="9" height="9" rx="2" fill={accent} />
     </g>
   ),
   clock: (
     <g>
-      <circle cy="-40" r="32" fill={paper} stroke={primary} strokeWidth="6" />
+      <circle cy="-40" r="32" fill={paper} stroke={accent} strokeWidth="6" />
       <path d="M0 -60v20l15 9" stroke={ink} strokeWidth="5" fill="none" strokeLinecap="round" />
     </g>
   ),
@@ -116,21 +116,21 @@ export const OBJECT_ART: Record<ObjectId, ReactNode> = {
   ),
   money: (
     <g>
-      <rect x="-34" y="-46" width="68" height="36" rx="5" fill={teal} />
+      <rect x="-34" y="-46" width="68" height="36" rx="5" fill={orange} />
       <circle cy="-28" r="11" fill={paper} />
-      <path d="M-28 -10h68v-28" stroke={teal} strokeWidth="4" fill="none" opacity="0.6" />
+      <path d="M-28 -10h68v-28" stroke={orange} strokeWidth="4" fill="none" opacity="0.6" />
     </g>
   ),
   card: (
     <g>
-      <rect x="-34" y="-52" width="68" height="44" rx="7" fill={purple} />
+      <rect x="-34" y="-52" width="68" height="44" rx="7" fill={green} />
       <rect x="-34" y="-42" width="68" height="9" fill={ink} />
-      <rect x="-26" y="-24" width="18" height="9" rx="2" fill={primary} />
+      <rect x="-26" y="-24" width="18" height="9" rx="2" fill={accent} />
     </g>
   ),
   ticket: (
     <g>
-      <path d="M-36 -48h72v12a7 7 0 0 0 0 14v12h-72v-12a7 7 0 0 0 0-14z" fill={primary} />
+      <path d="M-36 -48h72v12a7 7 0 0 0 0 14v12h-72v-12a7 7 0 0 0 0-14z" fill={accent} />
       <path d="M12 -46v34" stroke={ink} strokeWidth="3" strokeDasharray="4 4" />
       <path d="M-24 -36h24M-24 -24h16" stroke={ink} strokeWidth="4" />
     </g>
@@ -152,7 +152,7 @@ export const OBJECT_ART: Record<ObjectId, ReactNode> = {
   ),
   taxi: (
     <g>
-      <path d="M-38 -10v-20l10-4 10-18h34l12 18 10 4v20z" fill={primary} />
+      <path d="M-38 -10v-20l10-4 10-18h34l12 18 10 4v20z" fill={accent} />
       <path d="M-14 -46l-7 13h17v-13zM2 -46v13h19l-9-13z" fill={blue} />
       <rect x="-9" y="-62" width="18" height="9" rx="2" fill={paper} />
       {wheel(-22)}
@@ -161,7 +161,7 @@ export const OBJECT_ART: Record<ObjectId, ReactNode> = {
   ),
   bus: (
     <g>
-      <rect x="-39" y="-66" width="78" height="56" rx="9" fill={teal} />
+      <rect x="-39" y="-66" width="78" height="56" rx="9" fill={orange} />
       {[-32, -12, 8].map((x) => (
         <rect key={x} x={x} y="-56" width="16" height="20" rx="3" fill={paper} />
       ))}
@@ -179,8 +179,8 @@ export const OBJECT_ART: Record<ObjectId, ReactNode> = {
   ),
   bag: (
     <g>
-      <path d="M-14 -44v-8a14 14 0 0 1 28 0v8" stroke={purple} strokeWidth="6" fill="none" />
-      <path d="M-28 -44h56l6 42h-68z" fill={purple} />
+      <path d="M-14 -44v-8a14 14 0 0 1 28 0v8" stroke={green} strokeWidth="6" fill="none" />
+      <path d="M-28 -44h56l6 42h-68z" fill={green} />
     </g>
   ),
   box: (
@@ -207,7 +207,7 @@ export const OBJECT_ART: Record<ObjectId, ReactNode> = {
   chart: (
     <g>
       <rect x="-36" y="-70" width="72" height="68" rx="6" fill={paper} />
-      <path d="M-24 -14v-16M-8 -14v-26M8 -14v-20M24 -14v-40" stroke={teal} strokeWidth="9" />
+      <path d="M-24 -14v-16M-8 -14v-26M8 -14v-20M24 -14v-40" stroke={orange} strokeWidth="9" />
       <path d="M-32 -12h64" stroke={ink} strokeWidth="2" />
     </g>
   ),
@@ -226,17 +226,17 @@ export const OBJECT_ART: Record<ObjectId, ReactNode> = {
   ),
   gift: (
     <g>
-      <rect x="-28" y="-42" width="56" height="40" rx="3" fill={purple} />
-      <rect x="-32" y="-52" width="64" height="12" rx="3" fill={purple} />
-      <rect x="-5" y="-52" width="10" height="50" fill={primary} />
-      <path d="M0 -52q-20-22-22-6t22 6q20-22 22-6t-22 6" fill="none" stroke={primary} strokeWidth="5" />
+      <rect x="-28" y="-42" width="56" height="40" rx="3" fill={green} />
+      <rect x="-32" y="-52" width="64" height="12" rx="3" fill={green} />
+      <rect x="-5" y="-52" width="10" height="50" fill={accent} />
+      <path d="M0 -52q-20-22-22-6t22 6q20-22 22-6t-22 6" fill="none" stroke={accent} strokeWidth="5" />
     </g>
   ),
   door: (
     <g>
       <rect x="-26" y="-80" width="52" height="78" rx="3" fill={wood} />
       <rect x="-18" y="-72" width="36" height="28" rx="2" fill={paper} opacity="0.25" />
-      <circle cx="16" cy="-36" r="4" fill={primary} />
+      <circle cx="16" cy="-36" r="4" fill={accent} />
     </g>
   ),
 };

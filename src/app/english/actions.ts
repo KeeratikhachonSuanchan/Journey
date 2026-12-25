@@ -14,7 +14,7 @@ import {
   type EnglishPhase,
 } from "@/db/schema";
 import { getCurrentUserId } from "@/lib/currentUser";
-import { eq, and, isNull, asc, inArray, ilike, count, sql } from "drizzle-orm";
+import { eq, and, isNull, asc, gte, inArray, ilike, count } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { today, formatDate } from "@/lib/dates";
 import { subDays } from "date-fns";
@@ -23,7 +23,7 @@ import { MASTERED_BOX, BROWSE_PAGE_SIZE } from "@/lib/srs/config";
 import { computeStreak } from "@/lib/streak";
 import type { DayActivity } from "@/lib/round/day-activity";
 import { monthGrid, monthParam, parseDayParam, parseMonthParam, streakSummary } from "@/lib/round/days";
-import { loadActiveDays, loadCountedDays, loadDayActivity, loadRoundStatus } from "@/lib/round/queries";
+import { loadActiveDays, loadCountedDays, loadDayActivity, loadEnglishToday, loadRoundStatus } from "@/lib/round/queries";
 import { parseWordStatus, wordStatus, type TestSummary, type WordStatus } from "@/lib/vocab-test/logic";
 import { loadTestSummary } from "@/lib/vocab-test/queries";
 import { roadmapPhases } from "./roadmap-data";
@@ -62,7 +62,7 @@ export type OverviewCalendar = {
   year: number;
   monthIndex: number;
   weeks: (string | null)[][];
-  /** Counted days inside the shown month. */
+  /** Counted days in the shown month and the day on either side of it, which the line runs on to. */
   studied: string[];
   /** Days in the shown month with some practice that doesn't count (an unfinished round, a test only). */
   active: string[];
@@ -100,9 +100,11 @@ export async function getEnglishOverview(
       : { year: Number(selected.slice(0, 4)), monthIndex: Number(selected.slice(5, 7)) - 1 };
   const monthPrefix = `${monthParam(year, monthIndex)}-`;
   const monthEnd = formatDate(new Date(year, monthIndex + 1, 0));
+  const dayBefore = formatDate(new Date(year, monthIndex, 0));
+  const dayAfter = formatDate(new Date(year, monthIndex + 1, 1));
 
   // Progress is counted in sentence patterns, the thing the daily round practises.
-  const [[totalRow], stateCounts, days, todayStatus, vocabTest, day, activeDays] = await Promise.all([
+  const [[totalRow], stateCounts, days, todayStatus, vocabTest, day, activeDays, phaseDays, checkedRows] = await Promise.all([
     db.select({ n: count() }).from(sentencePatterns),
     db
       .select({ box: patternReviewStates.box, n: count() })
@@ -114,6 +116,14 @@ export async function getEnglishOverview(
     loadTestSummary(userId, todayStr),
     loadDayActivity(userId, selected),
     loadActiveDays(userId, `${monthPrefix}01`, monthEnd),
+    db
+      .selectDistinct({ phase: englishPracticeLogs.phase, day: englishPracticeLogs.occurredOn })
+      .from(englishPracticeLogs)
+      .where(and(eq(englishPracticeLogs.userId, userId), gte(englishPracticeLogs.occurredOn, historyFloor))),
+    db
+      .select({ phase: englishPracticeLogs.phase, itemKey: englishPracticeLogs.itemKey })
+      .from(englishPracticeLogs)
+      .where(and(eq(englishPracticeLogs.userId, userId), eq(englishPracticeLogs.occurredOn, todayStr))),
   ]);
 
   let started = 0;
@@ -135,7 +145,7 @@ export async function getEnglishOverview(
     year,
     monthIndex,
     weeks: monthGrid(year, monthIndex),
-    studied: [...days].filter((d) => d.startsWith(monthPrefix)).sort(),
+    studied: [...days].filter((d) => d >= dayBefore && d <= dayAfter).sort(),
     active: [...activeDays].filter((d) => !days.has(d)).sort(),
     selected,
     todayStr,
@@ -144,29 +154,19 @@ export async function getEnglishOverview(
 
   const phaseStreaks: Record<string, number> = {};
   for (const phase of roadmapPhases) {
-    const phaseDays = await db
-      .selectDistinct({ d: englishPracticeLogs.occurredOn })
-      .from(englishPracticeLogs)
-      .where(
-        and(
-          eq(englishPracticeLogs.userId, userId),
-          eq(englishPracticeLogs.phase, phase.key),
-          sql`${englishPracticeLogs.occurredOn} >= ${historyFloor}`
-        )
-      );
     phaseStreaks[phase.key] = computeStreak(
-      phaseDays.map((d) => d.d),
+      phaseDays.filter((d) => d.phase === phase.key).map((d) => d.day),
       now
     );
   }
-
-  const checkedRows = await db
-    .select({ phase: englishPracticeLogs.phase, itemKey: englishPracticeLogs.itemKey })
-    .from(englishPracticeLogs)
-    .where(and(eq(englishPracticeLogs.userId, userId), eq(englishPracticeLogs.occurredOn, todayStr)));
   const checkedToday = checkedRows.map((r) => `${r.phase}.${r.itemKey}`);
 
   return { progress, streak, totalDays, todayStatus, calendar, day, vocabTest, phaseStreaks, checkedToday };
+}
+
+/** The streak, today's round and this week, for the dashboard. */
+export async function getEnglishToday() {
+  return loadEnglishToday(getCurrentUserId(), today());
 }
 
 export async function getVocabList(

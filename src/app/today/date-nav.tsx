@@ -1,70 +1,66 @@
 "use client";
 
-import Link from "next/link";
-import { addDays, format, parseISO } from "date-fns";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { addDays, parseISO } from "date-fns";
+import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/link-button";
+import { formatDate } from "@/lib/dates";
 import { useT } from "@/lib/i18n/context";
 
-export function DateNav({
-  dateStr,
-  realTodayStr,
-}: {
-  dateStr: string;
-  realTodayStr: string;
-}) {
-  const t = useT();
-  const isToday = dateStr === realTodayStr;
-  const base = parseISO(dateStr);
-  const prev = format(addDays(base, -1), "yyyy-MM-dd");
-  const next = format(addDays(base, 1), "yyyy-MM-dd");
-  const hrefFor = (d: string) => (d === realTodayStr ? "/today" : `/today?date=${d}`);
+/** One day back or forward, or any earlier day from the date in the middle. */
+export function DateNav({ day, todayStr, label }: { day: string; todayStr: string; label: string }) {
+  const t = useT().today;
+  const router = useRouter();
+  const isToday = day === todayStr;
+  const hrefFor = (d: string) => (d === todayStr ? "/today" : `/today?date=${d}`);
+  const step = (n: number) => hrefFor(formatDate(addDays(parseISO(day), n)));
 
   return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-2 flex-wrap">
-        <Link
-          href={hrefFor(prev)}
-          aria-label={t.today.prevDay}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-md border hover:bg-muted"
-        >
-          <ChevronLeft className="h-4 w-4" />
-        </Link>
-        <span className="text-sm font-medium tabular-nums min-w-24 text-center">{dateStr}</span>
+    <>
+      {!isToday && (
+        <LinkButton href="/today" variant="outline" className="max-md:order-last">
+          {t.backToToday}
+        </LinkButton>
+      )}
+      <div className="flex items-center max-md:-ml-2">
+        <LinkButton href={step(-1)} variant="ghost" size="icon" aria-label={t.prevDay}>
+          <ChevronLeft />
+        </LinkButton>
+        {/* The browser's own date field lies over the label, so a tap opens its calendar. */}
+        <label className="relative flex h-11 cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-input px-4 text-sm font-semibold transition-colors hover:bg-foreground/6 has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
+          <CalendarDays aria-hidden className="size-4.5 text-primary" />
+          {label}
+          <input
+            type="date"
+            aria-label={t.pickDay}
+            value={day}
+            min="2020-01-01"
+            max={todayStr}
+            onClick={(e) => {
+              // On a computer a click only opens the calendar on the field's small icon.
+              try {
+                e.currentTarget.showPicker();
+              } catch {
+                // Not supported: the field still takes typing.
+              }
+            }}
+            onChange={(e) => {
+              if (e.target.value && e.target.validity.valid) router.push(hrefFor(e.target.value));
+            }}
+            className="absolute inset-0 size-full cursor-pointer opacity-0"
+          />
+        </label>
         {isToday ? (
-          <span
-            aria-hidden
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border opacity-40"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </span>
+          <Button variant="ghost" size="icon" aria-label={t.nextDay} disabled>
+            <ChevronRight />
+          </Button>
         ) : (
-          <Link
-            href={hrefFor(next)}
-            aria-label={t.today.nextDay}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border hover:bg-muted"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </Link>
-        )}
-        <input
-          type="date"
-          value={dateStr}
-          max={realTodayStr}
-          onChange={(e) => {
-            const v = e.target.value;
-            if (v && v <= realTodayStr) window.location.href = hrefFor(v);
-          }}
-          className="h-8 rounded-md border bg-background px-2 text-sm"
-        />
-        {!isToday && (
-          <Link href="/today" className="text-sm text-primary underline-offset-2 hover:underline">
-            {t.today.backToToday}
-          </Link>
+          <LinkButton href={step(1)} variant="ghost" size="icon" aria-label={t.nextDay}>
+            <ChevronRight />
+          </LinkButton>
         )}
       </div>
-      {!isToday && (
-        <p className="text-sm rounded-md bg-muted px-3 py-2">{t.today.pastBanner(dateStr)}</p>
-      )}
-    </div>
+    </>
   );
 }

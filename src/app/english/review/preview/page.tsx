@@ -16,14 +16,14 @@ export default async function RoundPreviewPage({
   const failOnce = fail === "1";
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+    <>
+      <div className="fixed bottom-4 left-4 z-50 hidden flex-col text-xs text-muted-foreground lg:flex">
         <span>Round preview (dev only, nothing is saved)</span>
         <Link href={failOnce ? "/english/review/preview" : "/english/review/preview?fail=1"} className="underline">
           {failOnce ? "normal saves" : "fail the 3rd save"}
         </Link>
       </div>
       <RoundPreview key={String(failOnce)} round={buildPreviewRound()} failOnce={failOnce} />
-    </div>
+    </>
   );
 }

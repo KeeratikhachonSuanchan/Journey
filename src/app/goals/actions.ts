@@ -3,10 +3,19 @@
 import { db } from "@/db";
 import { goals, habits, reflections } from "@/db/schema";
 import { getCurrentUserId } from "@/lib/currentUser";
-import { eq, and, or, gte, lte, lt, isNull, desc, inArray } from "drizzle-orm";
+import { eq, and, or, gte, lte, lt, isNull, isNotNull, asc, desc, inArray } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { formatDate, weekStart, today as todayFn, dayOfWeek } from "@/lib/dates";
 import { addDays, addWeeks } from "date-fns";
+
+/** Every page that shows goals, to-dos or how they went. */
+function revalidateGoalPages() {
+  revalidatePath("/goals");
+  revalidatePath("/goals/review");
+  revalidatePath("/today");
+  revalidatePath("/dashboard");
+}
 
 function parseGoalFields(formData: FormData) {
   const title = formData.get("title") as string;
@@ -26,8 +35,7 @@ export async function createGoal(formData: FormData) {
 
   await db.insert(goals).values({ userId, ...fields });
 
-  revalidatePath("/goals");
-  revalidatePath("/today");
+  revalidateGoalPages();
 }
 
 export async function updateGoal(goalId: string, formData: FormData) {
@@ -39,9 +47,7 @@ export async function updateGoal(goalId: string, formData: FormData) {
     .set(fields)
     .where(and(eq(goals.id, goalId), eq(goals.userId, userId)));
 
-  revalidatePath("/goals");
-  revalidatePath("/today");
-  revalidatePath("/goals/review");
+  revalidateGoalPages();
 }
 
 type Cadence = "daily" | "weekly" | "monthly" | "quarterly";
@@ -66,8 +72,7 @@ export async function createHabit(formData: FormData) {
 
   await db.insert(habits).values({ userId, ...fields });
 
-  revalidatePath("/goals");
-  revalidatePath("/today");
+  revalidateGoalPages();
 }
 
 export async function updateHabit(habitId: string, formData: FormData) {
@@ -79,14 +84,12 @@ export async function updateHabit(habitId: string, formData: FormData) {
     .set(fields)
     .where(and(eq(habits.id, habitId), eq(habits.userId, userId)));
 
-  revalidatePath("/goals");
-  revalidatePath("/today");
+  revalidateGoalPages();
 }
 
 export async function toggleHabit(habitId: string, active: boolean) {
   await db.update(habits).set({ active }).where(eq(habits.id, habitId));
-  revalidatePath("/goals");
-  revalidatePath("/today");
+  revalidateGoalPages();
 }
 
 export async function getHabitDeletePreview(habitId: string) {
@@ -108,8 +111,7 @@ export async function deleteHabit(habitId: string) {
     .delete(habits)
     .where(and(eq(habits.id, habitId), eq(habits.userId, userId)));
 
-  revalidatePath("/goals");
-  revalidatePath("/today");
+  revalidateGoalPages();
 }
 
 export async function createReflection(formData: FormData) {
@@ -144,25 +146,27 @@ export async function createReflection(formData: FormData) {
       .where(eq(goals.id, goalId));
   }
 
-  revalidatePath("/today");
-  revalidatePath("/goals");
-  revalidatePath("/goals/review");
+  revalidateGoalPages();
 }
 
-// Goals that can act as a parent link target. Optionally excludes one goal
-// (itself, when editing) to avoid a self-referencing parent loop.
-export async function getLinkableGoals(excludeGoalId?: string) {
+/**
+ * Takes back a to-do's result for a day, so it can be logged again. Never a
+ * goal's reflection: that one also set the goal's status.
+ */
+export async function undoHabitReflection(reflectionId: string) {
   const userId = getCurrentUserId();
 
-  const allGoals = await db
-    .select()
-    .from(goals)
-    .where(eq(goals.userId, userId))
-    .orderBy(desc(goals.createdAt));
+  await db
+    .delete(reflections)
+    .where(
+      and(
+        eq(reflections.id, reflectionId),
+        eq(reflections.userId, userId),
+        isNotNull(reflections.habitId)
+      )
+    );
 
-  return excludeGoalId
-    ? allGoals.filter((g) => g.id !== excludeGoalId)
-    : allGoals;
+  revalidateGoalPages();
 }
 
 // `dateStr` (yyyy-MM-dd) lets the Today page show a past day for backdated
@@ -206,7 +210,9 @@ export async function getTodayData(dateStr?: string) {
     .from(reflections)
     .where(
       and(eq(reflections.userId, userId), eq(reflections.occurredOn, todayStr))
-    );
+    )
+    // Oldest first: a to-do logged twice shows its latest result.
+    .orderBy(asc(reflections.reflectedAt));
 
   const linkedGoalIds = Array.from(
     new Set(
@@ -234,24 +240,12 @@ export async function getTodayData(dateStr?: string) {
 export async function getGoalsList() {
   const userId = getCurrentUserId();
 
-  const allGoals = await db
-    .select()
-    .from(goals)
-    .where(eq(goals.userId, userId))
-    .orderBy(desc(goals.createdAt));
+  const [allGoals, allHabits] = await Promise.all([
+    db.select().from(goals).where(eq(goals.userId, userId)).orderBy(desc(goals.createdAt)),
+    db.select().from(habits).where(eq(habits.userId, userId)).orderBy(desc(habits.createdAt)),
+  ]);
 
-  const allHabits = await db
-    .select()
-    .from(habits)
-    .where(eq(habits.userId, userId))
-    .orderBy(desc(habits.createdAt));
-
-  const goalTitleMap: Record<string, string> = {};
-  for (const g of allGoals) {
-    goalTitleMap[g.id] = g.title;
-  }
-
-  return { goals: allGoals, habits: allHabits, goalTitleMap };
+  return { goals: allGoals, habits: allHabits };
 }
 
 export async function getGoalDetail(goalId: string) {
@@ -373,9 +367,13 @@ export async function deleteGoal(goalId: string) {
     await db.delete(goals).where(and(eq(goals.id, id), eq(goals.userId, userId)));
   }
 
-  revalidatePath("/goals");
-  revalidatePath("/today");
-  revalidatePath("/goals/review");
+  revalidateGoalPages();
+}
+
+/** From the goal's own page: on to the list, or that page would show "not found". */
+export async function deleteGoalAndLeave(goalId: string) {
+  await deleteGoal(goalId);
+  redirect("/goals");
 }
 
 export async function getWeeklyReview() {

@@ -1,134 +1,128 @@
 "use client";
 
-import { Volume2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Check } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Locale } from "@/lib/i18n";
 import { useLocale, useT } from "@/lib/i18n/context";
 import type { DayActivity } from "@/lib/round/day-activity";
 import { pick, roadmapPhases } from "./roadmap-data";
+import { SentenceRow, WordRow } from "./study-row";
 import { useAudio } from "./use-audio";
 
-const MISSED = "border-warning/40 bg-warning/10 text-warning";
+const missedFirst = <T extends { missed: boolean }>(items: T[]) =>
+  [...items].sort((a, b) => Number(b.missed) - Number(a.missed));
 
 /**
- * One day's practice, laid out to study again: each word and sentence with its
- * meaning and sound, first-time misses marked, the test's unknown words, and
- * the Roadmap items ticked.
+ * One day's practice, laid out to study again: words, sentences and the test's
+ * unknown words, each behind its own tab with its sound, the ones first
+ * answered wrong on top, and the Roadmap items ticked.
  */
 export function DayActivityCard({ day, title, isToday }: { day: DayActivity; title: string; isToday: boolean }) {
   const t = useT().english;
   const locale = useLocale();
   const { play, playWord } = useAudio();
   const empty = !day.words.length && !day.sentences.length && !day.test && !day.roadmap.length;
-  const roundLine = { finished: t.dayRoundFinished, started: t.dayRoundStarted, none: null }[day.round];
+
+  const parts = [
+    day.words.length > 0 && {
+      key: "words",
+      label: t.dayWords(day.words.length),
+      body: (
+        <ul className="divide-y">
+          {missedFirst(day.words).map((w) => (
+            <li key={w.cardId}>
+              <WordRow {...w} onSpeak={() => playWord(w.cardId, w.word)} />
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    day.sentences.length > 0 && {
+      key: "sentences",
+      label: t.daySentences(day.sentences.length),
+      body: (
+        <ul className="divide-y">
+          {missedFirst(day.sentences).map((s) => (
+            <li key={s.sentenceId}>
+              <SentenceRow en={s.en} th={s.th} missed={s.missed} onSpeak={() => play(s.audioSrc)} />
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    day.test && {
+      key: "test",
+      label: t.dayTest(day.test.tested),
+      body: (
+        <>
+          <p className="font-semibold">{t.dayTestLine(day.test.tested, day.test.known)}</p>
+          {day.test.unknown.length > 0 && (
+            <>
+              <p className="text-muted-foreground">{t.dayTestUnknown(day.test.unknown.length)}</p>
+              <ul className="divide-y">
+                {day.test.unknown.map((w) => (
+                  <li key={w.cardId}>
+                    <WordRow word={w.word} meaning={w.meaning} onSpeak={() => playWord(w.cardId, w.word)} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </>
+      ),
+    },
+  ].filter((part) => part !== false && part !== null);
 
   return (
     <Card>
-      <CardContent className="space-y-5 py-4">
+      <CardContent className="space-y-3">
         <div>
-          <h2 className="font-semibold">{title}</h2>
-          {roundLine && <div className="text-sm text-muted-foreground">{roundLine}</div>}
+          <h2 className="text-[1.0625rem] font-semibold">{title}</h2>
+          {/* A finished round is already on the calendar; only an open one needs saying. */}
+          {day.round === "started" && <p className="text-warning">{t.dayRoundStarted}</p>}
+          {empty && <p className="text-muted-foreground">{isToday ? t.dayEmptyToday : t.dayEmpty}</p>}
         </div>
 
-        {empty && <p className="text-sm text-muted-foreground">{isToday ? t.dayEmptyToday : t.dayEmpty}</p>}
-
-        {day.words.length > 0 && (
-          <section className="space-y-1">
-            <h3 className="text-sm font-semibold">{t.dayWords(day.words.length)}</h3>
-            <ul className="divide-y">
-              {day.words.map((w) => (
-                <li key={w.cardId} className="py-2">
-                  <div className="flex flex-wrap items-center gap-x-1">
-                    <span className="font-medium">{w.word}</span>
-                    {w.pos && <span className="text-sm text-muted-foreground">({w.pos})</span>}
-                    <Speak label={t.playWord} onClick={() => playWord(w.cardId, w.word)} />
-                    {w.missed && (
-                      <Badge variant="outline" className={MISSED}>
-                        {t.dayMissed}
-                      </Badge>
-                    )}
-                  </div>
-                  <div className="text-sm">{w.meaning}</div>
-                  {w.example && <div className="text-sm italic text-muted-foreground">{w.example}</div>}
-                </li>
-              ))}
-            </ul>
+        {parts.length === 1 && (
+          <section>
+            <h3 className="font-semibold text-muted-foreground">{parts[0].label}</h3>
+            {parts[0].body}
           </section>
         )}
-
-        {day.sentences.length > 0 && (
-          <section className="space-y-1">
-            <h3 className="text-sm font-semibold">{t.daySentences(day.sentences.length)}</h3>
-            <ul className="divide-y">
-              {day.sentences.map((s) => (
-                <li key={s.sentenceId} className="flex items-start gap-1 py-2">
-                  <div className="min-w-0 flex-1">
-                    <div className="font-medium">{s.en}</div>
-                    <div className="text-sm text-muted-foreground">{s.th}</div>
-                    {s.missed && (
-                      <Badge variant="outline" className={`mt-1 ${MISSED}`}>
-                        {t.dayMissed}
-                      </Badge>
-                    )}
-                  </div>
-                  <Speak label={t.playSentence} onClick={() => play(s.audioSrc)} />
-                </li>
+        {parts.length > 1 && (
+          // A new day starts on its first tab.
+          <Tabs key={day.day} defaultValue={parts[0].key}>
+            <TabsList className="w-full">
+              {parts.map((part) => (
+                <TabsTrigger key={part.key} value={part.key} className="px-2">
+                  {part.label}
+                </TabsTrigger>
               ))}
-            </ul>
-          </section>
-        )}
-
-        {day.test && (
-          <section className="space-y-1">
-            <h3 className="text-sm font-semibold">{t.dayTest}</h3>
-            <div className="text-sm">{t.dayTestLine(day.test.tested, day.test.known)}</div>
-            {day.test.unknown.length > 0 && (
-              <details>
-                <summary className="flex min-h-11 cursor-pointer items-center text-sm text-primary">
-                  {t.dayTestUnknown(day.test.unknown.length)}
-                </summary>
-                <ul className="divide-y">
-                  {day.test.unknown.map((w) => (
-                    <li key={w.cardId} className="flex flex-wrap items-center gap-x-1 py-1">
-                      <span className="font-medium">{w.word}</span>
-                      <Speak label={t.playWord} onClick={() => playWord(w.cardId, w.word)} />
-                      <span className="text-sm text-muted-foreground">{w.meaning}</span>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            )}
-          </section>
+            </TabsList>
+            {parts.map((part) => (
+              <TabsContent key={part.key} value={part.key}>
+                {part.body}
+              </TabsContent>
+            ))}
+          </Tabs>
         )}
 
         {day.roadmap.length > 0 && (
-          <section className="space-y-1">
-            <h3 className="text-sm font-semibold">{t.dayRoadmap}</h3>
-            <ul className="list-disc space-y-1 pl-5 text-sm">
+          <section className="space-y-1.5">
+            <h3 className="font-semibold text-muted-foreground">{t.roadmap}</h3>
+            <ul className="space-y-1.5">
               {day.roadmap.map((key) => (
-                <li key={key}>{roadmapLabel(key, locale)}</li>
+                <li key={key} className="flex items-start gap-2">
+                  <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-success" />
+                  {roadmapLabel(key, locale)}
+                </li>
               ))}
             </ul>
           </section>
         )}
       </CardContent>
     </Card>
-  );
-}
-
-function Speak({ label, onClick }: { label: string; onClick: () => void }) {
-  return (
-    <Button
-      variant="ghost"
-      size="icon"
-      className="-my-2 size-11 shrink-0 text-muted-foreground"
-      aria-label={label}
-      onClick={onClick}
-    >
-      <Volume2 />
-    </Button>
   );
 }
 

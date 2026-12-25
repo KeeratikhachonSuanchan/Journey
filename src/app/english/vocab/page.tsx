@@ -1,11 +1,13 @@
 export const dynamic = "force-dynamic";
 
-import Link from "next/link";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { getVocabList } from "../actions";
 import { SectionNav } from "../section-nav";
 import { VocabFilters } from "./vocab-filters";
-import { VocabTable } from "./vocab-table";
+import { VocabList } from "./vocab-list";
+import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/link-button";
 import { getLocale } from "@/lib/i18n/server";
 import { getDictionary } from "@/lib/i18n";
 import { parseWordStatus } from "@/lib/vocab-test/logic";
@@ -28,8 +30,7 @@ export default async function VocabPage({
   searchParams: Promise<SearchParams>;
 }) {
   const sp = await searchParams;
-  const locale = await getLocale();
-  const dict = getDictionary(locale);
+  const t = getDictionary(await getLocale()).english;
 
   const level = LEVELS.includes(sp.level as VocabLevel) ? (sp.level as VocabLevel) : undefined;
   const source = SOURCES.includes(sp.source as VocabSource) ? (sp.source as VocabSource) : undefined;
@@ -51,43 +52,53 @@ export default async function VocabPage({
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between gap-2 flex-wrap">
-        <h1 className="text-xl font-semibold tracking-tight">{dict.english.tabVocab}</h1>
-        <SectionNav active="vocab" t={dict.english} />
-      </div>
+    <div className="space-y-5">
+      <PageHeader title={t.title} />
+      <SectionNav active="vocab" t={t} />
 
-      <div className="flex items-center justify-between gap-2 flex-wrap">
-        <VocabFilters initial={{ level, source, test, q }} />
-        <div className="flex items-center gap-2">
-          <Link href="/english/test">
-            <Button variant="outline">{dict.english.testTitle}</Button>
-          </Link>
-          <Link href="/english/vocab/new">
-            <Button variant="outline">{dict.english.addWord}</Button>
-          </Link>
+      <VocabFilters initial={{ level, source, test, q }} />
+
+      <div>
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <p className="text-muted-foreground tabular-nums">{t.resultCount(total)}</p>
+          <LinkButton href="/english/vocab/new" variant="outline">
+            <Plus />
+            {t.addWord}
+          </LinkButton>
         </div>
+        {/* Under a status filter every row would say the same. */}
+        <VocabList rows={rows} showStatus={!test} />
       </div>
-
-      <div className="text-xs text-muted-foreground">{dict.english.resultCount(total)}</div>
-
-      <VocabTable rows={rows} />
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-between">
-          <Link href={pageHref(Math.max(1, page - 1))}>
-            <Button variant="outline" size="sm" disabled={page <= 1}>
-              {dict.english.prev}
-            </Button>
-          </Link>
-          <span className="text-xs text-muted-foreground">{dict.english.pageOf(page, totalPages)}</span>
-          <Link href={pageHref(Math.min(totalPages, page + 1))}>
-            <Button variant="outline" size="sm" disabled={page >= totalPages}>
-              {dict.english.next}
-            </Button>
-          </Link>
-        </div>
+        <nav aria-label={t.pageOf(page, totalPages)} className="flex items-center justify-between gap-2">
+          <PageButton href={page > 1 ? pageHref(page - 1) : null}>
+            <ChevronLeft />
+            {t.prev}
+          </PageButton>
+          <span className="text-muted-foreground tabular-nums">{t.pageOf(page, totalPages)}</span>
+          <PageButton href={page < totalPages ? pageHref(page + 1) : null}>
+            {t.next}
+            <ChevronRight />
+          </PageButton>
+        </nav>
       )}
     </div>
+  );
+}
+
+/** A link to a neighbouring page, or the same button switched off when there is none. */
+function PageButton({ href, children }: { href: string | null; children: React.ReactNode }) {
+  if (href === null) {
+    return (
+      <Button variant="outline" disabled>
+        {children}
+      </Button>
+    );
+  }
+  return (
+    <LinkButton variant="outline" href={href}>
+      {children}
+    </LinkButton>
   );
 }

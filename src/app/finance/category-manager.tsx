@@ -1,92 +1,107 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { useRef, useState } from "react";
+import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { addCategory, deleteCategory } from "./actions";
+import { Chips } from "@/components/ui/chips";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { SaveError } from "@/components/save-error";
+import { useSave } from "@/components/use-save";
 import type { Category } from "@/db/schema";
+import type { BucketName } from "@/lib/finance";
 import { useT } from "@/lib/i18n/context";
+import { cn } from "@/lib/utils";
+import { addCategory, deleteCategory } from "./actions";
+import { BUCKET_COLOR } from "./bucket-color";
 
-const bucketDotColor: Record<string, string> = {
-  needs: "#5b8af5",
-  wants: "#b07cf5",
-  savings: "#3dbb8f",
-};
+const BUCKETS: BucketName[] = ["needs", "wants", "savings"];
 
+/** The categories in their budget buckets, and a way to add one. */
 export function CategoryManager({ categories }: { categories: Category[] }) {
   const t = useT();
+  const formRef = useRef<HTMLFormElement>(null);
+  const { saving, failed, save } = useSave();
+  const [inUse, setInUse] = useState<string | null>(null);
+
+  function handleAdd(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    setInUse(null);
+    save(
+      () => addCategory(data),
+      () => formRef.current?.reset()
+    );
+  }
+
+  function handleDelete(category: Category) {
+    if (!window.confirm(t.finance.deleteCategoryConfirm(category.name))) return;
+    setInUse(null);
+    save(async () => {
+      const result = await deleteCategory(category.id);
+      if (!result.ok) setInUse(category.name);
+    });
+  }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t.finance.categories}</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <form action={addCategory} className="flex gap-2">
-          <Input
-            name="name"
-            placeholder={t.finance.categoryName}
-            required
-            className="flex-1"
-          />
-          <Select
-            name="bucket"
-            required
-            defaultValue="needs"
-            items={{
-              needs: t.enums.bucket.needs,
-              wants: t.enums.bucket.wants,
-              savings: t.enums.bucket.savings,
-            }}
-          >
-            <SelectTrigger className="w-[120px]">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="needs">{t.enums.bucket.needs}</SelectItem>
-              <SelectItem value="wants">{t.enums.bucket.wants}</SelectItem>
-              <SelectItem value="savings">{t.enums.bucket.savings}</SelectItem>
-            </SelectContent>
-          </Select>
-          <Button type="submit" size="sm">
-            {t.common.add}
-          </Button>
-        </form>
-        <div className="flex flex-wrap gap-2">
-          {categories.length === 0 && (
-            <p className="text-sm text-muted-foreground">
-              {t.finance.noCategoriesYet}
-            </p>
-          )}
-          {categories.map((cat) => (
-            <div
-              key={cat.id}
-              className="flex items-center gap-1.5 text-sm pl-1 pr-2 py-1 rounded-md bg-muted/50"
-            >
-              <span
-                className="size-1.5 rounded-full shrink-0"
-                style={{ backgroundColor: bucketDotColor[cat.bucket] }}
-              />
-              <span>{cat.name}</span>
-              <form action={deleteCategory.bind(null, cat.id)}>
-                <button
-                  type="submit"
-                  className="text-xs text-muted-foreground hover:text-destructive"
-                >
-                  x
-                </button>
-              </form>
-            </div>
-          ))}
+    <div className="space-y-5">
+      {categories.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{t.finance.noCategoriesYet}</p>
+      ) : (
+        <div className="space-y-3">
+          {BUCKETS.map((bucket) => {
+            const inBucket = categories.filter((c) => c.bucket === bucket);
+            if (inBucket.length === 0) return null;
+            return (
+              <section key={bucket}>
+                <h3 className="mb-1.5 flex items-center gap-2 text-sm text-muted-foreground">
+                  <span aria-hidden className={cn("size-2.5 rounded-full", BUCKET_COLOR[bucket])} />
+                  {t.enums.bucket[bucket]}
+                </h3>
+                <ul className="flex flex-wrap gap-1.5">
+                  {inBucket.map((category) => (
+                    <li
+                      key={category.id}
+                      className="inline-flex items-center rounded-full border-[1.5px] border-input pl-3.5 text-sm font-semibold"
+                    >
+                      {category.name}
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        className="text-muted-foreground hover:text-destructive"
+                        aria-label={t.finance.deleteCategory(category.name)}
+                        disabled={saving}
+                        onClick={() => handleDelete(category)}
+                      >
+                        <X />
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
         </div>
-      </CardContent>
-    </Card>
+      )}
+      {inUse && <SaveError>{t.finance.categoryInUse(inUse)}</SaveError>}
+      {failed && <SaveError>{t.finance.saveFailed}</SaveError>}
+
+      <form ref={formRef} onSubmit={handleAdd} className="space-y-4 border-t pt-4">
+        <div className="space-y-1.5">
+          <Label htmlFor="category-name">{t.finance.categoryName}</Label>
+          <Input id="category-name" name="name" placeholder={t.finance.categoryNamePlaceholder} required />
+        </div>
+        <Chips<BucketName>
+          name="bucket"
+          label={t.finance.bucket}
+          options={BUCKETS.map((value) => ({ value, label: t.enums.bucket[value] }))}
+          defaultValue="needs"
+          required
+        />
+        <Button type="submit" variant="outline" disabled={saving}>
+          {t.finance.addCategory}
+        </Button>
+      </form>
+    </div>
   );
 }

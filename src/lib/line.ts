@@ -26,15 +26,14 @@ export async function broadcastLineMessages(messages: LineMessage[]): Promise<vo
 
 const MAX_ROWS = 10;
 
-// Same palette as the site's dark theme (src/app/globals.css `.dark`),
-// converted from oklch to hex since Flex Message colors must be hex.
+// The site's dark theme with the Today line's colours (src/app/globals.css
+// `.dark`): the message is about today's to-dos and links to that page.
 const DARK = {
-  card: "#14110f", // --card
-  text: "#ebe7e1", // --card-foreground
-  accent: "#f8a13f", // --primary
-  accentText: "#130b05", // --primary-foreground
-  muted: "#78746e", // --muted-foreground
-  border: "#272320", // --border
+  card: "#1f2125", // --card
+  text: "#f3f3f0", // --card-foreground
+  accent: "#ffa566", // --line-today
+  muted: "#a6aab0", // --muted-foreground
+  border: "#34373c", // --border
 };
 
 export type HabitReminderItem = { title: string; goalTitle?: string };
@@ -126,7 +125,8 @@ export function buildHabitReminderFlex(
         contents: [
           {
             type: "button",
-            style: "primary",
+            // LINE writes dark text on "secondary" and white on "primary"; the accent is a light colour.
+            style: "secondary",
             color: DARK.accent,
             action: { type: "uri", label: "ไปหน้า Today", uri: todayUrl },
           },

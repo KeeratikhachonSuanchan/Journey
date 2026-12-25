@@ -4,9 +4,11 @@
 import { readFileSync } from "fs";
 import { join } from "path";
 import { z } from "zod";
+import { subDays } from "date-fns";
 import { formatDate, today } from "@/lib/dates";
 import { patternSchema } from "@/lib/patterns/content";
 import { seededRng } from "@/lib/quiz/distractors";
+import { weekOf } from "@/lib/round/days";
 import { assemblePlan, type PlanCard, type PlanPattern, type PlanSentence } from "@/lib/round/plan";
 import type { TodayRound } from "@/lib/round/progress";
 
@@ -50,5 +52,9 @@ export function buildPreviewRound(): TodayRound {
     reviewedCardIds: REVIEWED,
     rng: seededRng("preview"),
   });
-  return { day: formatDate(today()), plan, attempts: [], finished: false, streakBefore: 3, totalBefore: 9 };
+  const now = today();
+  const day = formatDate(now);
+  // The three days before today, matching streakBefore.
+  const done = new Set([1, 2, 3].map((n) => formatDate(subDays(now, n))));
+  return { day, plan, attempts: [], finished: false, streakBefore: 3, totalBefore: 9, week: weekOf(day, done) };
 }

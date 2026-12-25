@@ -1,80 +1,69 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
+import { Chips } from "@/components/ui/chips";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { cn } from "@/lib/utils";
+import { Label } from "@/components/ui/label";
+import type { Reflection } from "@/db/schema";
 import { useT } from "@/lib/i18n/context";
+import { cn } from "@/lib/utils";
 
-type Outcome = "achieved" | "partial" | "missed";
+export type Outcome = Reflection["outcome"];
+export type ReasonTag = NonNullable<Reflection["reasonTag"]>;
 
+const REASON_TAGS: ReasonTag[] = ["time", "scope", "motivation", "external", "other"];
+
+/** Why something fell short: what kind of thing got in the way, and a few words about it. */
+export function ReasonFields({ tag, reason }: { tag?: ReasonTag; reason?: string }) {
+  const t = useT();
+  const id = useId();
+  const optional = <span className="font-normal text-muted-foreground">({t.common.optional})</span>;
+
+  return (
+    <div className="space-y-4">
+      <Chips
+        name="reasonTag"
+        label={
+          <>
+            {t.today.tag} {optional}
+          </>
+        }
+        options={REASON_TAGS.map((value) => ({ value, label: t.enums.reasonTag[value] }))}
+        defaultValue={tag}
+      />
+      <div className="space-y-1.5">
+        <Label htmlFor={id}>
+          {t.today.why} {optional}
+        </Label>
+        <Input id={id} name="reason" placeholder={t.today.whyPlaceholder} defaultValue={reason} />
+      </div>
+    </div>
+  );
+}
+
+/** The whole reflection: how it went and, when it fell short, why. */
 export function ReflectionFields() {
   const t = useT();
   const [outcome, setOutcome] = useState<Outcome | null>(null);
-
-  // Why/Tag only make sense when explaining a shortfall — keep them mounted
-  // (so typed values survive toggling outcome back and forth) but hidden
-  // until the outcome isn't "achieved".
-  const showReasonFields = outcome === "partial" || outcome === "missed";
+  const fellShort = outcome === "partial" || outcome === "missed";
 
   return (
-    <>
-      <Select
+    <div className="space-y-4">
+      <Chips<Outcome>
         name="outcome"
+        label={t.today.outcome}
+        options={(["achieved", "partial", "missed"] as const).map((value) => ({
+          value,
+          label: t.enums.outcome[value],
+        }))}
+        onValueChange={setOutcome}
         required
-        value={outcome}
-        onValueChange={(value) => setOutcome(value as Outcome)}
-        items={{
-          achieved: t.enums.outcome.achieved,
-          partial: t.enums.outcome.partial,
-          missed: t.enums.outcome.missed,
-        }}
-      >
-        <SelectTrigger className="w-[130px]">
-          <SelectValue placeholder={t.today.outcome} />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="achieved">{t.enums.outcome.achieved}</SelectItem>
-          <SelectItem value="partial">{t.enums.outcome.partial}</SelectItem>
-          <SelectItem value="missed">{t.enums.outcome.missed}</SelectItem>
-        </SelectContent>
-      </Select>
-
-      <Input
-        name="reason"
-        placeholder={t.today.whyPlaceholder}
-        className={cn("flex-1 min-w-[200px]", !showReasonFields && "hidden")}
       />
-
-      <Select
-        name="reasonTag"
-        items={{
-          time: t.enums.reasonTag.time,
-          scope: t.enums.reasonTag.scope,
-          motivation: t.enums.reasonTag.motivation,
-          external: t.enums.reasonTag.external,
-          other: t.enums.reasonTag.other,
-        }}
-      >
-        <SelectTrigger className={cn("w-[120px]", !showReasonFields && "hidden")}>
-          <SelectValue placeholder={t.today.tag} />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="time">{t.enums.reasonTag.time}</SelectItem>
-          <SelectItem value="scope">{t.enums.reasonTag.scope}</SelectItem>
-          <SelectItem value="motivation">
-            {t.enums.reasonTag.motivation}
-          </SelectItem>
-          <SelectItem value="external">{t.enums.reasonTag.external}</SelectItem>
-          <SelectItem value="other">{t.enums.reasonTag.other}</SelectItem>
-        </SelectContent>
-      </Select>
-    </>
+      {/* Hidden, not removed: what was typed is still there after trying another outcome,
+          and a disabled fieldset sends nothing. */}
+      <fieldset disabled={!fellShort} className={cn("min-w-0", !fellShort && "hidden")}>
+        <ReasonFields />
+      </fieldset>
+    </div>
   );
 }

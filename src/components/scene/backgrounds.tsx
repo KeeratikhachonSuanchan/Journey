@@ -8,14 +8,15 @@ const wood = "var(--scene-wood)";
 const dark = "var(--scene-wood-dark)";
 const paper = "var(--scene-paper)";
 const ink = "var(--scene-ink)";
-const primary = "var(--primary)";
+const accent = "var(--scene-accent)";
+const light = "var(--scene-light)";
 const blue = "var(--chart-5)";
-const teal = "var(--chart-2)";
+const orange = "var(--chart-2)";
 
 const sign = (text: string, fill: string) => (
   <g>
     <rect x="140" y="24" width="120" height="30" rx="6" fill={fill} />
-    <text x="200" y="44" textAnchor="middle" fontSize="14" fontWeight="700" letterSpacing="2" fill={ink}>
+    <text x="200" y="44" textAnchor="middle" fontSize="14" fontWeight="700" letterSpacing="2" fill={paper}>
       {text}
     </text>
   </g>
@@ -33,7 +34,7 @@ const window_ = (x: number, inside: ReactNode) => (
 const DECOR: Record<Background, ReactNode> = {
   hotel: (
     <g>
-      {sign("HOTEL", primary)}
+      {sign("HOTEL", accent)}
       <rect x="156" y="66" width="88" height="46" rx="4" fill={wood} />
       {[172, 200, 228].map((x) => (
         <g key={x} fill={paper}>
@@ -46,8 +47,8 @@ const DECOR: Record<Background, ReactNode> = {
   restaurant: (
     <g>
       <path d="M200 0v34" stroke={dark} strokeWidth="3" />
-      <path d="M170 58c0-16 13-26 30-26s30 10 30 26z" fill={primary} />
-      <path d="M172 58h56l30 80H142z" fill={primary} opacity="0.1" />
+      <path d="M170 58c0-16 13-26 30-26s30 10 30 26z" fill={accent} />
+      <path d="M172 58h56l30 80H142z" fill={light} opacity="0.22" />
     </g>
   ),
   office: (
@@ -71,7 +72,7 @@ const DECOR: Record<Background, ReactNode> = {
   ),
   cafe: (
     <g>
-      {sign("CAFE", teal)}
+      {sign("CAFE", orange)}
       <rect x="150" y="68" width="100" height="6" rx="3" fill={wood} />
       {[160, 188, 216].map((x) => (
         <path key={x} d={`M${x} 68v-14h18v14zm18 -12h3a4 4 0 0 1 0 8h-3`} fill={paper} />
@@ -80,11 +81,11 @@ const DECOR: Record<Background, ReactNode> = {
   ),
   shop: (
     <g>
-      {sign("SHOP", primary)}
+      {sign("SHOP", accent)}
       {[66, 100].map((y) => (
         <rect key={y} x="132" y={y + 22} width="136" height="5" rx="2" fill={wood} />
       ))}
-      <g fill={teal}>
+      <g fill={orange}>
         <rect x="142" y="66" width="18" height="22" rx="3" />
         <rect x="196" y="70" width="24" height="18" rx="3" />
         <rect x="240" y="64" width="16" height="24" rx="3" />
@@ -100,10 +101,10 @@ const DECOR: Record<Background, ReactNode> = {
     <g>
       {window_(
         120,
-        <circle cx="66" cy="20" r="10" fill={primary} />
+        <circle cx="66" cy="20" r="10" fill={light} />
       )}
       <rect x="232" y="42" width="44" height="34" rx="3" fill={paper} />
-      <path d="M236 72l12-16 9 10 6-6 9 12z" fill={teal} />
+      <path d="M236 72l12-16 9 10 6-6 9 12z" fill={orange} />
     </g>
   ),
   street: (
@@ -113,7 +114,7 @@ const DECOR: Record<Background, ReactNode> = {
         <rect x="174" y="40" width="52" height="178" />
         <rect x="232" y="88" width="44" height="130" />
       </g>
-      <g fill={primary} opacity="0.8">
+      <g fill={light} opacity="0.85">
         {[0, 1, 2, 3].map((row) => (
           <g key={row}>
             <rect x="184" y={54 + row * 26} width="10" height="12" />

@@ -8,22 +8,15 @@ import { useT } from "@/lib/i18n/context";
 export function WordHeading({ word, pos, onSpeak }: { word: string; pos: string | null; onSpeak: () => void }) {
   const t = useT().english;
   return (
-    <div className="flex flex-col items-center">
-      <div className="flex items-center gap-1">
-        {/* Balances the button, so the word stays centred. */}
-        <span className="size-11 shrink-0" aria-hidden />
-        <div className="text-3xl font-semibold tracking-tight">{word}</div>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="size-11 shrink-0 text-muted-foreground"
-          aria-label={t.playWord}
-          onClick={onSpeak}
-        >
-          <Volume2 className="size-5" />
-        </Button>
+    <div className="flex max-w-full flex-col items-center">
+      <div className="max-w-full font-study text-[clamp(2.125rem,10vw,2.75rem)] leading-tight font-bold wrap-anywhere">
+        {word}
       </div>
-      {pos && <div className="text-sm text-muted-foreground">{pos}</div>}
+      {pos && <div className="text-muted-foreground">{pos}</div>}
+      <Button variant="ghost" className="mt-1 text-primary" aria-label={t.playWord} onClick={onSpeak}>
+        <Volume2 />
+        {t.listen}
+      </Button>
     </div>
   );
 }

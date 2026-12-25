@@ -7,6 +7,7 @@ import { SENTENCES_PER_PATTERN } from "../patterns/content";
 import type { Scene } from "../patterns/scene";
 import type { QuizOption } from "../quiz/distractors";
 import type { ReviewResult } from "../../db/schema";
+import type { WeekDay } from "./days";
 
 export type PatternRole = "due" | "fresh" | "practice";
 export type SentenceView = {
@@ -53,6 +54,8 @@ export type TodayRound = {
   finished: boolean;
   streakBefore: number;
   totalBefore: number;
+  /** The week of the round's own day, for the line on the finish screen. */
+  week: WeekDay[];
 };
 export type AnswerInput = { day: string; itemId: string; attemptNo: number; correct: boolean };
 export type AnswerResult = {
@@ -108,6 +111,11 @@ export function roundFinished(plan: RoundPlan, attempts: readonly RoundAttempt[]
 
 export function progressCounts(plan: RoundPlan, attempts: readonly RoundAttempt[]): { done: number; total: number } {
   return { done: plan.items.filter((i) => latestCorrect(attempts, i.id)).length, total: plan.items.length };
+}
+
+/** Items whose first answer was wrong, in plan order, whatever came after. */
+export function missedItems(plan: RoundPlan, attempts: readonly RoundAttempt[]): RoundItem[] {
+  return plan.items.filter((i) => attempts.find((a) => a.itemId === i.id)?.correct === false);
 }
 
 function itemsOfPattern(plan: RoundPlan, patternId: string): (ModelItem | BuildItem)[] {

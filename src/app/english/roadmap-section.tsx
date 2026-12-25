@@ -1,19 +1,21 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { togglePracticeItem } from "./actions";
-import { roadmapPhases, pick } from "./roadmap-data";
-import { useLocale, useT } from "@/lib/i18n/context";
+import { Fold } from "@/components/fold";
 import type { EnglishPhase } from "@/db/schema";
+import { useLocale, useT } from "@/lib/i18n/context";
+import { togglePracticeItem } from "./actions";
+import { pick, roadmapPhases } from "./roadmap-data";
 
+/** The six phases as stops on one line, folded away: it is looked up, not used daily. */
 export function RoadmapSection({
   checkedToday,
   phaseStreaks,
+  className,
 }: {
   checkedToday: string[];
   phaseStreaks: Record<string, number>;
+  className?: string;
 }) {
   const t = useT().english;
   const locale = useLocale();
@@ -35,52 +37,46 @@ export function RoadmapSection({
   }
 
   return (
-    <section className="space-y-4">
-      <div>
-        <h2 className="text-lg font-semibold">{t.roadmap}</h2>
-        <p className="text-sm text-muted-foreground">{t.roadmapSub}</p>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {roadmapPhases.map((phase) => {
+    <Fold title={t.roadmap} sub={t.roadmapSub} className={className}>
+      <ol className="lg:grid lg:grid-cols-2 lg:gap-x-10">
+        {roadmapPhases.map((phase, i) => {
           const streak = phaseStreaks[phase.key] ?? 0;
+          const allDone = phase.items.every((item) => checked.has(`${phase.key}.${item.key}`));
+          const last = i === roadmapPhases.length - 1;
           return (
-            <Card key={phase.key}>
-              <CardHeader className="pb-2">
-                <div className="flex items-center justify-between gap-2">
-                  <CardTitle>{pick(phase.title, locale)}</CardTitle>
-                  <Badge variant="outline">{pick(phase.duration, locale)}</Badge>
-                </div>
-                <CardDescription>{pick(phase.description, locale)}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {streak > 0 && (
-                  <div className="text-xs font-mono tabular-nums text-primary">
-                    {t.phaseStreak(streak)}
-                  </div>
-                )}
-                <ul className="space-y-1.5">
-                  {phase.items.map((item) => {
-                    const id = `${phase.key}.${item.key}`;
-                    return (
-                      <li key={item.key}>
-                        <label className="flex cursor-pointer items-center gap-2 text-sm">
-                          <input
-                            type="checkbox"
-                            checked={checked.has(id)}
-                            onChange={() => toggle(phase.key, item.key)}
-                            className="size-4 rounded border-input accent-primary"
-                          />
-                          {pick(item.label, locale)}
-                        </label>
-                      </li>
-                    );
-                  })}
+            <li key={phase.key} className="relative flex gap-4 pb-6 last:pb-0">
+              {/* The line down to the next stop; two columns on a wide screen have none. */}
+              {!last && (
+                <span aria-hidden className="absolute top-4 bottom-[-1rem] left-[13px] w-1.5 bg-primary/30 lg:hidden" />
+              )}
+              <span className="station mt-0.5 text-sm" data-state={allDone ? "done" : "open"}>
+                {phase.order}
+              </span>
+              <div className="min-w-0 flex-1 text-sm">
+                <h3 className="text-base leading-snug font-semibold">{pick(phase.title, locale)}</h3>
+                <p className="text-muted-foreground">{pick(phase.duration, locale)}</p>
+                {streak > 0 && <p className="font-semibold text-primary">{t.phaseStreak(streak)}</p>}
+                <p className="mt-1">{pick(phase.description, locale)}</p>
+                <ul className="mt-1.5">
+                  {phase.items.map((item) => (
+                    <li key={item.key}>
+                      <label className="flex min-h-11 cursor-pointer items-center gap-3 py-1.5">
+                        <input
+                          type="checkbox"
+                          checked={checked.has(`${phase.key}.${item.key}`)}
+                          onChange={() => toggle(phase.key, item.key)}
+                          className="size-5 shrink-0 accent-primary"
+                        />
+                        {pick(item.label, locale)}
+                      </label>
+                    </li>
+                  ))}
                 </ul>
-              </CardContent>
-            </Card>
+              </div>
+            </li>
           );
         })}
-      </div>
-    </section>
+      </ol>
+    </Fold>
   );
 }

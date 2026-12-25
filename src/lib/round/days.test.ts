@@ -1,6 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { countedDays, monthGrid, monthParam, parseDayParam, parseMonthParam, shiftMonth, streakSummary } from "./days";
+import {
+  countedDays,
+  lineCell,
+  monthGrid,
+  monthParam,
+  parseDayParam,
+  parseMonthParam,
+  shiftMonth,
+  streakSummary,
+  weekOf,
+} from "./days";
 
 test("a day from the URL is kept when it is a real day up to today", () => {
   assert.equal(parseDayParam("2026-12-14", "2026-12-21"), "2026-12-14");
@@ -61,4 +71,44 @@ test("months shift across years", () => {
   assert.deepEqual(shiftMonth(2026, 0, -1), { year: 2025, monthIndex: 11 });
   assert.deepEqual(shiftMonth(2026, 11, 1), { year: 2027, monthIndex: 0 });
   assert.equal(monthParam(2026, 11), "2026-12");
+});
+
+test("a day's week runs Monday to Sunday and knows its finished days", () => {
+  // A Sunday: the week that ends on it, not the one that starts the day after.
+  const week = weekOf("2026-12-27", new Set(["2026-12-21", "2026-12-24", "2026-12-28"]));
+  assert.equal(week.length, 7);
+  assert.equal(week[0].day, "2026-12-21");
+  assert.equal(week[6].day, "2026-12-27");
+  assert.deepEqual(
+    week.filter((d) => d.done).map((d) => d.day),
+    ["2026-12-21", "2026-12-24"]
+  );
+});
+
+test("a week can cross into another month and year", () =>
+  assert.deepEqual(
+    weekOf("2027-01-01", new Set()).map((d) => d.day),
+    ["2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"]
+  ));
+
+test("the line joins finished days and stays dashed up to an unfinished today", () => {
+  const done = new Set(["2026-12-23", "2026-12-24"]);
+  const today = "2026-12-25";
+  assert.deepEqual(lineCell("2026-12-22", done, today), { done: false, before: false, after: false, soon: false });
+  assert.deepEqual(lineCell("2026-12-23", done, today), { done: true, before: false, after: true, soon: false });
+  assert.deepEqual(lineCell("2026-12-24", done, today), { done: true, before: true, after: true, soon: true });
+  assert.deepEqual(lineCell("2026-12-25", done, today), { done: false, before: true, after: false, soon: true });
+});
+
+test("a finished today is joined by a solid line and nothing runs on to tomorrow", () => {
+  const done = new Set(["2026-12-24", "2026-12-25"]);
+  assert.deepEqual(lineCell("2026-12-24", done, "2026-12-25"), { done: true, before: false, after: true, soon: false });
+  assert.deepEqual(lineCell("2026-12-25", done, "2026-12-25"), { done: true, before: true, after: false, soon: false });
+});
+
+test("a missed day breaks the line on both sides", () => {
+  const done = new Set(["2026-12-21", "2026-12-23"]);
+  assert.equal(lineCell("2026-12-21", done, "2026-12-25").after, false);
+  assert.equal(lineCell("2026-12-23", done, "2026-12-25").before, false);
+  assert.equal(lineCell("2026-12-25", done, "2026-12-25").before, false);
 });

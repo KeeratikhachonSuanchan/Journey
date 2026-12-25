@@ -1,12 +1,19 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import { SaveError } from "@/components/save-error";
+import { useSave } from "@/components/use-save";
+import type { Category, Transaction } from "@/db/schema";
+import { dayText } from "@/lib/day-label";
+import { useLocale, useT } from "@/lib/i18n/context";
 import { formatMoney } from "@/lib/money";
+import { cn } from "@/lib/utils";
 import { deleteTransaction } from "./actions";
-import type { Transaction, Category } from "@/db/schema";
-import { useT, useLocale } from "@/lib/i18n/context";
+import { BUCKET_COLOR } from "./bucket-color";
 
+/** The month's transactions under the day they happened, latest first. */
 export function TransactionList({
   transactions,
   categories,
@@ -16,65 +23,59 @@ export function TransactionList({
 }) {
   const t = useT();
   const locale = useLocale();
-  const catMap = new Map(categories.map((c) => [c.id, c]));
+  const { saving, failed, save } = useSave();
+  const categoryOf = new Map(categories.map((c) => [c.id, c]));
 
   const sorted = [...transactions].sort(
-    (a, b) =>
-      new Date(b.occurredOn).getTime() - new Date(a.occurredOn).getTime()
+    (a, b) => b.occurredOn.localeCompare(a.occurredOn) || b.createdAt.getTime() - a.createdAt.getTime()
   );
+  const days = new Map<string, Transaction[]>();
+  for (const tx of sorted) days.set(tx.occurredOn, [...(days.get(tx.occurredOn) ?? []), tx]);
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>
-          {t.finance.transactions(transactions.length)}
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        {sorted.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            {t.finance.noTransactionsThisMonth}
-          </p>
-        ) : (
-          <div className="space-y-2">
-            {sorted.map((tx) => {
-              const cat = catMap.get(tx.categoryId);
-              return (
-                <div
-                  key={tx.id}
-                  className="flex items-center justify-between py-2 border-b last:border-0"
-                >
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-medium font-mono tabular-nums text-sm">
-                        {formatMoney(tx.amount, locale)}
-                      </span>
-                      {cat && (
-                        <span className="text-xs text-muted-foreground">
-                          {cat.name}
-                        </span>
-                      )}
+      <CardTitle className="px-(--card-spacing)">{t.finance.transactions(transactions.length)}</CardTitle>
+      <CardContent className="space-y-4">
+        {failed && <SaveError>{t.finance.saveFailed}</SaveError>}
+        {sorted.length === 0 && <p className="text-muted-foreground">{t.finance.noTransactionsThisMonth}</p>}
+        {[...days].map(([day, items]) => (
+          <section key={day}>
+            <h3 className="border-b pb-1 text-muted-foreground">{dayText(day, locale, "EEE d MMM")}</h3>
+            <ul className="divide-y">
+              {items.map((tx) => {
+                const category = categoryOf.get(tx.categoryId);
+                const amount = formatMoney(tx.amount, locale);
+                const what = [category?.name, amount].filter(Boolean).join(" ");
+                return (
+                  <li key={tx.id} className="flex min-h-13 items-center gap-3">
+                    {category && (
+                      <span aria-hidden className={cn("size-2.5 shrink-0 rounded-full", BUCKET_COLOR[category.bucket])} />
+                    )}
+                    <div className="min-w-0 flex-1 py-1.5">
+                      <div className="text-base leading-snug">{category?.name}</div>
+                      {tx.note && <div className="text-muted-foreground">{tx.note}</div>}
                     </div>
-                    <div className="text-xs text-muted-foreground">
-                      {tx.occurredOn}
-                      {tx.note && ` — ${tx.note}`}
-                    </div>
-                  </div>
-                  <form action={deleteTransaction.bind(null, tx.id)}>
+                    <span className="text-base font-semibold tabular-nums">{amount}</span>
                     <Button
-                      type="submit"
                       variant="ghost"
-                      size="sm"
-                      className="text-muted-foreground hover:text-destructive"
+                      size="icon"
+                      className="-mr-3 text-muted-foreground hover:text-destructive"
+                      aria-label={t.finance.deleteTransaction(what)}
+                      disabled={saving}
+                      onClick={() => {
+                        if (window.confirm(t.finance.deleteTransactionConfirm(what))) {
+                          save(() => deleteTransaction(tx.id));
+                        }
+                      }}
                     >
-                      {t.common.delete}
+                      <Trash2 className="size-4.5" />
                     </Button>
-                  </form>
-                </div>
-              );
-            })}
-          </div>
-        )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
       </CardContent>
     </Card>
   );

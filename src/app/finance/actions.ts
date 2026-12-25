@@ -147,9 +147,22 @@ export async function addCategory(formData: FormData) {
   revalidatePath("/finance");
 }
 
-export async function deleteCategory(categoryId: string) {
-  await db.delete(categories).where(eq(categories.id, categoryId));
+/** A category some transaction still uses stays: the database would refuse to delete it. */
+export async function deleteCategory(categoryId: string): Promise<{ ok: true } | { ok: false; reason: "inUse" }> {
+  const userId = getCurrentUserId();
+
+  const [used] = await db
+    .select({ id: transactions.id })
+    .from(transactions)
+    .where(eq(transactions.categoryId, categoryId))
+    .limit(1);
+  if (used) return { ok: false, reason: "inUse" };
+
+  await db
+    .delete(categories)
+    .where(and(eq(categories.id, categoryId), eq(categories.userId, userId)));
   revalidatePath("/finance");
+  return { ok: true };
 }
 
 export async function addTransaction(formData: FormData) {

@@ -13,7 +13,8 @@ import {
   vocabTestResults,
 } from "@/db/schema";
 import { dayActivity, type DayActivity } from "./day-activity";
-import { countedDays } from "./days";
+import { countedDays, streakSummary, weekOf, type WeekDay } from "./days";
+import { formatDate } from "../dates";
 
 /** Every day that counts as studied: old activity before the first round, then finished rounds. */
 export async function loadCountedDays(userId: string): Promise<Set<string>> {
@@ -152,4 +153,21 @@ export async function loadRoundStatus(userId: string, day: string): Promise<"non
     .limit(1);
   if (!row) return "none";
   return row.finishedAt ? "finished" : "started";
+}
+
+/** What the dashboard shows of English. `now` comes from today() in src/lib/dates.ts. */
+export async function loadEnglishToday(
+  userId: string,
+  now: Date
+): Promise<{
+  streak: number;
+  totalDays: number;
+  status: "none" | "started" | "finished";
+  week: WeekDay[];
+  todayStr: string;
+}> {
+  const todayStr = formatDate(now);
+  const [days, status] = await Promise.all([loadCountedDays(userId), loadRoundStatus(userId, todayStr)]);
+  const { streak, total } = streakSummary(days, now);
+  return { streak, totalDays: total, status, week: weekOf(todayStr, days), todayStr };
 }

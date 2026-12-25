@@ -4,6 +4,7 @@ import {
   acceptAttempt,
   answerMayRevalidate,
   isRoundDayOpen,
+  missedItems,
   nextPositionAfterRound,
   nextStep,
   patternBuildResults,
@@ -182,4 +183,27 @@ test("progress counts items whose latest attempt is right", () => {
   const attempts = answer(answer([], "w:a", false), "w:b", true);
   assert.deepEqual(progressCounts(plan, attempts), { done: 1, total: 6 });
   assert.deepEqual(progressCounts(plan, answer(attempts, "w:a", true)), { done: 2, total: 6 });
+});
+
+test("the items missed are those first answered wrong, in plan order, however they ended", () => {
+  const plan: RoundPlan = {
+    version: 1,
+    items: [word("a"), word("b"), model("p1", "s1", 1, "fresh"), build("p1", "s2", 2, "fresh"), build("p1", "s3", 3, "fresh")],
+  };
+  const at = "2026-12-25T10:00:00.000Z";
+  const attempts: RoundAttempt[] = [
+    { itemId: "w:a", correct: true, at },
+    { itemId: "w:b", correct: false, at },
+    { itemId: "w:b", correct: true, at },
+    { itemId: "m:s1", correct: true, at },
+    { itemId: "b:s2", correct: true, at },
+    { itemId: "b:s3", correct: false, at },
+    { itemId: "b:s3", correct: false, at },
+    { itemId: "b:s3", correct: true, at },
+  ];
+  assert.deepEqual(
+    missedItems(plan, attempts).map((i) => i.id),
+    ["w:b", "b:s3"]
+  );
+  assert.deepEqual(missedItems(plan, []), []);
 });

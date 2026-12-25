@@ -38,14 +38,14 @@ export default async function TestPreviewPage({
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+    <>
+      <div className="fixed bottom-4 left-4 z-50 hidden flex-col text-xs text-muted-foreground lg:flex">
         <span>Test preview (dev only, nothing is saved)</span>
         <Link href={failOnce ? "/english/test/preview" : "/english/test/preview?fail=1"} className="underline">
           {failOnce ? "normal saves" : "fail the 3rd save"}
         </Link>
       </div>
       <TestPreview key={String(failOnce)} questions={questions} failOnce={failOnce} />
-    </div>
+    </>
   );
 }

@@ -2,25 +2,21 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { RunVariant } from "./running-data";
 
-const runVariantClasses: Record<RunVariant, string> = {
-  easy: "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  tempo: "border-primary/40 bg-primary/10 text-primary",
-  long: "border-transparent bg-foreground text-background",
-  rest: "border-border text-muted-foreground",
-  race: "border-transparent bg-destructive text-white",
+// The harder the run, the more of the section's colour; the race itself is in ink.
+const LOOK: Record<RunVariant, string> = {
+  easy: "border-input text-foreground",
+  tempo: "border-primary text-primary",
+  long: "border-primary bg-primary text-primary-foreground",
+  rest: "border-dashed border-input text-muted-foreground",
+  race: "border-foreground bg-foreground text-background",
 };
 
-export function RunTagBadge({
-  variant,
-  label,
-}: {
-  variant: RunVariant;
-  label: string;
-}) {
+export function RunTagBadge({ variant, label }: { variant: RunVariant; label: string }) {
   return (
+    // "Easy shakeout" is wider than a phone's column, so a long name takes two lines.
     <Badge
       variant="outline"
-      className={cn("uppercase", runVariantClasses[variant])}
+      className={cn("h-auto min-h-6 max-w-full py-0.5 text-left leading-tight whitespace-normal", LOOK[variant])}
     >
       {label}
     </Badge>

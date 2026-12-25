@@ -48,3 +48,34 @@ export function buildTiles(
 export function checkTiles(answer: readonly string[], placed: readonly string[]): boolean {
   return answer.length === placed.length && answer.every((w, i) => w.toLowerCase() === placed[i].toLowerCase());
 }
+
+/**
+ * Which placed words are out of place, as positions in `placed`: everything
+ * outside the longest run of words already in the right order. Comparing
+ * position by position would mark the whole sentence when only the first word
+ * is missing.
+ */
+export function misplacedWords(answer: readonly string[], placed: readonly string[]): Set<number> {
+  const a = answer.map((w) => w.toLowerCase());
+  const p = placed.map((w) => w.toLowerCase());
+  // longest[i][j]: words that can still match from a[i] and p[j] on.
+  const longest = Array.from({ length: a.length + 1 }, () => new Array<number>(p.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) {
+    for (let j = p.length - 1; j >= 0; j--) {
+      longest[i][j] = a[i] === p[j] ? longest[i + 1][j + 1] + 1 : Math.max(longest[i + 1][j], longest[i][j + 1]);
+    }
+  }
+
+  const misplaced = new Set(p.keys());
+  let i = 0;
+  let j = 0;
+  while (i < a.length && j < p.length) {
+    if (a[i] === p[j]) {
+      misplaced.delete(j);
+      i++;
+      j++;
+    } else if (longest[i + 1][j] >= longest[i][j + 1]) i++;
+    else j++;
+  }
+  return misplaced;
+}

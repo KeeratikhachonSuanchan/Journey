@@ -1,34 +1,48 @@
 export const dynamic = "force-dynamic";
 
+import Link from "next/link";
+import { Check, ChevronRight } from "lucide-react";
+import { getEnglishToday } from "../english/actions";
+import { RoundCard } from "../english/round-card";
+import { WeekLine } from "../english/week-line";
 import { getFinanceData } from "../finance/actions";
+import { BucketMeters } from "../finance/bucket-summary";
 import { getWeeklyReview, getTodayData } from "../goals/actions";
+import { weekSummary } from "../goals/week-summary";
+import { SectionCard } from "./section-card";
+import { LiveClock } from "@/components/live-clock";
+import { Meter } from "@/components/meter";
+import { PageHeader } from "@/components/page-header";
+import { StatusBadge } from "@/components/status-badge";
+import { LinkButton } from "@/components/ui/link-button";
 import { monthStart, today } from "@/lib/dates";
 import { computeBucketSummary } from "@/lib/finance";
-import { BucketSummaryCard } from "../finance/bucket-summary";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { getLocale } from "@/lib/i18n/server";
 import { getDictionary } from "@/lib/i18n";
+
+const SHOWN_TODOS = 5;
+const SHOWN_GOALS = 5;
 
 export default async function DashboardPage() {
   const locale = await getLocale();
   const dict = getDictionary(locale);
-  const month = monthStart(today());
-  const [financeData, weekData, todayData] = await Promise.all([
-    getFinanceData(month),
+  const t = dict.dashboard;
+  const [english, financeData, week, todayData] = await Promise.all([
+    getEnglishToday(),
+    getFinanceData(monthStart(today())),
     getWeeklyReview(),
     getTodayData(),
   ]);
 
-  const todayReflectedHabitIds = new Set(
-    todayData.todayReflections.filter((r) => r.habitId).map((r) => r.habitId)
-  );
-  const totalTodayItems = todayData.activeHabits.length;
-  const pendingTodayCount = todayData.activeHabits.filter(
-    (h) => !todayReflectedHabitIds.has(h.id)
-  ).length;
+  const loggedIds = new Set(todayData.todayReflections.map((r) => r.habitId));
+  const todos = todayData.activeHabits;
+  const pending = todos.filter((h) => !loggedIds.has(h.id));
+
+  const { goals, checkIns } = weekSummary(week);
+  // Open goals are the ones still to work on.
+  const goalsShown = [...week.goals]
+    .sort((a, b) => Number(b.status === "open") - Number(a.status === "open"))
+    .slice(0, SHOWN_GOALS);
 
   const buckets = computeBucketSummary(
     financeData.transactions,
@@ -36,219 +50,116 @@ export default async function DashboardPage() {
     financeData.budget
   );
 
-  const goalReflections = weekData.reflections.filter((r) => r.goalId);
-  const habitReflections = weekData.reflections.filter((r) => r.habitId);
-  const goalAchieved = goalReflections.filter(
-    (r) => r.outcome === "achieved"
-  ).length;
-  const habitAchieved = habitReflections.filter(
-    (r) => r.outcome === "achieved"
-  ).length;
-
-  const goalPct =
-    weekData.goals.length > 0
-      ? Math.round((goalAchieved / weekData.goals.length) * 100)
-      : 0;
-  const habitPct =
-    habitReflections.length > 0
-      ? Math.round((habitAchieved / habitReflections.length) * 100)
-      : 0;
-
   return (
-    <div className="space-y-8">
-      <h1 className="text-xl font-semibold tracking-tight">{dict.dashboard.title}</h1>
+    <div className="space-y-5">
+      <PageHeader title={t.title}>
+        <LiveClock className="lg:hidden" />
+      </PageHeader>
 
-      {/* Hero: the one number that matters right now */}
-      <Card className="border-primary/25 bg-primary/5">
-        <CardContent className="flex items-center justify-between gap-4 py-5">
-          <div className="flex items-baseline gap-3">
-            {totalTodayItems === 0 ? (
-              <div>
-                <p className="text-lg font-semibold">{dict.dashboard.heroNoItems}</p>
-                <p className="text-sm text-muted-foreground">
-                  {dict.dashboard.heroNoItemsSub}
+      <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-6">
+        <div className="grid gap-4 lg:gap-6">
+          <SectionCard line="english" title={dict.nav.english} href="/english">
+            <div className="space-y-4">
+              <RoundCard streak={english.streak} totalDays={english.totalDays} status={english.status} t={dict.english} />
+              <WeekLine week={english.week} today={english.todayStr} />
+            </div>
+          </SectionCard>
+
+          <SectionCard line="today" title={t.todayCard} href="/today">
+            <div className="space-y-4">
+              {todos.length === 0 ? (
+                <p className="text-muted-foreground">{t.todayNone}</p>
+              ) : pending.length === 0 ? (
+                <p className="flex items-center gap-2 text-base font-semibold text-success">
+                  <Check aria-hidden className="size-5" strokeWidth={3} />
+                  {t.todayLogged}
                 </p>
-              </div>
-            ) : pendingTodayCount === 0 ? (
-              <div>
-                <p className="text-lg font-semibold">{dict.dashboard.heroAllDone}</p>
-                <p className="text-sm text-muted-foreground">
-                  {dict.dashboard.heroAllDoneSub}
-                </p>
-              </div>
+              ) : (
+                <div>
+                  <p className="text-base font-semibold">{t.todayLeft(pending.length, todos.length)}</p>
+                  <ul className="mt-1 text-base">
+                    {pending.slice(0, SHOWN_TODOS).map((h) => (
+                      <li key={h.id} className="flex items-baseline gap-2.5 py-1">
+                        <span aria-hidden className="size-3 shrink-0 translate-y-px rounded-full border-2 border-input" />
+                        {h.title}
+                      </li>
+                    ))}
+                  </ul>
+                  {pending.length > SHOWN_TODOS && (
+                    <p className="text-muted-foreground">{t.todayMore(pending.length - SHOWN_TODOS)}</p>
+                  )}
+                </div>
+              )}
+              {checkIns.total > 0 && (
+                <Meter
+                  label={t.checkInsAchieved}
+                  value={dict.common.outOf(checkIns.achieved, checkIns.total)}
+                  parts={[{ share: checkIns.achieved / checkIns.total }]}
+                />
+              )}
+            </div>
+          </SectionCard>
+        </div>
+
+        <div className="grid gap-4 lg:gap-6">
+          <SectionCard line="goals" title={t.goalsCard} href="/goals">
+            {goals.total === 0 ? (
+              <EmptyState text={t.noGoalsThisWeek} href="/goals" action={t.createGoal} />
             ) : (
               <>
-                <span className="text-4xl font-semibold font-mono tabular-nums text-primary">
-                  {dict.dashboard.heroPending(pendingTodayCount)}
-                </span>
-                <span className="text-sm text-muted-foreground">
-                  {dict.dashboard.heroPendingSub}
-                </span>
+                <Meter
+                  label={t.goalsAchieved}
+                  value={dict.common.outOf(goals.achieved, goals.total)}
+                  parts={[{ share: goals.achieved / goals.total }]}
+                />
+                <ul className="mt-2 divide-y">
+                  {goalsShown.map((goal) => (
+                    <li key={goal.id}>
+                      <Link
+                        href={`/goals/${goal.id}`}
+                        className="flex min-h-12 items-center justify-between gap-3 py-2 hover:text-primary"
+                      >
+                        <span className="text-base">{goal.title}</span>
+                        {goal.status === "open" ? (
+                          <ChevronRight aria-hidden className="size-4.5 shrink-0 text-muted-foreground" />
+                        ) : (
+                          <StatusBadge status={goal.status} />
+                        )}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/goals/review"
+                  className="-mb-2 inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  {t.weeklyReview}
+                  <ChevronRight aria-hidden className="size-4" />
+                </Link>
               </>
             )}
-          </div>
-          <Link href="/today">
-            <Button size="sm">{dict.dashboard.heroGoToToday}</Button>
-          </Link>
-        </CardContent>
-      </Card>
+          </SectionCard>
 
-      {/* Finance summary */}
-      <section>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold">
-            {dict.dashboard.thisMonthsBudget}
-          </h2>
-          <Link href="/finance">
-            <Button variant="outline" size="sm">
-              {dict.dashboard.viewFinance}
-            </Button>
-          </Link>
+          <SectionCard line="finance" title={t.budgetCard} href="/finance">
+            {financeData.budget ? (
+              <BucketMeters buckets={buckets} />
+            ) : (
+              <EmptyState text={t.noBudgetSet} href="/finance" action={t.setUpBudget} />
+            )}
+          </SectionCard>
         </div>
-        {financeData.budget ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {buckets.map((b) => (
-              <BucketSummaryCard key={b.bucket} summary={b} />
-            ))}
-          </div>
-        ) : (
-          <Card>
-            <CardContent className="py-6 text-center text-muted-foreground">
-              {dict.dashboard.noBudgetSet}{" "}
-              <Link href="/finance" className="underline">
-                {dict.dashboard.setUpBudget}
-              </Link>
-            </CardContent>
-          </Card>
-        )}
-      </section>
+      </div>
+    </div>
+  );
+}
 
-      {/* Goals & Habits summary */}
-      <section>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold">
-            {dict.dashboard.thisWeeksProgress}
-          </h2>
-          <div className="flex gap-2">
-            <Link href="/today">
-              <Button variant="outline" size="sm">
-                {dict.nav.today}
-              </Button>
-            </Link>
-            <Link href="/goals/review">
-              <Button variant="outline" size="sm">
-                {dict.dashboard.weeklyReview}
-              </Button>
-            </Link>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle>
-                {dict.dashboard.goalsCard}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {weekData.goals.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
-                  {dict.dashboard.noGoalsThisWeek}{" "}
-                  <Link href="/goals" className="underline">
-                    {dict.dashboard.createOne}
-                  </Link>
-                </p>
-              ) : (
-                <>
-                  <div className="text-3xl font-semibold font-mono tabular-nums">{goalPct}%</div>
-                  <p className="text-xs text-muted-foreground">
-                    {dict.dashboard.goalsAchieved(
-                      goalAchieved,
-                      weekData.goals.length
-                    )}
-                  </p>
-                  <div className="mt-2 h-2 rounded-full bg-muted overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-primary transition-all"
-                      style={{ width: `${goalPct}%` }}
-                    />
-                  </div>
-                </>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle>
-                {dict.dashboard.habitsCard}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {weekData.habits.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
-                  {dict.dashboard.noActiveHabits}{" "}
-                  <Link href="/goals" className="underline">
-                    {dict.dashboard.createOne}
-                  </Link>
-                </p>
-              ) : (
-                <>
-                  <div className="text-3xl font-semibold font-mono tabular-nums">{habitPct}%</div>
-                  <p className="text-xs text-muted-foreground">
-                    {dict.dashboard.checkInsAchieved(
-                      habitAchieved,
-                      habitReflections.length
-                    )}
-                  </p>
-                  <div className="mt-2 h-2 rounded-full bg-muted overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-primary transition-all"
-                      style={{ width: `${habitPct}%` }}
-                    />
-                  </div>
-                </>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* Active goals quick list */}
-      {weekData.goals.length > 0 && (
-        <section>
-          <h2 className="text-lg font-semibold mb-3">
-            {dict.dashboard.activeGoals}
-          </h2>
-          <Card>
-            <CardContent className="pt-4">
-              <div className="space-y-2">
-                {weekData.goals.slice(0, 8).map((goal) => (
-                  <Link
-                    key={goal.id}
-                    href={`/goals/${goal.id}`}
-                    className="flex items-center justify-between py-1 hover:bg-muted/50 px-2 rounded -mx-2"
-                  >
-                    <span className="text-sm">{goal.title}</span>
-                    <Badge
-                      variant={
-                        goal.status === "achieved"
-                          ? "default"
-                          : goal.status === "open"
-                            ? "outline"
-                            : goal.status === "partial"
-                              ? "secondary"
-                              : "destructive"
-                      }
-                    >
-                      {dict.enums.status[goal.status]}
-                    </Badge>
-                  </Link>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </section>
-      )}
+function EmptyState({ text, href, action }: { text: string; href: string; action: string }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <p className="text-muted-foreground">{text}</p>
+      <LinkButton href={href} variant="outline">
+        {action}
+      </LinkButton>
     </div>
   );
 }

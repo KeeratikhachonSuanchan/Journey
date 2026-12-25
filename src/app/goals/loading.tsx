@@ -1,14 +1,17 @@
-import { SkeletonPage, SkeletonHeader, SkeletonCard, SkeletonRows } from "@/components/page-skeletons";
+import { SkeletonHeader, SkeletonPage, SkeletonRows } from "@/components/page-skeletons";
 
 export default function Loading() {
   return (
     <SkeletonPage>
-      <SkeletonHeader />
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <SkeletonCard lines={4} />
-        <SkeletonCard lines={4} />
+      <SkeletonHeader action />
+      <div className="grid items-start gap-8 lg:grid-cols-2">
+        {[5, 4].map((rows) => (
+          <div key={rows} className="space-y-3">
+            <SkeletonHeader action />
+            <SkeletonRows rows={rows} />
+          </div>
+        ))}
       </div>
-      <SkeletonRows rows={6} />
     </SkeletonPage>
   );
 }

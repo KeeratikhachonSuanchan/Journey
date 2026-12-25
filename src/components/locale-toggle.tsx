@@ -3,10 +3,12 @@
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { setLocale } from "@/lib/i18n/actions";
-import { useLocale } from "@/lib/i18n/context";
+import { useLocale, useT } from "@/lib/i18n/context";
+import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/i18n";
 
 export function LocaleToggle() {
+  const t = useT().nav;
   const locale = useLocale();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -20,13 +22,15 @@ export function LocaleToggle() {
   }
 
   return (
-    <button
+    <Button
+      variant="ghost"
+      size="icon"
       onClick={toggle}
       disabled={isPending}
-      aria-label="Toggle language"
-      className="px-2 py-1.5 rounded-md text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-accent transition-colors disabled:opacity-50"
+      aria-label={t.switchLanguage}
+      className="text-muted-foreground"
     >
       {locale === "en" ? "TH" : "EN"}
-    </button>
+    </Button>
   );
 }

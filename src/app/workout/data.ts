@@ -1,5 +1,3 @@
-export type DayColor = "blue" | "orange" | "violet" | "amber" | "emerald";
-
 export type ExerciseTag = "cable" | "acl";
 
 export type Exercise = {
@@ -22,7 +20,6 @@ export type DualModeDay = {
   weekday: string;
   dayType: string;
   badge: string;
-  color: DayColor;
   title: string;
   subtitle: string;
   aclAware?: boolean;
@@ -36,10 +33,8 @@ export type SingleModeDay = {
   weekday: string;
   dayType: string;
   badge: string;
-  color: DayColor;
   title: string;
   subtitle: string;
-  columns: [string, string, string];
   rows: SessionRow[];
   tip?: string;
 };
@@ -61,7 +56,6 @@ export const weekPlan: DayPlan[] = [
     weekday: "จันทร์",
     dayType: "Lower",
     badge: "Legs",
-    color: "orange",
     title: "วันจันทร์ — Lower (เข่า / สะโพก / ขา)",
     subtitle: "ท่าละ 2 เซต · เหลือแรง 3-4 ครั้ง · พัก 60-90 วิ · ~35 นาที",
     aclAware: true,
@@ -151,7 +145,6 @@ export const weekPlan: DayPlan[] = [
     weekday: "พุธ",
     dayType: "Upper A",
     badge: "Push+Pull",
-    color: "blue",
     title: "วันพุธ — Upper A",
     subtitle: "อก / ไหล่ / หลัง / core · ท่าละ 2 เซต · ~30 นาที",
     gym: [
@@ -226,10 +219,8 @@ export const weekPlan: DayPlan[] = [
     weekday: "พฤหัส",
     dayType: "เตะบอล ⚽",
     badge: "ถ้ามี",
-    color: "amber",
     title: "วันพฤหัส — เตะบอล ⚽ (ถ้ามี)",
     subtitle: "ไม่มีเตะ → พัก หรือเดินชัน 30-45 นาที · สัปดาห์ที่เตะ → งดวิ่งวันอาทิตย์",
-    columns: ["ช่วง", "เวลา", "รายละเอียด"],
     rows: [
       {
         label: "Warm Up",
@@ -259,7 +250,6 @@ export const weekPlan: DayPlan[] = [
     weekday: "ศุกร์",
     dayType: "Upper B",
     badge: "Pull+Push",
-    color: "violet",
     title: "วันศุกร์ — Upper B",
     subtitle: "หลัง / อกบน / ท่าทาง / core · ท่าละ 2 เซต · ~30 นาที",
     gym: [
@@ -342,10 +332,8 @@ export const weekPlan: DayPlan[] = [
     weekday: "อาทิตย์",
     dayType: "วิ่ง Easy",
     badge: "Run",
-    color: "emerald",
     title: "วันอาทิตย์ — วิ่ง Easy",
     subtitle: "5-8 กม. · HR ไม่เกิน 148 · สัปดาห์ที่เตะบอลให้งดวิ่ง",
-    columns: ["ตัวเลือก", "เวลา/ระยะ", "หมายเหตุ"],
     rows: [
       {
         label: "🏃 วิ่ง Easy (สัปดาห์ที่ไม่เตะบอล)",
@@ -367,12 +355,12 @@ export const weekPlan: DayPlan[] = [
   },
 ];
 
-export const heroStats: { value: string; label: string; className?: string }[] = [
+export const heroStats: { value: string; label: string }[] = [
   { value: "3", label: "วันเวท/สัปดาห์" },
   { value: "30-40", label: "นาที/ครั้ง" },
-  { value: "+1", label: "วิ่ง หรือ เตะบอล", className: "text-emerald-600 dark:text-emerald-400" },
-  { value: "GYM", label: "ฟิตเนสคอนโด", className: "text-primary" },
-  { value: "HOME", label: "ดัมเบลที่ห้อง", className: "text-orange-500 dark:text-orange-400" },
+  { value: "+1", label: "วิ่ง หรือ เตะบอล" },
+  { value: "GYM", label: "ฟิตเนสคอนโด" },
+  { value: "HOME", label: "ดัมเบลที่ห้อง" },
 ];
 
 export const aclNote =

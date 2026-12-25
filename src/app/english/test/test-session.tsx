@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Spinner } from "@/components/spinner";
 import { useT } from "@/lib/i18n/context";
 import {
@@ -13,9 +12,13 @@ import {
   type TestQuestion,
   type TestSummary,
 } from "@/lib/vocab-test/logic";
+import { FocusAction, FocusBody, FocusFrame, MainAction } from "../focus-frame";
 import { QuizOptions } from "../quiz-options";
+import { SaveFailed } from "../save-failed";
+import { WordRow } from "../study-row";
 import { useAudio } from "../use-audio";
-import { usePressGuard } from "../use-press-guard";
+import { usePressGuard } from "@/components/use-press-guard";
+import { Verdict } from "../verdict";
 import { WordHeading } from "../word-heading";
 
 const FEEDBACK_MS = 1000;
@@ -31,12 +34,20 @@ export function TestSession({
   questions: initialQuestions,
   save,
   loadSummary,
-  onNext,
+  starting,
+  notice,
+  onAgain,
+  onLeave,
 }: {
   questions: TestQuestion[];
   save: (input: TestAnswerInput) => Promise<TestAnswerResult>;
   loadSummary: () => Promise<TestSummary>;
-  onNext: () => void;
+  /** The next set is on its way. */
+  starting: boolean;
+  /** Why the next set did not start. */
+  notice: string | null;
+  onAgain: () => void;
+  onLeave: () => void;
 }) {
   const t = useT().english;
   // Snapshot: a refresh of the page behind the set never changes its questions.
@@ -88,13 +99,16 @@ export function TestSession({
     void drain();
   }, [drain]);
 
-  function pick(choice: string | null) {
-    if (answered !== null || !question || !guard()) return;
-    setAnswered({ choice });
-    setAnswers((a) => [...a, { question, outcome: outcomeOf(question.cardId, choice) }]);
-    queueRef.current.push({ cardId: question.cardId, choice });
-    if (!failedRef.current) void drain();
-  }
+  const pick = useCallback(
+    (choice: string | null) => {
+      if (answered !== null || !question || !guard()) return;
+      setAnswered({ choice });
+      setAnswers((a) => [...a, { question, outcome: outcomeOf(question.cardId, choice) }]);
+      queueRef.current.push({ cardId: question.cardId, choice });
+      if (!failedRef.current) void drain();
+    },
+    [answered, question, guard, drain]
+  );
 
   // The right answer shows for a second, then the next question comes by itself.
   useEffect(() => {
@@ -119,98 +133,105 @@ export function TestSession({
     };
   }, [done, saveState, summary, loadSummary]);
 
-  const banner = saveState === "failed" && (
-    <div className="flex items-center justify-between gap-2 rounded-lg border border-destructive/40 px-3 py-1 text-sm">
-      <span className="text-destructive">{t.saveFailed}</span>
-      <Button variant="outline" className="h-11 shrink-0 px-4" onClick={retry}>
-        {t.roundRetrySave}
-      </Button>
-    </div>
-  );
+  const saveFailed = saveState === "failed" && <SaveFailed onRetry={retry} />;
 
   if (done) {
     const kept = answers.filter((a) => !gone.has(a.question.cardId));
     const tally = (outcome: TestOutcome) => kept.filter((a) => a.outcome === outcome).length;
     const unknown = kept.filter((a) => a.outcome !== "correct");
     return (
-      <div className="space-y-4">
-        {banner}
-        <Card>
-          <CardContent className="space-y-4 py-6">
-            <div className="text-center text-lg font-semibold">
-              {t.testSetDone(tally("correct"), tally("dont_know"), tally("wrong"))}
-            </div>
-            <div className="flex flex-col items-center gap-1 text-center text-sm text-muted-foreground">
-              {summary === null ? (
-                saveState !== "failed" && <Spinner className="size-5" />
-              ) : summary === "failed" ? (
-                <Button variant="outline" className="h-11 px-4" onClick={() => setSummary(null)}>
-                  {t.roundRetrySave}
-                </Button>
-              ) : (
-                <>
-                  <div>
-                    {summary.oxford.estimate
-                      ? t.testEstimateOf(
-                          summary.oxford.estimate.known,
-                          summary.oxford.estimate.margin,
-                          summary.oxford.total
-                        )
-                      : t.testInvite}
-                  </div>
-                  <div>{t.testTested(summary.oxford.tested, summary.oxford.total)}</div>
-                </>
-              )}
-            </div>
-            {unknown.length > 0 && (
-              <div className="space-y-1">
-                <div className="text-sm font-semibold">{t.testUnknownHeading}</div>
-                <ul className="divide-y">
-                  {unknown.map(({ question: q }) => (
-                    <li key={q.cardId} className="py-2">
-                      <div>
-                        <span className="font-medium">{q.word}</span>
-                        {q.pos && <span className="text-muted-foreground"> ({q.pos})</span>} · {q.meaning}
-                      </div>
-                      {q.example && <div className="text-sm italic text-muted-foreground">{q.example}</div>}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+      <FocusFrame notice={saveFailed}>
+        <FocusBody className="gap-6 py-6">
+          <div className="space-y-1">
+            <h2 className="text-2xl font-bold">{t.testSetDone(tally("correct"), kept.length)}</h2>
+            <p className="text-muted-foreground">{t.testSetTally(tally("dont_know"), tally("wrong"))}</p>
+          </div>
+          <div className="flex min-h-13 flex-col items-center justify-center text-muted-foreground">
+            {summary === null ? (
+              saveState !== "failed" && <Spinner className="size-5" />
+            ) : summary === "failed" ? (
+              <Button variant="outline" onClick={() => setSummary(null)}>
+                {t.roundRetrySave}
+              </Button>
+            ) : (
+              <>
+                <p>
+                  {summary.oxford.estimate
+                    ? t.testEstimateOf(summary.oxford.estimate.known, summary.oxford.estimate.margin, summary.oxford.total)
+                    : t.testInvite}
+                </p>
+                <p>{t.testTested(summary.oxford.tested, summary.oxford.total)}</p>
+              </>
             )}
-            <Button className="h-11 w-full" disabled={saveState !== "idle"} onClick={onNext}>
-              {t.testNextSet}
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
+          </div>
+          {unknown.length > 0 && (
+            <section className="w-full rounded-xl bg-card px-5 pt-4 pb-2 text-left text-sm">
+              <h3 className="text-[1.0625rem] font-semibold">{t.testUnknownHeading(unknown.length)}</h3>
+              <ul className="divide-y">
+                {unknown.map(({ question: q }) => (
+                  <li key={q.cardId}>
+                    <WordRow
+                      word={q.word}
+                      pos={q.pos}
+                      meaning={q.meaning}
+                      example={q.example}
+                      onSpeak={() => playWord(q.cardId, q.word)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </FocusBody>
+        <FocusAction>
+          <Button size="lg" variant="outline" onClick={onLeave}>
+            {t.testLeave}
+          </Button>
+          <MainAction disabled={saveState !== "idle" || starting} onPress={onAgain}>
+            {starting && <Spinner className="size-5 text-current" />}
+            {t.testNextSet}
+          </MainAction>
+        </FocusAction>
+        {notice && (
+          <p role="status" className="px-5 pb-4 text-center">
+            {notice}
+          </p>
+        )}
+      </FocusFrame>
     );
   }
 
   const revealed = answered !== null;
+  const right = answered?.choice === question.cardId;
   return (
-    <div className="space-y-4">
-      {banner}
-      <Card>
-        <CardContent className="flex flex-col items-center gap-4 py-5 text-center">
-          <div className="text-xs text-muted-foreground">{t.testQuestion(index + 1, questions.length)}</div>
-          <WordHeading
-            word={question.word}
-            pos={question.pos}
-            onSpeak={() => playWord(question.cardId, question.word)}
-          />
-          <QuizOptions
-            options={question.options}
-            answerId={question.cardId}
-            picked={answered?.choice ?? null}
-            revealed={revealed}
-            onPick={pick}
-          />
-          <Button variant="ghost" className="h-11 self-end px-4" disabled={revealed} onClick={() => pick(null)}>
+    <FocusFrame progress={{ done: index, total: questions.length }} notice={saveFailed}>
+      <FocusBody>
+        <p className="text-muted-foreground">{t.roundWordPrompt}</p>
+        <WordHeading
+          word={question.word}
+          pos={question.pos}
+          onSpeak={() => playWord(question.cardId, question.word)}
+        />
+      </FocusBody>
+      <div className="px-5">
+        <QuizOptions
+          options={question.options}
+          answerId={question.cardId}
+          picked={answered?.choice ?? null}
+          revealed={revealed}
+          onPick={pick}
+        />
+      </div>
+      <FocusAction>
+        {revealed ? (
+          answered.choice !== null && <Verdict right={right} />
+        ) : (
+          // Not a MainAction: a stray Enter would record a word as unknown.
+          <Button size="lg" variant="outline" className="flex-1" onClick={() => pick(null)}>
             {t.testDontKnow}
           </Button>
-        </CardContent>
-      </Card>
-    </div>
+        )}
+      </FocusAction>
+    </FocusFrame>
   );
 }

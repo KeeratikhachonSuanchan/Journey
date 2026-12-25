@@ -1,132 +1,79 @@
 export const dynamic = "force-dynamic";
 
+import { addDays, parseISO } from "date-fns";
 import { getWeeklyReview } from "../actions";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { formatPeriodRange } from "../format-period";
+import { weekSummary } from "../week-summary";
+import { whyText } from "../why-text";
+import { Meter } from "@/components/meter";
+import { PageHeader } from "@/components/page-header";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import { formatDate } from "@/lib/dates";
+import { dayText } from "@/lib/day-label";
 import { getLocale } from "@/lib/i18n/server";
 import { getDictionary } from "@/lib/i18n";
 
 export default async function GoalsReviewPage() {
   const locale = await getLocale();
   const dict = getDictionary(locale);
-  const data = await getWeeklyReview();
+  const t = dict.goalsReview;
+  const week = await getWeeklyReview();
+  const { goals, checkIns } = weekSummary(week);
+  // `weekEnd` is the Monday after; people read a week as Monday to Sunday.
+  const sunday = formatDate(addDays(parseISO(week.weekEnd), -1));
 
-  const goalReflections = data.reflections.filter((r) => r.goalId);
-  const habitReflections = data.reflections.filter((r) => r.habitId);
-
-  const goalAchieved = goalReflections.filter(
-    (r) => r.outcome === "achieved"
-  ).length;
-  const habitAchieved = habitReflections.filter(
-    (r) => r.outcome === "achieved"
-  ).length;
-
-  const totalGoals = data.goals.length;
-
-  const goalPct =
-    totalGoals > 0 ? Math.round((goalAchieved / totalGoals) * 100) : 0;
-  const habitPct =
-    habitReflections.length > 0
-      ? Math.round((habitAchieved / habitReflections.length) * 100)
-      : 0;
-
-  const missReasons = data.reflections
-    .filter((r) => r.outcome === "missed" && r.reason)
-    .map((r) => ({
-      reason: r.reason!,
-      reasonTag: r.reasonTag,
-      occurredOn: r.occurredOn,
-    }));
+  const titles = new Map([...week.goals, ...week.habits].map((item) => [item.id, item.title]));
+  const misses = week.reflections
+    .filter((r) => r.outcome === "missed" && (r.reason || r.reasonTag))
+    .sort((a, b) => b.occurredOn.localeCompare(a.occurredOn));
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold tracking-tight">{dict.goalsReview.title}</h1>
-        <Link href="/goals">
-          <Button variant="outline">{dict.goals.backToGoals}</Button>
-        </Link>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        back={{ href: "/goals", label: dict.goals.title }}
+        title={t.title}
+        sub={formatPeriodRange(week.weekStart, sunday, locale)}
+      />
 
-      <p className="text-sm text-muted-foreground">
-        {dict.goalsReview.weekOf(data.weekStart, data.weekEnd)}
-      </p>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-6">
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle>
-              {dict.goalsReview.goalsAchievement}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-semibold font-mono tabular-nums">{goalPct}%</div>
-            <p className="text-xs text-muted-foreground">
-              {dict.goalsReview.goalsAchieved(goalAchieved, totalGoals)}
-            </p>
-            <div className="mt-2 h-2 rounded-full bg-muted overflow-hidden">
-              <div
-                className="h-full rounded-full bg-primary transition-all"
-                style={{ width: `${goalPct}%` }}
+          <CardTitle className="px-(--card-spacing)">{t.result}</CardTitle>
+          <CardContent className="space-y-4">
+            {[
+              { label: t.goals, ...goals },
+              { label: t.checkIns, ...checkIns },
+            ].map(({ label, achieved, total }) => (
+              <Meter
+                key={label}
+                label={label}
+                value={total > 0 ? dict.common.outOf(achieved, total) : t.nothingYet}
+                parts={total > 0 ? [{ share: achieved / total }] : []}
               />
-            </div>
+            ))}
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle>
-              {dict.goalsReview.habitsAchievement}
-            </CardTitle>
-          </CardHeader>
+          <CardTitle className="px-(--card-spacing)">{t.reasonsForMisses(misses.length)}</CardTitle>
           <CardContent>
-            <div className="text-3xl font-semibold font-mono tabular-nums">{habitPct}%</div>
-            <p className="text-xs text-muted-foreground">
-              {dict.goalsReview.checkInsAchieved(
-                habitAchieved,
-                habitReflections.length
-              )}
-            </p>
-            <div className="mt-2 h-2 rounded-full bg-muted overflow-hidden">
-              <div
-                className="h-full rounded-full bg-primary transition-all"
-                style={{ width: `${habitPct}%` }}
-              />
-            </div>
+            {misses.length === 0 ? (
+              <p className="text-muted-foreground">{t.noMissedReasons}</p>
+            ) : (
+              <ul className="-my-1 divide-y">
+                {misses.map((r) => (
+                  <li key={r.id} className="py-3">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                      <h3 className="text-base font-semibold">{titles.get(r.goalId ?? r.habitId ?? "")}</h3>
+                      <span className="text-muted-foreground">{dayText(r.occurredOn, locale, "EEE d MMM")}</span>
+                    </div>
+                    <p>{whyText(r, dict)}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </CardContent>
         </Card>
       </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            {dict.goalsReview.reasonsForMisses(missReasons.length)}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {missReasons.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              {dict.goalsReview.noMissedReasons}
-            </p>
-          ) : (
-            <div className="space-y-2">
-              {missReasons.map((mr, i) => (
-                <div key={i} className="flex items-start gap-2 py-1">
-                  <span className="text-xs text-muted-foreground min-w-[80px]">
-                    {mr.occurredOn}
-                  </span>
-                  <span className="text-sm">&ldquo;{mr.reason}&rdquo;</span>
-                  {mr.reasonTag && (
-                    <span className="text-xs text-muted-foreground">
-                      {dict.enums.reasonTag[mr.reasonTag]}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
     </div>
   );
 }

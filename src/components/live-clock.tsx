@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { useLocale } from "@/lib/i18n/context";
 import { BANGKOK_TZ } from "@/lib/dates";
+import { cn } from "@/lib/utils";
 
-export function LiveClock() {
+export function LiveClock({ className }: { className?: string }) {
   const locale = useLocale();
   const [now, setNow] = useState<Date | null>(null);
 
@@ -18,10 +19,12 @@ export function LiveClock() {
   }, []);
 
   if (!now) {
-    return <div className="hidden sm:block w-[170px]" />;
+    // Holds its place until the clock starts, so nothing beside it jumps.
+    return <div className={cn("h-6 w-44", className)} />;
   }
 
-  const intlLocale = locale === "th" ? "th-TH" : "en-US";
+  // Gregorian year in Thai too, like every other date in the app.
+  const intlLocale = locale === "th" ? "th-TH-u-ca-gregory" : "en-US";
 
   const dateStr = new Intl.DateTimeFormat(intlLocale, {
     timeZone: BANGKOK_TZ,
@@ -40,9 +43,8 @@ export function LiveClock() {
   }).format(now);
 
   return (
-    <div className="flex items-center gap-1.5 text-xs text-muted-foreground tabular-nums">
-      <span className="hidden sm:inline">{dateStr}</span>
-      <span className="hidden sm:inline opacity-50">·</span>
+    <div className={cn("flex items-center gap-2 text-sm whitespace-nowrap text-muted-foreground tabular-nums", className)}>
+      <span>{dateStr}</span>
       <span>{timeStr}</span>
     </div>
   );

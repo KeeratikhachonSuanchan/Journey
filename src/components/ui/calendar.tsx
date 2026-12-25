@@ -17,7 +17,7 @@ import { enUS, th } from "date-fns/locale";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useLocale } from "@/lib/i18n/context";
+import { useLocale, useT } from "@/lib/i18n/context";
 
 export function Calendar({
   selected,
@@ -30,6 +30,7 @@ export function Calendar({
   month: Date;
   onMonthChange: (date: Date) => void;
 }) {
+  const t = useT().common;
   const locale = useLocale();
   const dfnsLocale = locale === "th" ? th : enUS;
 
@@ -41,30 +42,32 @@ export function Calendar({
     .map((d) => format(d, "EEEEEE", { locale: dfnsLocale }));
 
   return (
-    <div className="w-64 p-3">
+    <div className="w-79 p-3">
       <div className="mb-2 flex items-center justify-between">
         <Button
           type="button"
           variant="ghost"
-          size="icon-sm"
+          size="icon"
+          aria-label={t.prevMonth}
           onClick={() => onMonthChange(subMonths(month, 1))}
         >
           <ChevronLeftIcon />
         </Button>
-        <span className="text-sm font-medium">
+        <span className="font-semibold">
           {format(month, "MMMM yyyy", { locale: dfnsLocale })}
         </span>
         <Button
           type="button"
           variant="ghost"
-          size="icon-sm"
+          size="icon"
+          aria-label={t.nextMonth}
           onClick={() => onMonthChange(addMonths(month, 1))}
         >
           <ChevronRightIcon />
         </Button>
       </div>
 
-      <div className="mb-1 grid grid-cols-7 gap-1">
+      <div className="grid grid-cols-7">
         {weekDayLabels.map((label, i) => (
           <div
             key={i}
@@ -75,13 +78,13 @@ export function Calendar({
         ))}
       </div>
 
-      <div className="grid grid-cols-7 gap-1">
+      <div className="grid grid-cols-7">
         {days.map((day) => {
           const inMonth = isSameMonth(day, month);
           const isSelected = selected && isSameDay(day, selected);
 
           if (!inMonth) {
-            return <div key={day.toISOString()} className="size-8" />;
+            return <div key={day.toISOString()} className="h-10" />;
           }
 
           return (
@@ -90,10 +93,10 @@ export function Calendar({
               type="button"
               onClick={() => onSelect(day)}
               className={cn(
-                "size-8 rounded-md text-sm transition-colors",
+                "mx-auto size-10 cursor-pointer rounded-full text-sm tabular-nums transition-colors",
                 !isSelected && "hover:bg-muted",
-                isSelected && "bg-primary text-primary-foreground font-medium",
-                !isSelected && isToday(day) && "ring-1 ring-primary/50"
+                isSelected && "bg-primary font-semibold text-primary-foreground",
+                !isSelected && isToday(day) && "font-bold ring-2 ring-foreground ring-inset"
               )}
             >
               {format(day, "d")}

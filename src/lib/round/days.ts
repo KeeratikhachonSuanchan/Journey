@@ -1,6 +1,8 @@
-// Which days count as studied, the two numbers shown on /english, and the
-// month grid of the calendar. Dates are "yyyy-MM-dd" strings in Bangkok time.
-import { formatDate } from "../dates";
+// Which days count as studied, the two numbers shown on /english, the month grid
+// of the calendar, and the line that joins the days. Dates are "yyyy-MM-dd"
+// strings in Bangkok time.
+import { addDays, parseISO } from "date-fns";
+import { formatDate, weekStart } from "../dates";
 import { computeStreak } from "../streak";
 
 /**
@@ -66,4 +68,32 @@ export function shiftMonth(year: number, monthIndex: number, delta: number): { y
 
 export function monthParam(year: number, monthIndex: number): string {
   return `${year}-${String(monthIndex + 1).padStart(2, "0")}`;
+}
+
+export type WeekDay = { day: string; done: boolean };
+
+/** The seven days, Monday first, of the week that holds `day`. */
+export function weekOf(day: string, done: ReadonlySet<string>): WeekDay[] {
+  const monday = weekStart(parseISO(day));
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = formatDate(addDays(monday, i));
+    return { day: d, done: done.has(d) };
+  });
+}
+
+/**
+ * How a day joins its neighbours on the line: `before` and `after` when it runs
+ * on to the previous or next day. `soon` marks the stretch from yesterday to
+ * an unfinished today, which is drawn dashed until the round is finished.
+ */
+export type LineCell = { done: boolean; before: boolean; after: boolean; soon: boolean };
+
+export function lineCell(day: string, done: ReadonlySet<string>, todayStr: string): LineCell {
+  const date = parseISO(day);
+  const next = formatDate(addDays(date, 1));
+  const isDone = done.has(day);
+  const isToday = day === todayStr;
+  const before = (isDone || isToday) && done.has(formatDate(addDays(date, -1)));
+  const after = isDone && (done.has(next) || next === todayStr);
+  return { done: isDone, before, after, soon: isToday ? before && !isDone : after && !done.has(next) };
 }

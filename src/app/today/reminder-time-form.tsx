@@ -3,8 +3,10 @@
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { updateReminderTime } from "./actions";
 import { useT } from "@/lib/i18n/context";
+import { cn } from "@/lib/utils";
 
 export function ReminderTimeForm({ initialTime }: { initialTime: string | null }) {
   const t = useT();
@@ -27,35 +29,27 @@ export function ReminderTimeForm({ initialTime }: { initialTime: string | null }
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <label htmlFor="reminder-time" className="text-sm text-muted-foreground">
-        {t.today.reminderTimeLabel}
-      </label>
-      <Input
-        id="reminder-time"
-        type="time"
-        value={time}
-        onChange={(e) => {
-          setTime(e.target.value);
-          setStatus("idle");
-        }}
-        className="w-28"
-      />
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        onClick={handleSave}
-        disabled={isPending}
-      >
-        {t.common.save}
-      </Button>
-      {status === "saved" && (
-        <span className="text-xs text-muted-foreground">{t.today.reminderTimeSaved}</span>
-      )}
-      {status === "error" && (
-        <span className="text-xs text-destructive">{t.today.reminderTimeFailed}</span>
-      )}
+    <div className="space-y-1.5">
+      <Label htmlFor="reminder-time">{t.today.reminderTimeLabel}</Label>
+      <div className="flex flex-wrap items-center gap-2">
+        <Input
+          id="reminder-time"
+          type="time"
+          value={time}
+          onChange={(e) => {
+            setTime(e.target.value);
+            setStatus("idle");
+          }}
+          className="w-36"
+        />
+        <Button type="button" variant="outline" onClick={handleSave} disabled={isPending || !time}>
+          {t.common.save}
+        </Button>
+        <span role="status" className={cn("text-sm", status === "error" ? "text-destructive" : "text-muted-foreground")}>
+          {status === "saved" && t.today.reminderTimeSaved}
+          {status === "error" && t.today.reminderTimeFailed}
+        </span>
+      </div>
     </div>
   );
 }

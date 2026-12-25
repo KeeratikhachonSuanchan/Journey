@@ -1,84 +1,113 @@
 "use client";
 
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { LinkButton } from "@/components/ui/link-button";
 import { Spinner } from "@/components/spinner";
 import { useT } from "@/lib/i18n/context";
+import { missedItems, type RoundAttempt, type TodayRound } from "@/lib/round/progress";
+import { FocusAction, FocusBody } from "../focus-frame";
+import { SentenceRow, WordRow } from "../study-row";
+import { useAudio } from "../use-audio";
+import { WeekLine } from "../week-line";
 
 export type SaveState = "idle" | "saving" | "failed" | "expired";
 
-function BackToOverview() {
-  const t = useT().english;
-  return (
-    <div className="pt-2">
-      <Link href="/english">
-        <Button variant="outline" className="h-11 px-4">
-          {t.backToOverview}
-        </Button>
-      </Link>
-    </div>
-  );
-}
-
-/** The end of today's round. The numbers appear only once the server has saved the last answer. */
+/**
+ * The end of today's round, just played (`final` arrives once the server has
+ * saved the last answer) or opened again later the same day.
+ */
 export function RoundEnd({
-  streakBefore,
+  round,
+  attempts,
   final,
   saveState,
   onRetry,
 }: {
-  streakBefore: number;
+  round: TodayRound;
+  attempts: readonly RoundAttempt[];
   final: { streak: number; total: number } | null;
   saveState: SaveState;
   onRetry: () => void;
 }) {
   const t = useT().english;
+  const week = final ? round.week.map((d) => (d.day === round.day ? { ...d, done: true } : d)) : round.week;
+
   return (
-    <Card>
-      <CardContent className="space-y-3 py-8 text-center">
-        <div className="text-lg font-semibold">{t.roundDone}</div>
+    <>
+      <FocusBody className="gap-6 py-6">
+        <h1 className="text-2xl font-bold">{t.roundDone}</h1>
+        {/* Holds back until the day counts, then draws the line up to it. */}
+        <WeekLine key={final ? "counted" : "waiting"} week={week} today={round.day} draw={final !== null && !round.finished} />
+
         {final ? (
-          <>
-            <div className="text-2xl font-semibold text-primary">{t.roundStreakChange(streakBefore, final.streak)}</div>
-            <div className="text-sm text-muted-foreground">{t.roundTotalDays(final.total)}</div>
-          </>
+          <div>
+            <div className="flex items-center justify-center gap-3 text-left">
+              <span className="text-6xl font-bold text-primary tabular-nums">{final.streak}</span>
+              <div className="leading-snug">
+                <div className="text-lg font-semibold">{t.overviewStreakLabel}</div>
+                <div className="text-muted-foreground">{t.roundTotalDays(final.total)}</div>
+              </div>
+            </div>
+            <p className="mt-3 text-muted-foreground">{t.roundDoneToday}</p>
+          </div>
         ) : saveState === "failed" ? (
-          <div className="space-y-2">
-            <div className="text-sm text-destructive">{t.saveFailed}</div>
-            <Button className="h-11 px-4" onClick={onRetry}>
-              {t.roundRetrySave}
-            </Button>
+          <div className="space-y-3">
+            <p className="text-destructive">{t.saveFailed}</p>
+            <Button onClick={onRetry}>{t.roundRetrySave}</Button>
           </div>
         ) : saveState === "saving" ? (
-          <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+          <div role="status" className="flex items-center gap-2 text-muted-foreground">
             <Spinner className="size-4" />
             {t.roundSaving}
           </div>
         ) : (
           // Saved, but the reply carried no numbers: the server's view decides.
-          <a href="/english/review" className="inline-flex min-h-11 items-center text-sm underline">
+          <a href="/english/review" className="inline-flex min-h-11 items-center underline">
             {t.roundReload}
           </a>
         )}
-        <BackToOverview />
-      </CardContent>
-    </Card>
+
+        {final && <Missed round={round} attempts={attempts} />}
+      </FocusBody>
+      <FocusAction>
+        <LinkButton href="/english" size="lg" variant={final ? "default" : "outline"} className="flex-1">
+          {t.backToOverview}
+        </LinkButton>
+      </FocusAction>
+    </>
   );
 }
 
-/** Opening the round again after finishing it. */
-export function DoneToday({ streak, total }: { streak: number; total: number }) {
+/** What to look at once more before leaving: everything first answered wrong. */
+function Missed({ round, attempts }: { round: TodayRound; attempts: readonly RoundAttempt[] }) {
   const t = useT().english;
+  const { play, playWord } = useAudio();
+  const missed = missedItems(round.plan, attempts);
+  if (missed.length === 0) return <p className="font-semibold text-success">{t.roundNoMiss}</p>;
+
   return (
-    <Card>
-      <CardContent className="space-y-2 py-8 text-center">
-        <div className="text-lg font-semibold">{t.roundDone}</div>
-        <div className="text-2xl font-semibold text-primary">{t.roundStreakNow(streak)}</div>
-        <div className="text-sm text-muted-foreground">{t.roundTotalDays(total)}</div>
-        <div className="text-sm text-muted-foreground">{t.roundDoneToday}</div>
-        <BackToOverview />
-      </CardContent>
-    </Card>
+    <section className="w-full rounded-xl bg-card px-5 pt-4 pb-2 text-left text-sm">
+      <h2 className="text-[1.0625rem] font-semibold">{t.roundMissedHeading(missed.length)}</h2>
+      <ul className="divide-y">
+        {missed.map((item) => (
+          <li key={item.id}>
+            {item.kind === "word" ? (
+              <WordRow
+                word={item.word}
+                pos={item.pos}
+                meaning={item.meaning}
+                onSpeak={() => playWord(item.cardId, item.word)}
+              />
+            ) : (
+              <SentenceRow
+                en={item.sentence.en}
+                th={item.sentence.th}
+                onSpeak={() => play(item.sentence.audioSrc)}
+              />
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

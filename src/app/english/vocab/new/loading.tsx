@@ -1,11 +1,12 @@
-import { SkeletonPage, SkeletonHeader, SkeletonCard } from "@/components/page-skeletons";
+import { SkeletonCard, SkeletonHeader, SkeletonPage, SkeletonTabs } from "@/components/page-skeletons";
 
 export default function Loading() {
   return (
-    <SkeletonPage>
+    <SkeletonPage className="space-y-5">
       <SkeletonHeader />
-      <div className="max-w-md">
-        <SkeletonCard lines={4} />
+      <SkeletonTabs />
+      <div className="max-w-xl">
+        <SkeletonCard lines={6} />
       </div>
     </SkeletonPage>
   );

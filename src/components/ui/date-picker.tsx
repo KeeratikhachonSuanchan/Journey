@@ -9,13 +9,13 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { formatDate } from "@/lib/dates";
-import { useLocale } from "@/lib/i18n/context";
+import { useLocale, useT } from "@/lib/i18n/context";
 
 export function DatePicker({
   name,
   defaultValue,
   required,
-  placeholder = "Pick a date",
+  placeholder,
   id,
   className,
 }: {
@@ -26,6 +26,7 @@ export function DatePicker({
   id?: string;
   className?: string;
 }) {
+  const t = useT().common;
   const locale = useLocale();
   const dfnsLocale = locale === "th" ? th : enUS;
 
@@ -45,7 +46,7 @@ export function DatePicker({
               type="button"
               variant="outline"
               className={cn(
-                "w-full justify-start gap-2 font-normal",
+                "w-full justify-start gap-2 rounded-lg bg-background px-3 text-base font-normal",
                 !value && "text-muted-foreground",
                 className
               )}
@@ -53,19 +54,19 @@ export function DatePicker({
           }
         >
           <CalendarIcon className="size-4 shrink-0" />
-          {value ? format(value, "d MMM yyyy", { locale: dfnsLocale }) : placeholder}
+          {value ? format(value, "d MMM yyyy", { locale: dfnsLocale }) : (placeholder ?? t.pickDate)}
         </PopoverPrimitive.Trigger>
         {value && !required && (
           <button
             type="button"
-            aria-label="Clear date"
-            className="absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            aria-label={t.clearDate}
+            className="absolute top-1/2 right-0 grid size-11 -translate-y-1/2 cursor-pointer place-items-center text-muted-foreground hover:text-foreground"
             onClick={(e) => {
               e.stopPropagation();
               setValue(undefined);
             }}
           >
-            <XIcon className="size-3.5" />
+            <XIcon className="size-4" />
           </button>
         )}
       </div>
@@ -79,7 +80,7 @@ export function DatePicker({
         >
           <PopoverPrimitive.Popup
             data-slot="date-picker-content"
-            className="origin-(--transform-origin) rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95"
+            className="origin-(--transform-origin) rounded-xl border bg-popover text-popover-foreground shadow-lg duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95"
           >
             <Calendar
               selected={value}

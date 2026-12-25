@@ -4,28 +4,29 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* The look is a metro map: flat ground, one line colour per section, a ring for
+   every stop. docs/superpowers/specs/2026-12-25-metro-redesign-design.md */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-plex-sans), var(--font-plex-sans-thai), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  /* Anuphan sets the interface and every number (Atkinson slashes its zero). */
+  --font-sans: var(--font-anuphan), ui-sans-serif, system-ui, sans-serif;
+  /* English being studied: letters that are easy to tell apart, Thai falls through. */
+  --font-study: var(--font-atkinson), var(--font-anuphan), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  --color-needs: var(--needs);
+  --color-wants: var(--wants);
+  --color-savings: var(--savings);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
+  --color-tile: var(--tile);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
@@ -44,109 +45,366 @@
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-xl: calc(var(--radius) * 1.5);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ── Light mode: warm cream ── */
+/* Thai stacks vowels and tone marks above the letters, so lines sit further apart
+   than Tailwind's defaults, and nothing goes below 13px. */
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.3125rem;
+  --text-xl--line-height: 1.45;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.4;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.3;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.2;
+}
+
 :root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #15171a;
+  --card: #f3f3f0;
+  --card-foreground: #15171a;
+  --popover: #ffffff;
+  --popover-foreground: #15171a;
+  --secondary: #e4e4df;
+  --secondary-foreground: #15171a;
+  --muted: #ebebe7;
+  --muted-foreground: #5d6167;
+  --accent: #ebebe7;
+  --accent-foreground: #15171a;
+  --destructive: #c62828;
+  --success: #0a7a47;
+  --warning: #9a5b00;
+  --border: #dfdfda;
+  --input: #c9cac6;
+  --tile: #ffffff;
+  --radius: 0.75rem;
+
+  /* One line per section; the dashboard belongs to none of them and stays in ink. */
+  --line-english: #1b4fd0;
+  --on-line-english: #ffffff;
+  --line-today: #b34a0a;
+  --on-line-today: #ffffff;
+  --line-goals: #7a3cc0;
+  --on-line-goals: #ffffff;
+  --line-finance: #0a7a47;
+  --on-line-finance: #ffffff;
+  --line-workout: #c4266b;
+  --on-line-workout: #ffffff;
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --ring: var(--foreground);
+
+  /* Budget buckets. The three stay apart for colour-blind eyes and against a card;
+     check a new set before changing one. */
+  --needs: #1b4fd0;
+  --wants: #d95712;
+  --savings: #119c9c;
+
+  /* Sentence-pattern illustrations (src/components/scene). */
   --scene-skin: #e8b48c;
   --scene-hair: #2b211c;
   --scene-ink: #2b2622;
-  --scene-paper: #f3ede2;
-  --scene-wall: oklch(0.93 0.025 80);
-  --scene-wood: oklch(0.66 0.08 65);
-  --scene-wood-dark: oklch(0.55 0.07 58);
-  --background: oklch(0.975 0.004 85);
-  --foreground: oklch(0.16 0.01 60);
-  --card: oklch(0.995 0.002 85);
-  --card-foreground: oklch(0.16 0.01 60);
-  --popover: oklch(0.995 0.002 85);
-  --popover-foreground: oklch(0.16 0.01 60);
-  --primary: oklch(0.52 0.155 55);
-  --primary-foreground: oklch(0.98 0.005 85);
-  --secondary: oklch(0.94 0.006 85);
-  --secondary-foreground: oklch(0.22 0.01 60);
-  --muted: oklch(0.94 0.006 85);
-  --muted-foreground: oklch(0.46 0.01 60);
-  --accent: oklch(0.93 0.008 85);
-  --accent-foreground: oklch(0.22 0.01 60);
-  --destructive: oklch(0.55 0.22 22);
-  --success: oklch(0.52 0.14 155);
-  --warning: oklch(0.68 0.16 75);
-  --border: oklch(0.90 0.006 85);
-  --input: oklch(0.90 0.006 85);
-  --ring: oklch(0.52 0.155 55);
-  --chart-1: oklch(0.55 0.155 55);
-  --chart-2: oklch(0.52 0.12 170);
-  --chart-3: oklch(0.55 0.2 22);
-  --chart-4: oklch(0.52 0.12 295);
-  --chart-5: oklch(0.52 0.12 235);
-  --radius: 0.5rem;
-  --sidebar: oklch(0.975 0.004 85);
-  --sidebar-foreground: oklch(0.16 0.01 60);
-  --sidebar-primary: oklch(0.52 0.155 55);
-  --sidebar-primary-foreground: oklch(0.98 0.005 85);
-  --sidebar-accent: oklch(0.94 0.006 85);
-  --sidebar-accent-foreground: oklch(0.22 0.01 60);
-  --sidebar-border: oklch(0.90 0.006 85);
-  --sidebar-ring: oklch(0.52 0.155 55);
+  --scene-paper: #f6f2ea;
+  --scene-wall: #e8ebf1;
+  --scene-wood: #c9a077;
+  --scene-wood-dark: #a57b54;
+  --scene-accent: #1b4fd0;
+  --scene-light: #f0b429;
+  --chart-1: #1b4fd0;
+  --chart-2: #dc5a0c;
+  --chart-3: #cf3a3a;
+  --chart-4: #0e7c4a;
+  --chart-5: #62abe2;
 }
 
-/* ── Dark mode: warm ink ── */
 .dark {
-  --scene-wall: oklch(0.23 0.012 60);
-  --scene-wood: oklch(0.45 0.07 60);
-  --scene-wood-dark: oklch(0.36 0.055 55);
-  --background: oklch(0.14 0.005 60);
-  --foreground: oklch(0.93 0.01 80);
-  --card: oklch(0.18 0.006 60);
-  --card-foreground: oklch(0.93 0.01 80);
-  --popover: oklch(0.18 0.006 60);
-  --popover-foreground: oklch(0.93 0.01 80);
-  --primary: oklch(0.78 0.15 65);
-  --primary-foreground: oklch(0.16 0.02 65);
-  --secondary: oklch(0.22 0.007 60);
-  --secondary-foreground: oklch(0.88 0.01 80);
-  --muted: oklch(0.22 0.007 60);
-  --muted-foreground: oklch(0.56 0.01 70);
-  --accent: oklch(0.25 0.01 60);
-  --accent-foreground: oklch(0.88 0.01 80);
-  --destructive: oklch(0.65 0.19 22);
-  --success: oklch(0.7 0.14 155);
-  --warning: oklch(0.78 0.14 75);
-  --border: oklch(0.26 0.008 60);
-  --input: oklch(0.26 0.008 60);
-  --ring: oklch(0.78 0.15 65);
-  --chart-1: oklch(0.78 0.15 65);
-  --chart-2: oklch(0.72 0.12 170);
-  --chart-3: oklch(0.65 0.19 22);
-  --chart-4: oklch(0.72 0.12 295);
-  --chart-5: oklch(0.72 0.12 235);
-  --sidebar: oklch(0.14 0.005 60);
-  --sidebar-foreground: oklch(0.93 0.01 80);
-  --sidebar-primary: oklch(0.78 0.15 65);
-  --sidebar-primary-foreground: oklch(0.16 0.02 65);
-  --sidebar-accent: oklch(0.22 0.007 60);
-  --sidebar-accent-foreground: oklch(0.88 0.01 80);
-  --sidebar-border: oklch(0.26 0.008 60);
-  --sidebar-ring: oklch(0.78 0.15 65);
+  color-scheme: dark;
+  --background: #141518;
+  --foreground: #f3f3f0;
+  --card: #1f2125;
+  --card-foreground: #f3f3f0;
+  --popover: #25282d;
+  --popover-foreground: #f3f3f0;
+  --secondary: #34373d;
+  --secondary-foreground: #f3f3f0;
+  --muted: #2a2d32;
+  --muted-foreground: #a6aab0;
+  --accent: #34373d;
+  --accent-foreground: #f3f3f0;
+  --destructive: #ff8f8a;
+  --success: #5fd39a;
+  --warning: #ffc266;
+  --border: #34373c;
+  --input: #464a51;
+  --tile: #1f2125;
+
+  --line-english: #8fb1ff;
+  --on-line-english: #0b1b45;
+  --line-today: #ffa566;
+  --on-line-today: #331400;
+  --line-goals: #c9a2ff;
+  --on-line-goals: #27104a;
+  --line-finance: #5fd39a;
+  --on-line-finance: #04291a;
+  --line-workout: #ff8dbb;
+  --on-line-workout: #3d0a22;
+
+  --needs: #6b98f5;
+  --wants: #ed701d;
+  --savings: #25937d;
+
+  --scene-wall: #2a2d33;
+  --scene-wood: #8a6a4c;
+  --scene-wood-dark: #6b5039;
+  --scene-accent: #4f7df0;
+  --chart-1: #8fb1ff;
+  --chart-2: #e8702a;
+  --chart-5: #8cc8f2;
+}
+
+/* The section on screen gives the page its main colour. Set on the root, so
+   dialogs and menus in portals get it too; `data-line` colours one part. */
+:root:has([data-section="english"]),
+[data-line="english"] {
+  --primary: var(--line-english);
+  --primary-foreground: var(--on-line-english);
+  --ring: var(--line-english);
+}
+:root:has([data-section="today"]),
+[data-line="today"] {
+  --primary: var(--line-today);
+  --primary-foreground: var(--on-line-today);
+  --ring: var(--line-today);
+}
+:root:has([data-section="goals"]),
+[data-line="goals"] {
+  --primary: var(--line-goals);
+  --primary-foreground: var(--on-line-goals);
+  --ring: var(--line-goals);
+}
+:root:has([data-section="finance"]),
+[data-line="finance"] {
+  --primary: var(--line-finance);
+  --primary-foreground: var(--on-line-finance);
+  --ring: var(--line-finance);
+}
+:root:has([data-section="workout"]),
+[data-line="workout"] {
+  --primary: var(--line-workout);
+  --primary-foreground: var(--on-line-workout);
+  --ring: var(--line-workout);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     @apply bg-background text-foreground;
   }
-  html {
-    @apply font-sans;
+  h1,
+  h2,
+  h3,
+  p {
+    text-wrap: pretty;
   }
-  h1, h2, h3 {
-    @apply tracking-tight;
+}
+
+/* A practice session takes the whole screen: the site's bars and padding go away.
+   In no layer, so that it beats the utility classes on those elements. */
+body:has([data-focus]) [data-chrome] {
+  display: none;
+}
+body:has([data-focus]) main {
+  max-width: none;
+  padding: 0;
+}
+
+@layer components {
+  /* A stop on the line. */
+  .station {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    font-variant-numeric: tabular-nums;
+  }
+  .station[data-state="done"] {
+    background: var(--station-ground, var(--background));
+    box-shadow: inset 0 0 0 4px var(--primary);
+    font-weight: 600;
+  }
+  .station[data-state="open"] {
+    background: var(--station-ground, var(--background));
+    box-shadow: inset 0 0 0 2px var(--input);
+  }
+  /* Practised, but the round was not finished: a stop the line does not reach. */
+  .station[data-state="partly"] {
+    border: 2px dotted var(--primary);
+  }
+  .station[data-today] {
+    background: var(--station-ground, var(--background));
+    box-shadow: inset 0 0 0 2.5px var(--foreground);
+    font-weight: 700;
+  }
+  .station[data-today][data-state="done"] {
+    box-shadow:
+      inset 0 0 0 4px var(--primary),
+      0 0 0 2px var(--station-ground, var(--background)),
+      0 0 0 3.5px var(--foreground);
+  }
+  .station[data-selected] {
+    background: var(--foreground);
+    color: var(--background);
+    box-shadow: none;
+    font-weight: 600;
+  }
+  .station[data-selected][data-state="done"] {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* A cell in a row of stops draws its half of the line to each neighbour. */
+  .line-cell {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .line-cell::before,
+  .line-cell::after {
+    position: absolute;
+    top: calc(50% - 3px);
+    height: 6px;
+    background: var(--primary);
+  }
+  .line-cell[data-before]::before {
+    content: "";
+    left: 0;
+    right: 50%;
+  }
+  /* One pixel over the edge hides the seam where two cells meet. */
+  .line-cell[data-after]::after {
+    content: "";
+    left: 50%;
+    right: -1px;
+  }
+  .line-cell[data-soon][data-today]::before,
+  .line-cell[data-soon]:not([data-today])::after {
+    background: repeating-linear-gradient(90deg, var(--primary) 0 4px, transparent 4px 8px);
+  }
+
+  /* The last stretch of the week, drawn once when the round is finished. */
+  .line-cell[data-draw]::before {
+    transform-origin: left;
+    animation: line-draw 0.6s 0.35s ease-out both;
+  }
+  .line-cell[data-draw] .station {
+    animation: station-arrive 0.35s 0.85s ease-out both;
+  }
+
+  /* Progress through a session, one stop per item. The line runs from the first
+     stop to the last, and is coloured as far as the one being answered. */
+  .stops {
+    display: flex;
+    height: 1.5rem;
+  }
+  .stops i {
+    position: relative;
+    flex: 1;
+  }
+  .stops i::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 2.5px);
+    left: 0;
+    right: -1px;
+    height: 5px;
+    background: var(--border);
+  }
+  .stops i::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    translate: -50% -50%;
+    background: var(--input);
+  }
+  .stops i:first-child::before {
+    left: 50%;
+  }
+  .stops i:last-child::before {
+    right: 50%;
+  }
+  .stops i[data-state="done"]::before,
+  .stops i[data-state="at"]:last-child::before {
+    background: var(--primary);
+  }
+  .stops i[data-state="done"]::after {
+    width: 7px;
+    height: 7px;
+    background: var(--background);
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+  .stops i[data-state="at"] {
+    z-index: 1;
+  }
+  .stops i[data-state="at"]:not(:first-child, :last-child)::before {
+    background: linear-gradient(90deg, var(--primary) 50%, var(--border) 50%);
+  }
+  .stops i[data-state="at"]::after {
+    width: 18px;
+    height: 18px;
+    background: var(--background);
+    box-shadow: inset 0 0 0 4px var(--primary);
+  }
+}
+
+@utility tile {
+  border-radius: var(--radius-lg);
+  background: var(--tile);
+  box-shadow:
+    inset 0 0 0 1.5px var(--input),
+    0 2.5px 0 var(--input);
+}
+
+@keyframes line-draw {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes station-arrive {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+  60% {
+    scale: 1.15;
   }
 }
 
@@ -174,7 +432,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .scene-bob,
-  .scene-steam {
+  .scene-steam,
+  .line-cell[data-draw]::before,
+  .line-cell[data-draw] .station {
     animation: none;
   }
 }

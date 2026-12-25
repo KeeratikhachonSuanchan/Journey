@@ -6,9 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Chips } from "@/components/ui/chips";
+import { Spinner } from "@/components/spinner";
 import { addUserWord } from "../../actions";
 import { useT } from "@/lib/i18n/context";
+import { cn } from "@/lib/utils";
 
 type Status = "idle" | "saved" | "duplicate" | "invalid";
 
@@ -33,7 +35,7 @@ export function AddWordForm() {
     });
   }
 
-  const levelItems = { A1: "A1", A2: "A2", B1: "B1", B2: "B2" };
+  const edited = () => setStatus("idle");
 
   return (
     <Card>
@@ -41,50 +43,50 @@ export function AddWordForm() {
         <CardTitle>{t.addWord}</CardTitle>
       </CardHeader>
       <CardContent>
-        <form ref={formRef} action={handleSubmit} className="space-y-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="word">{t.wordLabel}</Label>
-            <Input id="word" name="word" required onChange={() => setStatus("idle")} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="meaning">{t.meaningLabel}</Label>
-            <Input id="meaning" name="meaning" required onChange={() => setStatus("idle")} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="example">{t.exampleLabel}</Label>
-            <Textarea id="example" name="example" required onChange={() => setStatus("idle")} />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="level">{t.levelLabel}</Label>
-            <Select name="level" required defaultValue="A2" items={levelItems}>
-              <SelectTrigger id="level" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {Object.entries(levelItems).map(([value, label]) => (
-                  <SelectItem key={value} value={value}>
-                    {label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="pos">{t.posLabel}</Label>
-            <Input id="pos" name="pos" />
-          </div>
+        <form ref={formRef} action={handleSubmit} className="space-y-4">
+          <Field id="word" label={t.wordLabel}>
+            <Input id="word" name="word" required autoCapitalize="none" autoComplete="off" lang="en" onChange={edited} />
+          </Field>
+          <Field id="meaning" label={t.meaningLabel}>
+            <Input id="meaning" name="meaning" required autoComplete="off" onChange={edited} />
+          </Field>
+          <Field id="example" label={t.exampleLabel}>
+            <Textarea id="example" name="example" required lang="en" onChange={edited} />
+          </Field>
+          <Chips
+            name="level"
+            label={t.levelLabel}
+            defaultValue="A2"
+            options={(["A1", "A2", "B1", "B2"] as const).map((level) => ({ value: level, label: level }))}
+          />
+          <Field id="pos" label={t.posLabel}>
+            <Input id="pos" name="pos" autoCapitalize="none" autoComplete="off" lang="en" />
+          </Field>
 
-          <Button type="submit" className="w-full" disabled={isPending}>
+          <Button type="submit" size="lg" className="w-full" disabled={isPending}>
+            {isPending && <Spinner className="size-5 text-current" />}
             {t.addWord}
           </Button>
 
-          {status === "saved" && <p className="text-xs text-success">{t.wordSaved}</p>}
-          {status === "duplicate" && (
-            <p className="text-xs text-destructive">{t.duplicateWord(lastWord)}</p>
-          )}
-          {status === "invalid" && <p className="text-xs text-destructive">{t.invalidWord}</p>}
+          <p
+            role="status"
+            className={cn("font-semibold empty:hidden", status === "saved" ? "text-success" : "text-destructive")}
+          >
+            {status === "saved" && t.wordSaved}
+            {status === "duplicate" && t.duplicateWord(lastWord)}
+            {status === "invalid" && t.invalidWord}
+          </p>
         </form>
       </CardContent>
     </Card>
+  );
+}
+
+function Field({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
+  return (
+    <div className="space-y-1.5">
+      <Label htmlFor={id}>{label}</Label>
+      {children}
+    </div>
   );
 }

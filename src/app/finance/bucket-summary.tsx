@@ -1,58 +1,42 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { formatMoney } from "@/lib/money";
+import { Meter } from "@/components/meter";
 import type { BucketSummary } from "@/lib/finance";
-import { useT, useLocale } from "@/lib/i18n/context";
+import { useLocale, useT } from "@/lib/i18n/context";
+import { formatMoney } from "@/lib/money";
+import { cn } from "@/lib/utils";
+import { BUCKET_COLOR } from "./bucket-color";
 
-const bucketColorVar: Record<string, string> = {
-  needs: "var(--chart-5)",
-  wants: "var(--chart-4)",
-  savings: "var(--chart-2)",
-};
-
-export function BucketSummaryCard({ summary }: { summary: BucketSummary }) {
+/** The month's three buckets: spent against planned, and what is left of each. */
+export function BucketMeters({ buckets }: { buckets: BucketSummary[] }) {
   const t = useT();
   const locale = useLocale();
-  const pct = summary.target > 0 ? (summary.spent / summary.target) * 100 : 0;
-  const color = bucketColorVar[summary.bucket];
 
   return (
-    <Card>
-      <CardHeader className="pb-2">
-        <div className="flex items-center justify-between">
-          <CardTitle>
-            {t.enums.bucket[summary.bucket]} ({summary.ratio}%)
-          </CardTitle>
-          {summary.overBudget && (
-            <Badge variant="destructive">{t.finance.over}</Badge>
-          )}
-        </div>
-      </CardHeader>
-      <CardContent>
-        <div className="text-2xl font-semibold font-mono tabular-nums">
-          {formatMoney(summary.spent, locale)}
-        </div>
-        <p className="text-xs text-muted-foreground">
-          {t.finance.of} {formatMoney(summary.target, locale)} {t.finance.target}
-        </p>
-        <div className="mt-3 h-2 rounded-full bg-muted overflow-hidden">
-          <div
-            className="h-full rounded-full transition-all"
-            style={{
-              width: `${Math.min(pct, 100)}%`,
-              backgroundColor: summary.overBudget
-                ? "var(--destructive)"
-                : color,
-            }}
+    <div className="space-y-4">
+      {buckets.map((b) => (
+        <div key={b.bucket}>
+          <Meter
+            label={
+              <>
+                {t.enums.bucket[b.bucket]} <span className="font-normal text-muted-foreground tabular-nums">{b.ratio}%</span>
+              </>
+            }
+            value={t.finance.spentOf(formatMoney(b.spent, locale), formatMoney(b.target, locale))}
+            parts={[
+              {
+                share: b.target > 0 ? b.spent / b.target : b.spent > 0 ? 1 : 0,
+                className: b.overBudget ? "bg-destructive" : BUCKET_COLOR[b.bucket],
+              },
+            ]}
           />
+          <p className={cn("mt-1 text-xs tabular-nums", b.overBudget ? "font-semibold text-destructive" : "text-muted-foreground")}>
+            {b.overBudget
+              ? t.finance.overBy(formatMoney(-b.remaining, locale))
+              : t.finance.left(formatMoney(b.remaining, locale))}
+          </p>
         </div>
-        <p className="text-xs mt-1.5 text-muted-foreground">
-          {formatMoney(Math.abs(summary.remaining), locale)}{" "}
-          {summary.remaining >= 0 ? t.finance.remaining : t.finance.over}
-        </p>
-      </CardContent>
-    </Card>
+      ))}
+    </div>
   );
 }

@@ -1,178 +1,128 @@
 export const dynamic = "force-dynamic";
 
-import { getGoalDetail } from "../actions";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { DeleteGoalButton } from "../delete-goal-button";
-import { ReflectGoalDialog } from "../reflect-goal-dialog";
-import { formatPeriodRange } from "../format-period";
 import { notFound } from "next/navigation";
+import { ChevronRight } from "lucide-react";
+import { getGoalDetail } from "../actions";
+import { DeleteGoalButton } from "../delete-dialogs";
+import { summarizeDaysOfWeek } from "../format-days";
+import { formatPeriodRange } from "../format-period";
+import { ReflectGoalDialog } from "../reflect-goal-dialog";
+import { whyText } from "../why-text";
+import { PageHeader } from "@/components/page-header";
+import { StatusBadge } from "@/components/status-badge";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import { todayStr } from "@/lib/dates";
+import { dayLabel } from "@/lib/day-label";
 import { getLocale } from "@/lib/i18n/server";
 import { getDictionary } from "@/lib/i18n";
-import { formatDate, today } from "@/lib/dates";
+import { cn } from "@/lib/utils";
 
-const statusVariant: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
-  open: "outline",
-  achieved: "default",
-  partial: "secondary",
-  missed: "destructive",
-};
-
-export default async function GoalDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function GoalDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const locale = await getLocale();
   const dict = getDictionary(locale);
   const { id } = await params;
-  const data = await getGoalDetail(id);
+  const { goal, reflections, linkedHabits, childGoals } = await getGoalDetail(id);
+  if (!goal) notFound();
 
-  if (!data.goal) {
-    notFound();
-  }
-
-  const goal = data.goal;
+  const hasParts = linkedHabits.length > 0 || childGoals.length > 0;
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <h1 className="text-xl font-semibold tracking-tight">{goal.title}</h1>
-          <Badge variant={statusVariant[goal.status]}>
-            {dict.enums.status[goal.status]}
-          </Badge>
-        </div>
-        <div className="flex items-center gap-2">
-          <Link href="/goals">
-            <Button variant="outline">{dict.goals.backToGoals}</Button>
-          </Link>
-          <ReflectGoalDialog
-            goalId={goal.id}
-            goalTitle={goal.title}
-            todayStr={formatDate(today())}
-          />
-          <DeleteGoalButton
-            goalId={goal.id}
-            goalTitle={goal.title}
-            redirectTo="/goals"
-          />
-        </div>
+    <div className="space-y-5">
+      <PageHeader
+        back={{ href: "/goals", label: dict.goals.title }}
+        title={goal.title}
+        sub={
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <StatusBadge status={goal.status} />
+            <span>{formatPeriodRange(goal.periodStart, goal.periodEnd, locale)}</span>
+            <span>{dict.enums.domain[goal.domain]}</span>
+          </div>
+        }
+      >
+        <ReflectGoalDialog goalId={goal.id} goalTitle={goal.title} todayStr={todayStr()} variant="default" />
+        <DeleteGoalButton id={goal.id} title={goal.title} />
+      </PageHeader>
+
+      <div className={cn("grid items-start gap-4 lg:gap-6", hasParts && "lg:grid-cols-2")}>
+        <Card>
+          <CardTitle className="px-(--card-spacing)">{dict.goals.reflectionHistory(reflections.length)}</CardTitle>
+          <CardContent>
+            {reflections.length === 0 ? (
+              <p className="text-muted-foreground">{dict.goals.noReflectionsYet}</p>
+            ) : (
+              <ul className="-my-1 divide-y">
+                {reflections.map((r) => {
+                  const why = whyText(r, dict);
+                  return (
+                    <li key={r.id} className="py-3">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <StatusBadge status={r.outcome} />
+                        <span className="text-muted-foreground">{dayLabel(r.occurredOn, locale)}</span>
+                      </div>
+                      {why && <p className="mt-1.5 text-base">{why}</p>}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+
+        {hasParts && (
+          <div className="grid gap-4 lg:gap-6">
+            {linkedHabits.length > 0 && (
+              <Card>
+                <CardTitle className="px-(--card-spacing)">{dict.goals.linkedHabits(linkedHabits.length)}</CardTitle>
+                <CardContent>
+                  <ul className="-my-1 divide-y">
+                    {linkedHabits.map((habit) => {
+                      const days = summarizeDaysOfWeek(habit.daysOfWeek, dict);
+                      return (
+                        <li key={habit.id} className="flex flex-wrap items-baseline gap-x-3 py-2.5">
+                          <span className="text-base">{habit.title}</span>
+                          <span className="text-muted-foreground">
+                            {habit.cadence === "daily" && days ? days : dict.enums.cadence[habit.cadence]}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </CardContent>
+              </Card>
+            )}
+            {childGoals.length > 0 && (
+              <Card>
+                <CardTitle className="px-(--card-spacing)">{dict.goals.childGoals(childGoals.length)}</CardTitle>
+                <CardContent>
+                  <ul className="-my-1 divide-y">
+                    {childGoals.map((child) => (
+                      <li key={child.id}>
+                        <Link
+                          href={`/goals/${child.id}`}
+                          className="flex min-h-12 items-center justify-between gap-3 py-2 hover:text-primary"
+                        >
+                          <span>
+                            <span className="block text-base">{child.title}</span>
+                            <span className="block text-muted-foreground">
+                              {formatPeriodRange(child.periodStart, child.periodEnd, locale)}
+                            </span>
+                          </span>
+                          {child.status === "open" ? (
+                            <ChevronRight aria-hidden className="size-4.5 shrink-0 text-muted-foreground" />
+                          ) : (
+                            <StatusBadge status={child.status} />
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+        )}
       </div>
-
-      <p className="text-xs text-muted-foreground">
-        {dict.enums.domain[goal.domain]} · {formatPeriodRange(goal.periodStart, goal.periodEnd)}
-      </p>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            {dict.goals.reflectionHistory(data.reflections.length)}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {data.reflections.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              {dict.goals.noReflectionsYet}
-            </p>
-          ) : (
-            <div className="space-y-3">
-              {data.reflections.map((r) => (
-                <div key={r.id} className="border-b pb-3 last:border-0 last:pb-0">
-                  <div className="flex items-center gap-2 mb-1">
-                    <Badge
-                      variant={
-                        r.outcome === "achieved"
-                          ? "default"
-                          : r.outcome === "partial"
-                            ? "secondary"
-                            : "destructive"
-                      }
-                    >
-                      {dict.enums.outcome[r.outcome]}
-                    </Badge>
-                    <span className="text-xs text-muted-foreground">
-                      {r.occurredOn}
-                      {r.reasonTag && ` · ${dict.enums.reasonTag[r.reasonTag]}`}
-                    </span>
-                  </div>
-                  {r.reason && (
-                    <p className="text-sm text-muted-foreground">
-                      &ldquo;{r.reason}&rdquo;
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            {dict.goals.linkedHabits(data.linkedHabits.length)}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {data.linkedHabits.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              {dict.goals.noLinkedHabits}
-            </p>
-          ) : (
-            <div className="space-y-2">
-              {data.linkedHabits.map((habit) => (
-                <div
-                  key={habit.id}
-                  className="flex items-baseline gap-2 py-1"
-                >
-                  <span className="text-sm font-medium">{habit.title}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {dict.enums.cadence[habit.cadence]}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            {dict.goals.childGoals(data.childGoals.length)}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {data.childGoals.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              {dict.goals.noChildGoals}
-            </p>
-          ) : (
-            <div className="space-y-2">
-              {data.childGoals.map((child) => (
-                <Link
-                  key={child.id}
-                  href={`/goals/${child.id}`}
-                  className="flex items-center justify-between py-1 hover:bg-muted/50 px-2 rounded-md -mx-2 transition-colors"
-                >
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-sm font-medium">{child.title}</span>
-                    <span className="text-xs text-muted-foreground">
-                      {formatPeriodRange(child.periodStart, child.periodEnd)}
-                    </span>
-                  </div>
-                  <Badge variant={statusVariant[child.status]} className="shrink-0">
-                    {dict.enums.status[child.status]}
-                  </Badge>
-                </Link>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
     </div>
   );
 }

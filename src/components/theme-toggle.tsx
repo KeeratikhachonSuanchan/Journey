@@ -5,8 +5,11 @@ import { useRouter } from "next/navigation";
 import { Moon, Sun } from "lucide-react";
 import { setTheme } from "@/lib/theme/actions";
 import { useTheme } from "@/lib/theme/context";
+import { useT } from "@/lib/i18n/context";
+import { Button } from "@/components/ui/button";
 
 export function ThemeToggle() {
+  const t = useT().nav;
   const { theme, setThemeLocal } = useTheme();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -22,13 +25,15 @@ export function ThemeToggle() {
   }
 
   return (
-    <button
+    <Button
+      variant="ghost"
+      size="icon"
       onClick={toggle}
       disabled={isPending}
-      aria-label="Toggle theme"
-      className="p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors disabled:opacity-50"
+      aria-label={theme === "dark" ? t.toLight : t.toDark}
+      className="text-muted-foreground"
     >
-      {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-    </button>
+      {theme === "dark" ? <Sun /> : <Moon />}
+    </Button>
   );
 }

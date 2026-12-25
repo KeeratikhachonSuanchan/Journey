@@ -1,5 +1,6 @@
 import type { Pose, PersonColor } from "../../lib/patterns/scene";
 
+// The names are permanent ids in the content; the colours follow the palette.
 const SHIRT: Record<PersonColor, string> = {
   teal: "var(--chart-2)",
   blue: "var(--chart-5)",
